@@ -288,7 +288,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | 4 | Monitor rejects 72 Hz | EDID check; PSRAM 60 Hz fallback |
 | 5 | ECP5 phase-step size, PLL limits | Check Lattice TN-02200 |
 | 6 | TFP410 rated 0–70 °C | OK for desk use |
-| 7 | LFE5U-25F-6TG144C is not stocked at LCSC | JLC global sourcing or consigned parts (REVIEW.md) |
+| 7 | LFE5U-25F-6TG144C is not stocked at LCSC | JLC global sourcing from Mouser (REVIEW.md decision 1) |
 
 ## 17. Bring-up (no scope)
 
@@ -307,7 +307,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 2. ~~Check every part against its datasheet~~ done (REVIEW.md).
 3. ~~LCSC part numbers~~ done: `kicad/bom.csv`.
 4. ~~FPGA HDL~~ done: `fpga/`, timing met in all 3 modes, pixel-perfect simulation.
-5. Choose the FPGA source: JLC global sourcing, consigned, or BGA-256 (new pin plan). Blocks layout.
+5. ~~FPGA source~~ done: TQFP-144 via JLC global sourcing from Mouser (REVIEW.md decision 1).
 6. Schematic review (REVIEW.md). Fix findings in `gen/design.py`.
 7. RP2040 firmware: FPGA load, Si5351 lock loop, phase scan, EDID mode select, USB. Can start now.
 8. PCB layout: 4 layers, about 85 × 41 mm, TMDS pairs matched, ECL coupled pair.

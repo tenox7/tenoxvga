@@ -43,7 +43,7 @@ PASSIVE = {
 
 # value -> (LCSC, MPN). '' = not stocked at LCSC (see REVIEW.md).
 PART = {
-    'LFE5U-25F-6TG144C': ('', 'LFE5U-25F-6TG144C'),   # not at LCSC: JLC global sourcing or consigned
+    'LFE5U-25F-6TG144C': ('', 'LFE5U-25F-6TG144C'),   # not at LCSC: JLC global sourcing (Mouser)
     'TFP410PAP': ('C1543847', 'TFP410PAP'),
     'TPD12S016PW': ('C201665', 'TPD12S016PWR'),
     'SN65LVDS34D': ('C2652873', 'SN65LVDS34DR'),        # low stock: check

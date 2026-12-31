@@ -43,19 +43,19 @@ Schematic and FPGA are ready for review. There is no PCB layout yet.
 | PVDD, RP2040 decoupling | +2 × 10 nF, +2 × 100 nF |
 | LM2776, TLV75525 (SOT-23-5) not at LCSC | TPS60400, ME6211C25 |
 
-## Decisions for the reviewer
+## Decisions (made 2026-12-30)
 
-1. FPGA source. LCSC has no LFE5U-25F-6TG144C. Options:
-   - JLC global sourcing or consigned parts (buy at Digikey / Mouser).
-   - LFE5U-25F-6BG256 (BGA, at LCSC). Needs a new pin plan.
-2. −5 V is always on. The TPS60400 has no enable pin. RP2040 GPIO27 is now spare.
-3. Bank 2 at 1.8 V for the TFP410 bus. Alternative: 3.3 V, then IDCK is 7 % over the ECP5 spec in mode 2.
-4. Layout: the IDCK pair (pins 99 / 97) crosses D5. Option: swap P and N on the board and invert the clock in the FPGA.
-5. DE-15 male: check the KiCad footprint against the Connfly DS1038-15MBNSIA74-0CC drawing.
-6. VBUS sees more than 10 µF (USB limit). Accept, or add a load switch?
-7. HDMI pin 14 (utility) is open. A DNP 75 Ω to GND was suggested. Not added.
-8. Low stock at LCSC: SN65LVDS34DR (47), TFP410PAP (519).
-9. Second-source parts in the BOM: TPD1E01B04DPYT, 1206L050/33NR. Check they are genuine, or pick others.
+| # | Question | Decision |
+|---|---|---|
+| 1 | FPGA not at LCSC | Keep LFE5U-25F-6TG144C. JLC global sourcing from Mouser (216 in stock, $18). Fallback: LFE5U-25F-7BG256I (LCSC 711), new pin plan |
+| 2 | TPS60400 has no enable: −5 V always on | Accept. 25 mA. RP2040 GPIO27 is spare |
+| 3 | Bank 2 at 1.8 V for the TFP410 bus | Keep. 3.3 V is over the ECP5 spec in mode 2 |
+| 4 | IDCK pair (pins 99 / 97) crosses D5 | Decide at layout. If needed: swap P / N on the board, invert the clock in the FPGA |
+| 5 | DE-15 male footprint vs Connfly DS1038-15MBNSIA74-0CC | Check against the drawing at layout |
+| 6 | VBUS sees more than 10 µF (USB limit) | Accept. USB-C chargers and PC ports start it |
+| 7 | HDMI pin 14 (utility) open | Keep open. DVI sources leave it open |
+| 8 | Low stock: SN65LVDS34DR (47), TFP410PAP (519) | Enough for 5 prototypes. Order soon |
+| 9 | TPD1E01B04DPYT, 1206L050/33NR: maker | Check the maker in the JLC BOM tool at order time |
 
 ## Risks
 
@@ -65,7 +65,7 @@ Schematic and FPGA are ready for review. There is no PCB layout yet.
 | 2 | Si5351 trim during run may glitch | Prototype. Plan B: VCXO |
 | 3 | Monitor rejects 71.6 Hz | Mode select from EDID; PSRAM 60 Hz option |
 | 4 | ECP5 phase step size | Scan by delay only, 40 steps per pixel |
-| 5 | FPGA lead time | See decision 1 |
+| 5 | FPGA stock at Mouser runs out (40-week lead time) | Order it with the first boards. Fallback: BGA-256 |
 
 ## Firmware rules (RP2040)
 
