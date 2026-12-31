@@ -10,7 +10,8 @@
 //
 // MODE (one bitstream per mode, the RP2040 loads the one it needs):
 //   0  1280x960  @ 71.6 Hz, 128.860 MHz, 1792x1004 total  (TT native timing, about 2 lines lag)
-//   1  1280x1024 @ 71.6 Hz, 153.021 MHz, 2008x1064 total  (x19/16, picture at Y0=32)
+//   1  1280x1024 @ 71.6 Hz, 132.887 MHz, 1757x1056 total  (x33/32, picture at Y0=32;
+//      inside the 1280x1024 @ 75 Hz limits: 135 MHz, 80 kHz)
 //   2  1920x1080 @ 71.6 Hz, 161.075 MHz, 2008x1120 total  (x5/4, picture at 320,60)
 //
 // Register map (SPI, see spi_regs.v):
@@ -75,18 +76,18 @@ module top #(
     inout  [3:0]  ps_d
 );
     // ---------------------------------------------------------------- output mode table
-    localparam OH_TOTAL  = (MODE == 0) ? 1792 : 2008;
+    localparam OH_TOTAL  = (MODE == 0) ? 1792 : (MODE == 1) ? 1757 : 2008;
     localparam OH_ACTIVE = (MODE == 2) ? 1920 : 1280;
-    localparam OH_FP     = (MODE == 0) ? 32 : (MODE == 1) ? 48 : 16;
-    localparam OH_SYNC   = (MODE == 2) ? 32 : 192;
-    localparam OV_TOTAL  = SIM_V_TOTAL  ? SIM_V_TOTAL  : (MODE == 0) ? 1004 : (MODE == 1) ? 1064 : 1120;
+    localparam OH_FP     = (MODE == 2) ? 16 : (MODE == 1) ? 16 : 32;
+    localparam OH_SYNC   = (MODE == 2) ? 32 : (MODE == 1) ? 144 : 192;
+    localparam OV_TOTAL  = SIM_V_TOTAL  ? SIM_V_TOTAL  : (MODE == 0) ? 1004 : (MODE == 1) ? 1056 : 1120;
     localparam OV_ACTIVE = SIM_V_ACTIVE ? SIM_V_ACTIVE : (MODE == 0) ? 960  : (MODE == 1) ? 1024 : 1080;
     localparam OV_SYNC   = (MODE == 2) ? 5 : 3;
     localparam OX0       = (MODE == 2) ? 320 : 0;
     localparam OY0       = (MODE == 0) ? 0 : (MODE == 1) ? 32 : 60;
     // lag: output line at TT frame start, for v_start = V_START_DEF (DESIGN.md section 8)
     localparam VRESET_DEF = (MODE == 0) ? OV_TOTAL - (V_START_DEF + 2) :
-                            (MODE == 1) ? OV_TOTAL - 70 : OV_TOTAL - 98;
+                            (MODE == 1) ? OV_TOTAL - 62 : OV_TOTAL - 98;
 
     // ---------------------------------------------------------------- clocks
     wire clk_cap, clk_cap_fb, cap_lock;

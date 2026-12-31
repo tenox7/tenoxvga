@@ -17,7 +17,7 @@ Status: schematic, FPGA and firmware ready for review, no PCB layout yet. Start 
 | Mode | Output | Lag, top row → bottom row |
 |---|---|---|
 | 0 | 1280×960 @ 71.6 Hz | 23 µs |
-| 1 | 1280×1024 @ 71.6 Hz | 0.78 ms → 0.03 ms |
+| 1 | 1280×1024 @ 71.6 Hz | 0.68 ms → 0.03 ms |
 | 2 | 1920×1080 @ 71.6 Hz | 1.41 ms → 0.03 ms |
 
 ## Build

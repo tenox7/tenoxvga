@@ -36,7 +36,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 | IDCK single-ended | Differential pair (SSTL18D), 22 Ω series |
 | ESD9B on ECL lines: 15 pF | TPD1E01B04 (0.18 pF). ESD9B stays on sync lines |
 | HS_IN and VS_IN on one pin pair (26 / 27) | VS_IN moved to pin 28 |
-| 19/16 PLL: PFD below 10 MHz | New divider plan, PFD 16.1 MHz |
+| Mode 1 PLL: PFD below 10 MHz | New divider plan, PFD 16.1 MHz |
 | TLV62569: C_FF 22 pF, too much bulk on 3.3 V | 6.8 pF; bulk ≤ 47 µF per rail |
 | SN65LVDS34 unused channel at +3.3 V differential | 2A, 2B to GND |
 | 300 Ω termination: up to 56 mW, 0402 is rated 62.5 mW | 0603 |
@@ -69,7 +69,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 | 3 | Monitor rejects 71.6 Hz | Mode select from EDID; PSRAM 60 Hz option |
 | 4 | IDDRX1F Q0/Q1 order not documented | Firmware finds the pairing and saves it |
 | 5 | FPGA stock at Mouser runs out (40-week lead time) | Order it with the first boards. Fallback: BGA-256 |
-| 6 | Mode 1 needs 153 MHz. Many 1280×1024 monitors declare 135–140 MHz max | EDID check then picks mode 2 or 0 |
+| 6 | Monitors with a 60 Hz or 80 kHz limit | Mode 1 is inside the 1280×1024 @ 75 Hz limits (132.9 MHz, 75.6 kHz). Others: EDID check |
 
 ## Firmware rules (RP2040)
 
@@ -87,7 +87,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 - vreset (register 0x13): recompute when v_start or h_start changes. All values in TT clocks:
 
   ```
-  L  = output line length = H_TOTAL / r      (r = 1, 19/16, 5/4)
+  L  = output line length = H_TOTAL / r      (r = 1, 33/32, 5/4)
   k  = 1 / r
   D  = ceil((1792*v_start + h_start + 959*(1792 - L) + 1279*(1 - k) - X0*k + 3000) / L)
   vreset = (Y0 - D) mod V_TOTAL

@@ -129,7 +129,7 @@ All modes: frame locked to the TT. Image 1:1, black border where needed.
 | Mode | Ratio | Total | Pixel clock | H | Lag | Line buffer |
 |---|---|---|---|---|---|---|
 | 1280×960 @ 71.6 (TT timing) | 1 | 1792×1004 | 128.860 MHz | 71.91 kHz | 23 µs | 2 lines |
-| 1280×1024 @ 71.6 | 19/16 | 2008×1064 | 153.021 MHz | 76.21 kHz | 0.78 ms → 0.03 ms | 56 lines |
+| 1280×1024 @ 71.6 | 33/32 | 1757×1056 | 132.887 MHz | 75.63 kHz | 0.68 ms → 0.03 ms | 49 lines |
 | 1920×1080 @ 71.6 | 5/4 | 2008×1120 | 161.075 MHz | 80.22 kHz | 1.41 ms → 0.03 ms | 101 lines |
 
 Lag = time from a TT pixel on the DE-15 to the same pixel on the TFP410 pins, top row → bottom row. Measured in the full-frame simulation (`make sim-full`).
@@ -288,7 +288,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | 5 | ECP5 phase-step size, PLL limits | Check Lattice TN-02200 |
 | 6 | TFP410 rated 0–70 °C | OK for desk use |
 | 7 | LFE5U-25F-6TG144C is not stocked at LCSC | JLC global sourcing from Mouser (REVIEW.md decision 1) |
-| 8 | Mode 1 needs 153 MHz. Many 1280×1024 monitors declare 135–140 MHz max | EDID check then picks mode 2 or 0. Test on real monitors |
+| 8 | Monitors with a 60 Hz or 80 kHz limit (mode 2 is 80.2 kHz) | Mode 1 is inside the 1280×1024 @ 75 Hz limits (132.9 MHz, 75.6 kHz). Others: EDID check |
 
 ## 17. Bring-up (no scope)
 
@@ -334,8 +334,8 @@ Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. UL
 - `rtl/`: top.v (mode table, registers), ecl_capture (IDDR), tt_timing (capture counters, ring write),
   line_buf (16 × DP16KD, output register), out_timing (6-stage pipeline), tfp410_if, spi_regs, PLLs.
 - One bitstream per output mode (MODE 0, 1, 2). The RP2040 loads the one it needs.
-- `make` builds all 3 in Docker. Timing (nextpnr, speed 6): output clock 187 / 192 / 202 MHz max
-  for 128.9 / 153.0 / 161.1 MHz needed. Capture 155–165 MHz for 128.9 MHz. About 1580 LUT, 16 of 56 BRAM.
+- `make` builds all 3 in Docker. Timing (nextpnr, speed 6): output clock 187 / 198 / 202 MHz max
+  for 128.9 / 132.9 / 161.1 MHz needed. Capture 155–163 MHz for 128.9 MHz. About 1580 LUT, 16 of 56 BRAM.
 - `make sim`: short-frame simulation, mode 0. `make sim-full`: real 1792×1004 TT frames, all modes.
   Both: 0 wrong pixels, no tearing, registers read back over SPI.
 - `h_start` = clocks from the HSYNC edge to pixel 0 (572 from TT documents; calibrate on the real TT).

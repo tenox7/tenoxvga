@@ -64,7 +64,7 @@ static void test_edid(void)
     edid_make(b, 1920, 1080, 48, 75, 30, 83, 17, "DELL P2419H");
     CHECK(edid_parse(b, &e) && e.native_w == 1920 && e.native_h == 1080 && !strcmp(e.name, "DELL P2419H"), "edid parse");
     CHECK(edid_choose(&e, &why) == 2, "1080p 48-75 Hz -> mode 2");
-    edid_make(b, 1280, 1024, 56, 76, 30, 81, 16, "LCD 17");   // mode 1 needs 153 MHz
+    edid_make(b, 1280, 1024, 56, 76, 30, 81, 14, "LCD 17");   // typical: 140 MHz max
     edid_parse(b, &e);
     CHECK(edid_choose(&e, &why) == 1, "1280x1024 -> mode 1");
     edid_make(b, 1920, 1080, 50, 75, 30, 80, 17, "80 kHz max");   // 80.22 kHz needed for mode 2
