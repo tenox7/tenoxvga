@@ -1,0 +1,4 @@
+fpga/build/
+kicad/*-backups/
+kicad/fp-info-cache
+kicad/*.kicad_prl

@@ -1,0 +1,50 @@
+# TenoxVGA v2 FPGA build. Tools run in Docker (image from docker/Dockerfile):
+#   docker build -t tenoxvga-fpga docker
+#   make            # all 3 modes: build/top_mode{0,1,2}.bit
+#   make sim        # simulation: TT signal in, checks the HDMI output pixel by pixel (MODE 0, short frame)
+#   make sim-full   # same with the real 1792x1004 TT frame, all 3 modes in parallel (about 15 minutes)
+#   make lpf        # regenerate tenoxvga2.lpf from the schematic netlist
+#   make plls       # regenerate the PLL modules with ecppll (pll_out_1024.v is hand-written)
+DOCKER ?= docker run --rm -v $(CURDIR)/..:/w -w /w/fpga tenoxvga-fpga
+RTL := rtl/top.v rtl/cdc.v rtl/ecl_capture.v rtl/tt_timing.v rtl/line_buf.v rtl/out_timing.v \
+       rtl/tfp410_if.v rtl/spi_regs.v rtl/pll_cap.v rtl/pll_out_native.v rtl/pll_out_1024.v rtl/pll_out_1080.v
+MODES := 0 1 2
+
+all: $(foreach m,$(MODES),build/top_mode$(m).bit)
+
+build/top_mode%.json: $(RTL)
+	@mkdir -p build
+	$(DOCKER) yosys -q -l build/yosys_mode$*.log -p "read_verilog $(RTL); chparam -set MODE $* top; synth_ecp5 -top top -json $@"
+
+build/top_mode%.config: build/top_mode%.json tenoxvga2.lpf
+	$(DOCKER) nextpnr-ecp5 -q --25k --package TQFP144 --speed 6 --json $< --lpf tenoxvga2.lpf \
+		--textcfg $@ --log build/pnr_mode$*.log --report build/report_mode$*.json --seed 1
+
+build/top_mode%.bit: build/top_mode%.config
+	$(DOCKER) ecppack --compress $< $@
+
+sim:
+	@mkdir -p build
+	$(DOCKER) sh -c "iverilog -g2012 -o build/sim tb/tb_top.v tb/sim_prims.v $(RTL) && vvp -n build/sim"
+
+sim-full:
+	@mkdir -p build
+	$(DOCKER) sh -c "for m in $(MODES); do iverilog -g2012 -P tb.MODE=\$$m -P tb.FULL=1 -o build/sim_full\$$m \
+	  tb/tb_top.v tb/sim_prims.v $(RTL) || exit 1; done; \
+	  for m in $(MODES); do vvp -n build/sim_full\$$m > build/sim_full\$$m.log & done; wait; \
+	  grep -H RESULT build/sim_full*.log"
+
+lpf:
+	cd .. && python3 kicad/gen/lpf.py fpga/tenoxvga2.lpf
+
+plls:
+	$(DOCKER) sh -c "cd rtl && \
+	  ecppll -n pll_cap -i 128.86 -o 128.86 --clkout1 128.86 --dynamic -f pll_cap.v && \
+	  ecppll -n pll_out_native -i 128.86 -o 128.86 --clkout1 128.86 --phase1 90 -f pll_out_native.v && \
+	  ecppll -n pll_out_1080 -i 128.86 -o 161.075 --clkout1 161.075 --phase1 90 -f pll_out_1080.v"
+
+clean:
+	rm -rf build
+
+.PRECIOUS: build/top_mode%.json build/top_mode%.config
+.PHONY: all sim sim-full lpf plls clean

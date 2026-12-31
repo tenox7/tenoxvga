@@ -63,7 +63,7 @@ Pin 9 ──────┤ 100Ω → GND                             │   │
               ▲ I2C                               ▲ SPI  │                    ▲ DDC/HPD
               └──────────── RP2040 ───────────────┘      └─► VGA option (DNP)  │
                               │ USB (power, update, diag) ─────────────────────┘ EDID
- USB-C 5V ─► 3.3 V buck ─► 2.5 V LDO, 1.1 V buck;  LM2776 −5 V (termination only)
+ USB-C 5V ─► 3.3 V buck ─► 2.5 V, 1.8 V LDOs; 1.1 V buck;  TPS60400 −5 V (termination only)
 ```
 
 Split of work:
@@ -96,7 +96,7 @@ Receiver: TI SN65LVDS34 (dual) or SN65LVDS33 (quad).
 - Threshold ±50 mV, hysteresis 50 mV.
 - 3.3 V supply, LVTTL out, 400 Mbps (need 129 Mbps).
 - Do not use the LVDT variant (built-in 110 Ω termination).
-- Tie unused channel inputs to a defined state.
+- Unused channel: 2A and 2B both to GND (a 3.3 V differential input is above the limit).
 
 ## 6. Sync and mono detect
 
@@ -129,14 +129,17 @@ All modes: frame locked to the TT. Image 1:1, black border where needed.
 
 | Mode | Ratio | Total | Pixel clock | H | Lag | Line buffer |
 |---|---|---|---|---|---|---|
-| 1280×960 @ 71.6 (TT timing) | 1 | 1792×1004 | 128.860 MHz | 71.91 kHz | ≈ 0 | 2 lines |
-| 1280×1024 @ 71.6 | 19/16 | 2008×1064 | 153.021 MHz | 76.21 kHz | 0–0.75 ms | 56 lines |
-| 1920×1080 @ 71.6 | 5/4 | 2008×1120 | 161.075 MHz | 80.22 kHz | 0–1.38 ms | 101 lines |
+| 1280×960 @ 71.6 (TT timing) | 1 | 1792×1004 | 128.860 MHz | 71.91 kHz | 23 µs | 2 lines |
+| 1280×1024 @ 71.6 | 19/16 | 2008×1064 | 153.021 MHz | 76.21 kHz | 0.78 ms → 0.03 ms | 56 lines |
+| 1920×1080 @ 71.6 | 5/4 | 2008×1120 | 161.075 MHz | 80.22 kHz | 1.41 ms → 0.03 ms | 101 lines |
+
+Lag = time from a TT pixel on the DE-15 to the same pixel on the TFP410 pins, top row → bottom row. Measured in the full-frame simulation (`make sim-full`).
 
 - Lag changes from top row to bottom row. Output lines are shorter than TT lines, so the output catches up during the frame.
 - 1 frame = 13.96 ms. Worst lag = 1/10 frame.
 - Line buffer worst case: 101 × 1280 bit = 16 KB. ECP5-25F has 126 KB block RAM (56 × 18 kbit).
-- All clocks < 165 MHz (TFP410 limit).
+- All clocks < 165 MHz (TFP410 limit). The TFP410 bus is SSTL18 (ECP5 limit 400 MHz, not the 150 MHz of LVCMOS33).
+- vreset (register 0x13) sets the lag. It depends on v_start: firmware must recompute it when v_start changes (see REVIEW.md).
 - 4K monitors with integer scaling of 1080p also give 1:1 (2×).
 - The monitor's own lag adds on top. Use game mode.
 - Mode select: auto from EDID (native size, V range ≥ 72 Hz, H range). Button override. Saved in flash.
@@ -155,20 +158,20 @@ Modules:
 | line_buf | dual-port BRAM ring, 128 × 1280 bit |
 | out_timing | per-mode totals, DE/HS/VS, frame offset to TT VSYNC |
 | osd | text overlay (8×16 font), diagnostics and menu |
-| tfp410_if | 12-bit DDR bus, IDCK, DE, HS, VS |
+| tfp410_if | 24-bit single-edge bus (12 pins, each drives 2 TFP410 inputs), differential IDCK, DE, HS, VS |
 | vga_if | option: 1-bit → resistor DAC, sync (DNP) |
 | spi_regs | registers for RP2040 |
 
 - Config: slave SPI from RP2040. No separate FPGA flash.
-- Toolchain: Yosys + nextpnr-ecp5 (open source).
+- Toolchain: Yosys + nextpnr-ecp5 (open source), YosysHQ OSS CAD Suite in Docker (`fpga/docker`).
 - Pixel data is 1 bit, so the TFP410 bus gets the same bit on all lines (OSD may use grey).
 - Package: TQFP-144, 0.5 mm pitch. 99 I/O. 12F and 25F share the pinout; pin 32 is GND on both.
 
-Pin plan (all banks VCCIO = 3.3 V):
+Pin plan (VCCIO = 3.3 V, except bank 2 = 1.8 V). Generated into `fpga/tenoxvga2.lpf` by `kicad/gen/lpf.py`:
 
 | Bank | Pins | Use |
 |---|---|---|
-| 6 | 24, 26, 27 | VID, HS_IN, VS_IN (near the input) |
+| 6 | 24, 26, 28 | VID, HS_IN, VS_IN (near the input). 27 is unused: it is the pair pin of 26 |
 | 6 | 37 (LLC_GPLL0T_IN) | PIXCLK_A from Si5351 CLK0 |
 | 3 | 69 (LRC_GPLL0T_IN) | PIXCLK_B from Si5351 CLK2 |
 | 0 | 128 (PCLKT0_0) | REFCLK from Si5351 CLK1 |
@@ -177,12 +180,12 @@ Pin plan (all banks VCCIO = 3.3 V):
 | 8 | 58, 59, 62 | CFG_2, CFG_1 = 330 Ω to GND; CFG_0 = 4.7k to 3.3 V → slave SPI |
 | 8 | 39, 41, 40, 44, 45 | Register SPI (SCK, MOSI, MISO, CSN) + IRQ to RP2040 (after config) |
 | 8 | 60, 61, 63, 64 | JTAG header (DNP). TDI/TMS/TDO 4.7k up, TCK 4.7k down |
-| 2 | 88–95, 97–99, 102–106 | TFP410: D0–D11, IDCK (94), DE, HS, VS |
-| 2 | 107 | FPGA LED |
+| 2 (1.8 V) | 88–95, 97, 99, 102–108 | TFP410, SSTL18: VS, HS, DE, D0–D11, IDCK pair 99/97 (98 unused) |
+| 3 | 72 | FPGA LED |
 | 1 | 110–114 | VGA option R, G, B, HS, VS |
 | 1 | 115–120 | PSRAM option CLK, CS, D0–D3 |
 
-Power filter (Lattice FPGA-TN-02038): VCC 3 × 10 µF + 100 nF per pin; VCCAUX 120 Ω bead + 10 µF + 100 nF per pin; VCCIO 10 µF + 100 nF per pin.
+Power filter (Lattice FPGA-TN-02038): VCC 2 × 10 µF + 100 nF per pin; VCCAUX 120 Ω bead + 10 µF + 100 nF per pin; VCCIO 10 µF + 100 nF per pin (VCCIO2: 1 µF + 100 nF). Bulk is limited by the TLV62569 (10–47 µF per rail).
 
 ## 10. RP2040
 
@@ -204,7 +207,7 @@ GPIO map:
 | 9 | TFP410 PD (low = off) | 23 | Button |
 | 10–13 | Register SPI1: SCK, MOSI, MISO, CSN | 24, 25 | LED lock, LED status |
 | 14 | FPGA IRQ | 26 (ADC0) | Sense 1.1 V |
-| 15 | TFP410 MSEN | 27 | −5 V enable |
+| 15 | TFP410 MSEN | 27 | spare |
 | | | 28, 29 (ADC2, ADC3) | Sense −5 V, sense VBUS |
 
 ## 11. Power
@@ -215,19 +218,26 @@ Input: USB-C, 5 V. 5.1 kΩ CC pull-downs. Data lines to RP2040.
 |---|---|---|---|
 | 3.3 V | buck from 5 V | ECP5 VCCIO, TFP410, RP2040, Si5351, LVDS34, LVC | 400 mA |
 | 1.1 V | buck from 5 V, EN from 3.3 V | ECP5 core | 200 mA |
-| 2.5 V | LDO from 3.3 V | ECP5 VCCAUX | 30 mA |
-| −5 V | LM2776 inverter from 5 V | ECL termination only | 25 mA |
+| 2.5 V | ME6211 LDO from 3.3 V | ECP5 VCCAUX | 30 mA |
+| 1.8 V | TLV75518 LDO from 3.3 V | ECP5 VCCIO2 + TFP410 VREF (SSTL18 bus) | 20 mA |
+| −5 V | TPS60400 inverter from 5 V (no enable: always on) | ECL termination only | 25 mA |
 | 5 V HDMI | TPD12S016 load switch | HDMI pin 18 | 55 mA |
 
 Estimate: ≈ 1.5 W. Any USB port or charger works.
 
 - Sequence: the 1.1 V buck EN comes from 3.3 V, so VCCIO is up before VCC (Lattice rule).
-- RP2040 ADC reads VBUS (10k/10k), −5 V (10k to 3.3 V / 20k to −5 V → 0.53 V at −5 V) and 1.1 V.
-- RP2040 GP27 switches −5 V off (LM2776 EN, 100k pull-up = on by default).
+- RP2040 ADC reads VBUS (100k/100k), −5 V (10k to 3.3 V / 20k to −5 V → 0.53 V at −5 V) and 1.1 V.
+- TPS60400 output is about −4.6 V at 25 mA (15 Ω). Termination becomes 120 Ω to −1.84 V: no problem for a differential receiver.
 
 ## 12. HDMI output
 
-- TFP410 (DVI 1.0, 25–165 MHz, 3.3 V). Pin-strapped, I2C not used. 12-bit DDR input mode.
+- TFP410 (DVI 1.0, 25–165 MHz, 3.3 V). Pin-strapped, I2C not used.
+- Input mode: 24-bit single-edge (BSEL = 1, EDGE = 1), low swing (VREF = 0.86 V from 1.8 V), differential IDCK (DSEL = 1).
+  12-bit DDR failed at 161 MHz: the ECP5 gives 0.88 ns data valid, the TFP410 needs 0.9 / 1.0 ns.
+  Now: 3.1 ns − 0.67 ns each side, the TFP410 needs 1.2 / 1.3 ns.
+- The picture is 1 bit, so DATA[n+12] is tied to DATA[n]: 12 FPGA pins drive all 24 inputs.
+- IDCK = clk inverted (ODDR), so its rising edge is in the middle of the data eye. 22 Ω series on the pair.
+- TPD12S016 VCC5V from VBUS (before the polyfuse): less drop on HDMI 5 V (spec 4.8–5.3 V). TFP410 PD has a pull-down (off until firmware).
 - TPD12S016: ESD on TMDS, DDC level shift 3.3↔5 V, HPD, current-limited 5 V out.
 - HDMI type A receptacle. DVI signalling over HDMI: PC monitors accept it.
 
@@ -250,7 +260,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 - Size target ≈ 85 × 41 mm (v1). DE-15 male (right angle) one end; HDMI + USB-C other end. Update 3D-printed case.
 - ECP5 TQFP-144, 0.5 mm pitch. Factory assembly (JLCPCB / PCBWay). 4 layers still recommended (GND plane, TMDS, 1.1 V).
 
-## 15. BOM (first pick)
+## 15. BOM (first pick; full list with LCSC numbers: `kicad/bom.csv`)
 
 | Ref | Part | Note |
 |---|---|---|
@@ -261,8 +271,8 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | SYNC | TI SN74LVC2G17 | Schmitt |
 | TX | TI TFP410PAP | DVI 165 MHz |
 | HDMI ESD | TI TPD12S016 | |
-| NEG | TI LM2776 | −5 V, 200 mA |
-| PWR | 2 × buck (e.g. TLV62569), 2.5 V LDO | |
+| NEG | TI TPS60400 | −5 V, 60 mA (LM2776 is not at LCSC) |
+| PWR | 2 × TLV62569 buck, ME6211 2.5 V LDO, TLV75518 1.8 V LDO | |
 | J1 | DE-15 male, right angle (as v1) | |
 | J2 | HDMI type A | |
 | J3 | USB-C receptacle (USB 2.0) | |
@@ -278,6 +288,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | 4 | Monitor rejects 72 Hz | EDID check; PSRAM 60 Hz fallback |
 | 5 | ECP5 phase-step size, PLL limits | Check Lattice TN-02200 |
 | 6 | TFP410 rated 0–70 °C | OK for desk use |
+| 7 | LFE5U-25F-6TG144C is not stocked at LCSC | JLC global sourcing or consigned parts (REVIEW.md) |
 
 ## 17. Bring-up (no scope)
 
@@ -293,10 +304,10 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 ## 18. Next steps
 
 1. ~~KiCad project, 5 sheets~~ done: `kicad/` (see section 19).
-2. Review the schematic. Check every part against its datasheet (pinout, limits).
-3. Add LCSC part numbers for JLCPCB assembly.
-4. FPGA HDL skeleton + test pattern.
-5. Layout, order prototype.
+2. ~~Check every part against its datasheet~~ done (REVIEW.md).
+3. ~~LCSC part numbers~~ done: `kicad/bom.csv`.
+4. ~~FPGA HDL~~ done: `fpga/`, timing met in all 3 modes, pixel-perfect simulation.
+5. Schematic review (REVIEW.md), then firmware (RP2040), layout, prototype.
 
 ## 19. KiCad project (`kicad/`)
 
@@ -304,6 +315,19 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 - Sheets: Power, TT input, FPGA, Clock + MCU, HDMI. Nets connect by label name; global labels go across sheets.
 - Custom symbols in `tenoxvga2.kicad_sym`: LFE5U-25F-6TG144C (5 units, from the Lattice pinout CSV), SN65LVDS34D, TPD12S016PW.
 - Made by `gen/build.py` from the netlist in `gen/design.py`. Regenerate: `python3 gen/build.py . gen/ecp5u25.csv`. This overwrites the .kicad_sch files, so hand edits are lost. Use the generator until the netlist is stable, then edit in KiCad only.
-- Parts are auto-placed (rows). Move them by hand for a clean drawing.
-- Checked: ERC has 0 errors. The KiCad netlist matches `gen/design.py` on all 769 pins (193 parts).
+- Parts are auto-placed in function blocks (`block()` in design.py), one dashed box per circuit.
+- `gen/check.py`: ERC (0 errors, 0 warnings), KiCad netlist = `gen/design.py` (788 pins, 0 differences), every pin on a footprint pad.
+- `gen/export.py`: `tenoxvga2.pdf` and `bom.csv` (JLCPCB format, LCSC numbers from `gen/parts.py`).
+- `gen/lpf.py`: FPGA pin file from the same netlist, so the pins can not disagree.
 - Ref numbers: sheet number × 100 (R1xx power, R2xx input, R3xx FPGA, R4xx clock/MCU, R5xx HDMI).
+
+## 20. FPGA (`fpga/`)
+
+- `rtl/`: top.v (mode table, registers), ecl_capture (IDDR), tt_timing (capture counters, ring write),
+  line_buf (16 × DP16KD, output register), out_timing (6-stage pipeline), tfp410_if, spi_regs, PLLs.
+- One bitstream per output mode (MODE 0, 1, 2). The RP2040 loads the one it needs.
+- `make` builds all 3 in Docker. Timing (nextpnr, speed 6): output clock 187 / 199 / 193 MHz max
+  for 128.9 / 153.0 / 161.1 MHz needed. Capture 146–174 MHz for 128.9 MHz. About 1460 LUT, 16 of 56 BRAM.
+- `make sim`: short-frame simulation, mode 0. `make sim-full`: real 1792×1004 TT frames, all modes.
+  Both: 0 wrong pixels, no tearing, registers read back over SPI.
+- `h_start` = clocks from the HSYNC edge to pixel 0 (572 from TT documents; calibrate on the real TT).

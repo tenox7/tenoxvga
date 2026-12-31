@@ -1,0 +1,111 @@
+# TenoxVGA v2 — Review package
+
+Schematic and FPGA are ready for review. There is no PCB layout yet.
+
+## What to review
+
+| File | What |
+|---|---|
+| `kicad/tenoxvga2.pdf` | Schematic, 6 pages. One dashed box per circuit |
+| `kicad/bom.csv` | BOM, JLCPCB format, LCSC part numbers |
+| `DESIGN.md` | Why the design is like this |
+| `fpga/` | Verilog (optional) |
+
+## Status
+
+| Item | Check | Result |
+|---|---|---|
+| Schematic | KiCad ERC (`gen/check.py`) | 0 errors, 0 warnings |
+| Netlist | KiCad netlist = `gen/design.py` | 788 pins, 0 differences |
+| Footprints | every symbol pin is a pad (`gen/check.py`) | 202 parts, 0 problems |
+| Datasheets | 3 audits: power + input, FPGA + clock + MCU, HDMI | fixed, or open below |
+| FPGA pins | nextpnr with `tenoxvga2.lpf` | all pins legal, clocks on PLL pins |
+| FPGA timing | nextpnr, speed grade 6 | met in all 3 modes, margin ≥ 13 % |
+| Function | simulation, real TT frame, all modes | 0 wrong pixels, no tearing |
+| BOM | LCSC numbers | all fitted parts, except the FPGA |
+
+## Changes after the datasheet audits
+
+| Finding | Fix |
+|---|---|
+| TFP410 12-bit DDR at 161 MHz: 0.88 ns valid, needs 0.9 / 1.0 ns | 24-bit single-edge, DATA[n+12] tied to DATA[n]. Margin 2.4 ns |
+| ECP5 LVCMOS33 output limit 150 MHz, modes 1 and 2 above it | Bank 2 at 1.8 V, SSTL18 (400 MHz). TFP410 low-swing, VREF 0.86 V |
+| IDCK single-ended | Differential pair (SSTL18D), 22 Ω series |
+| ESD9B on ECL lines: 15 pF | TPD1E01B04 (0.18 pF). ESD9B stays on sync lines |
+| HS_IN and VS_IN on one pin pair (26 / 27) | VS_IN moved to pin 28 |
+| 19/16 PLL: PFD below 10 MHz | New divider plan, PFD 16.1 MHz |
+| TLV62569: C_FF 22 pF, too much bulk on 3.3 V | 6.8 pF; bulk ≤ 47 µF per rail |
+| SN65LVDS34 unused channel at +3.3 V differential | 2A, 2B to GND |
+| 300 Ω termination: up to 56 mW, 0402 is rated 62.5 mW | 0603 |
+| TPD12S016 VCC5V after the fuse | From VBUS, so HDMI 5 V ≥ 4.8 V |
+| TFP410 PD pull-up: on before firmware | Pull-down |
+| Si5351 33 Ω series | 10 Ω |
+| PVDD, RP2040 decoupling | +2 × 10 nF, +2 × 100 nF |
+| LM2776, TLV75525 (SOT-23-5) not at LCSC | TPS60400, ME6211C25 |
+
+## Decisions for the reviewer
+
+1. FPGA source. LCSC has no LFE5U-25F-6TG144C. Options:
+   - JLC global sourcing or consigned parts (buy at Digikey / Mouser).
+   - LFE5U-25F-6BG256 (BGA, at LCSC). Needs a new pin plan.
+2. −5 V is always on. The TPS60400 has no enable pin. RP2040 GPIO27 is now spare.
+3. Bank 2 at 1.8 V for the TFP410 bus. Alternative: 3.3 V, then IDCK is 7 % over the ECP5 spec in mode 2.
+4. Layout: the IDCK pair (pins 99 / 97) crosses D5. Option: swap P and N on the board and invert the clock in the FPGA.
+5. DE-15 male: check the KiCad footprint against the Connfly DS1038-15MBNSIA74-0CC drawing.
+6. VBUS sees more than 10 µF (USB limit). Accept, or add a load switch?
+7. HDMI pin 14 (utility) is open. A DNP 75 Ω to GND was suggested. Not added.
+8. Low stock at LCSC: SN65LVDS34DR (47), TFP410PAP (519).
+9. Second-source parts in the BOM: TPD1E01B04DPYT, 1206L050/33NR. Check they are genuine, or pick others.
+
+## Risks
+
+| # | Risk | Plan |
+|---|---|---|
+| 1 | TT ECL driver unknown | Solder jumpers on the termination; eye map |
+| 2 | Si5351 trim during run may glitch | Prototype. Plan B: VCXO |
+| 3 | Monitor rejects 71.6 Hz | Mode select from EDID; PSRAM 60 Hz option |
+| 4 | ECP5 phase step size | Scan by delay only, 40 steps per pixel |
+| 5 | FPGA lead time | See decision 1 |
+
+## Firmware rules (RP2040)
+
+Not written yet. It must follow these rules:
+
+- FPGA config (slave SPI): SN is a plain GPIO, low for the whole bitstream. CCLK ≤ 60 MHz.
+- INITN and DONE are open-drain: read them, or drive them low. Never drive them high.
+- Pull-downs on FPGA_IRQ and REG_MISO: bank 8 pins float during config.
+- Si5351: register 183 = 0x92 (8 pF crystal load). Drive 8 mA.
+- Si5351: CLK0 and CLK2 from PLL A, MultiSynth 6, same frequency. CLK1 = crystal pass-through (25 MHz REFCLK).
+- Capture phase scan: PHASEDIR = 0 (delay) only. 40 steps = 1 pixel; wrap around.
+- TFP410: keep PD low until the FPGA is configured and the output PLL is locked.
+- Turn off the RP2040 pull-downs on GPIO15, GPIO18, GPIO19.
+- TPD12S016: never LS_OE high while CT_HPD is low.
+- vreset (register 0x13): recompute when v_start or h_start changes. All values in TT clocks:
+
+  ```
+  L  = output line length = H_TOTAL / r      (r = 1, 19/16, 5/4)
+  k  = 1 / r
+  D  = ceil((1792*v_start + h_start + 959*(1792 - L) + 1279*(1 - k) - X0*k + 3000) / L)
+  vreset = (Y0 - D) mod V_TOTAL
+  ```
+
+  This gives the defaults: 962 (mode 0), 994 (mode 1), 1022 (mode 2) for v_start 40, h_start 572.
+
+## Reviewer checklist
+
+- [ ] ECL termination values and the −5 V rail
+- [ ] ESD parts on ECL and sync lines
+- [ ] FPGA power, config straps, bank voltages (bank 2 = 1.8 V)
+- [ ] TFP410 straps: BSEL, DSEL, EDGE, ISEL, DKEN, VREF divider
+- [ ] TPD12S016 and HDMI connector pins
+- [ ] RP2040 minimum circuit: crystal, flash, USB
+- [ ] BOM parts and footprints
+
+## Run the checks again
+
+```
+cd kicad && python3 gen/build.py . gen/ecp5u25.csv && python3 gen/check.py && python3 gen/export.py
+cd fpga && docker build -t tenoxvga-fpga docker && make && make sim && make sim-full
+```
+
+After `gen/build.py`, run `kicad-cli sch upgrade --force` on each `.kicad_sch` to get the KiCad 10 file format.

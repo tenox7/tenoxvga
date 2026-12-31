@@ -20,6 +20,7 @@ POWER_SYM = {n: f'power:{n}' for n in design.POWER_NETS}
 GRID = 2.54
 STUB = 2.54
 WARN = []
+NO_BOM = {'Connector:TestPoint'}   # copper only, plus solder jumpers
 
 # ------------------------------------------------------------------ symbols
 CUSTOM = {}
@@ -129,7 +130,9 @@ def unit_map(p):
     for (x, y), pins in groups.items():
         if p.pins.get('@power'):
             nm = pins[0]['name']
-            net = ('VCCAUX' if nm.startswith('VCCAUX') else '+3V3' if nm.startswith('VCCIO')
+            over = p.pins['@power'] if isinstance(p.pins['@power'], dict) else {}
+            net = (over[nm] if nm in over else
+                   'VCCAUX' if nm.startswith('VCCAUX') else '+3V3' if nm.startswith('VCCIO')
                    else '+1V1' if nm.startswith('VCC') else 'GND' if nm.startswith('GND') else None)
         else:
             nets = {p.pins[q['num']] for q in pins if q['num'] in p.pins}
@@ -168,6 +171,7 @@ for net in sorted(net_sheets):
     if needs and 'power_out' not in net_types[net]:
         sh = 'power' if net in design.POWER_NETS else sorted(net_sheets[net], key=SHEETS.index)[0]
         f = design.Part('#FLG', 'power:PWR_FLAG', 'PWR_FLAG', '', {'1': net})
+        f.block = 'Power flags (for ERC only, not parts)'
         f.groups = unit_map(f)
         sheet_parts[sh].append(f)
         net_types[net].add('power_out')
@@ -257,15 +261,24 @@ class Sheet:
             self.items.append([S('label'), net, [S('at'), fmtc(a[0]), fmtc(a[1]), ang], [S('fields_autoplaced'), S('yes')],
                                effects(just), [S('uuid'), self.u('l')]])
 
+    def box(self, title, a, b):
+        self.items.append([S('rectangle'), [S('start'), fmtc(a[0]), fmtc(a[1])], [S('end'), fmtc(b[0]), fmtc(b[1])],
+                           [S('stroke'), [S('width'), 0], [S('type'), S('dash')]], [S('fill'), [S('type'), S('none')]],
+                           [S('uuid'), self.u('box')]])
+        self.items.append([S('text'), title, [S('exclude_from_sim'), S('no')],
+                           [S('at'), fmtc(a[0] + 1.27), fmtc(a[1] + 1.27), 0],
+                           [S('effects'), [S('font'), [S('size'), 1.8, 1.8], [S('bold'), S('yes')]],
+                            [S('justify'), S('left'), S('top')]], [S('uuid'), self.u('bt')]])
+
     def text(self, t, a, size=1.27):
         self.items.append([S('text'), t, [S('exclude_from_sim'), S('no')], [S('at'), a[0], a[1], 0],
                            effects('left top', size=size), [S('uuid'), self.u('t')]])
 
-    def symbol(self, lib_id, ref, value, fp, at, unit=1, r=0, dnp=False, path=None, prop_pos=None):
+    def symbol(self, lib_id, ref, value, fp, at, unit=1, r=0, dnp=False, path=None, prop_pos=None, fields=None):
         s = get_sym(lib_id)
         su = self.u('s', ref, unit)
         o = [S('symbol'), [S('lib_id'), lib_id], [S('at'), fmtc(at[0]), fmtc(at[1]), r], [S('unit'), unit],
-             [S('exclude_from_sim'), S('no')], [S('in_bom'), S('no' if ref.startswith('#') else 'yes')],
+             [S('exclude_from_sim'), S('no')], [S('in_bom'), S('no' if ref.startswith('#') or lib_id in NO_BOM or lib_id.startswith('Jumper:SolderJumper') else 'yes')],
              [S('on_board'), S('no' if ref.startswith('#') else 'yes')], [S('dnp'), S('yes' if dnp else 'no')],
              [S('uuid'), su]]
         vals = {'Reference': ref, 'Value': value, 'Footprint': fp}
@@ -290,6 +303,8 @@ class Sheet:
             if name == 'Footprint' and not val:
                 val = pr[2]
             o.append([S('property'), name, val, [S('at'), fmtc(pos[0]), fmtc(pos[1]), ang], eff])
+        for name, val in (fields or {}).items():  # extra fields (MPN, LCSC, Voltage): hidden, for the BOM
+            o.append([S('property'), name, val, [S('at'), fmtc(at[0]), fmtc(at[1]), 0], effects(hide=True)])
         seen = set()
         for q in sym_pins(s, unit):
             if q['num'] not in seen:
@@ -350,18 +365,55 @@ def plan(p):
 PAPERS = [('A4', 297, 210), ('A3', 420, 297), ('A2', 594, 420), ('A1', 841, 594), ('A0', 1189, 841)]
 
 
-def pack(parts, width):
-    gap, x, y, rowh, placed = 3.81, 12.7, 20.32, 0, []
+BLOCK_W = 110      # mm: small blocks wrap their parts at this width
+BLOCK_PAD = 3.81   # mm: space inside the block box
+BLOCK_HEAD = 6.35  # mm: block title height
+
+
+def pack_block(parts, maxw):
+    """Place a block's parts in rows. Positions relative to the block origin.
+    A tall first part (a big IC) goes on the left, the other parts in rows to its right."""
+    gap, x, y, rowh, wmax, placed = 3.81, 0.0, 0.0, 0.0, 0.0, []
+    (x0, y0, x1, y1), body = plan(parts[0])
+    if y1 - y0 > 60 and len(parts) > 1:
+        X, Y = snap(-x0), snap(-y0)
+        sub, sw, shh = pack_block(parts[1:], BLOCK_W)
+        dx = snap(X + x1 + 2 * gap)
+        return ([(parts[0], (X, Y), body)] + [(p, (dx + px, py), bd) for p, (px, py), bd in sub],
+                dx + sw, max(y1 - y0, shh))
     for p in parts:
         (x0, y0, x1, y1), body = plan(p)
-        w, h = x1 - x0, y1 - y0
-        if x + w > width - 12.7 and x > 12.7:
-            x, y, rowh = 12.7, y + rowh + gap, 0
+        w = x1 - x0
+        if x + w > maxw and x > 0:
+            x, y, rowh = 0.0, y + rowh + gap, 0.0
         X, Y = snap(x - x0), snap(y - y0)
         placed.append((p, (X, Y), body))
         x = X + x1 + gap
+        wmax = max(wmax, X + x1)
         rowh = max(rowh, Y + y1 - y)
-    return placed, y + rowh
+    return placed, wmax, y + rowh
+
+
+def pack(parts, width):
+    """Group parts by function block (design.block), pack each block, then pack the blocks."""
+    blocks = collections.OrderedDict()
+    for p in parts:
+        blocks.setdefault(p.block, []).append(p)
+    gap, x, y, rowh, placed, boxes = 5.08, 12.7, 12.7, 0, [], []
+    for name, bparts in blocks.items():
+        maxw = max([BLOCK_W] + [plan(p)[0][2] - plan(p)[0][0] for p in bparts[1:] or bparts])
+        bp, w, h = pack_block(bparts, maxw)
+        w = max(w, text_w(name, 1.8) + 2)
+        bw, bh = w + 2 * BLOCK_PAD, h + 2 * BLOCK_PAD + BLOCK_HEAD
+        if x + bw > width - 12.7 and x > 12.7:
+            x, y, rowh = 12.7, y + rowh + gap, 0
+        ox, oy = snap(x + BLOCK_PAD), snap(y + BLOCK_PAD + BLOCK_HEAD)
+        for p, (X, Y), body in bp:
+            placed.append((p, (ox + X, oy + Y), body))
+        boxes.append((name, x, y, x + bw, y + bh))
+        x += bw + gap
+        rowh = max(rowh, bh)
+    return placed, y + rowh, boxes
 
 
 def build_sheet(name):
@@ -369,14 +421,17 @@ def build_sheet(name):
     parts = sheet_parts[name]
     # keep multi-unit groups and the largest ICs first in their own row order (as listed in design.py)
     for paper, W, H in PAPERS:
-        placed, bottom = pack(parts, W)
+        placed, bottom, boxes = pack(parts, W)
         if bottom < H - 40:
             break
+    for name, x0, y0, x1, y1 in boxes:
+        sh.box(name, (x0, y0), (x1, y1))
     for p, (X, Y), (bx0, by0, bx1, by1) in placed:
         pp = None
         if p.lib_id.startswith('tenoxvga2:'):
             pp = {'Reference': (X + bx0, Y + by0 - 3.2), 'Value': (X + bx0, Y + by1 + 2.6)}
-        sh.symbol(p.lib_id, p.ref, p.value, footprint_of(p), (X, Y), unit=p.unit, dnp=p.dnp, prop_pos=pp)
+        sh.symbol(p.lib_id, p.ref, p.value, footprint_of(p), (X, Y), unit=p.unit, dnp=p.dnp, prop_pos=pp,
+                  fields=p.fields)
         for (x, y), d, net, _ in p.groups:
             a = (X + x, Y + y)
             if net == 'NC':
@@ -393,7 +448,7 @@ def build_sheet(name):
 
 def title_block(title, page):
     return [S('title_block'), [S('title'), title], [S('date'), DATE], [S('rev'), '2.0-draft'],
-            [S('comment'), 1, 'Auto-generated by gen/build.py from gen/design.py. Parts are auto-placed: move as needed.'],
+            [S('comment'), 1, 'Auto-generated by gen/build.py from gen/design.py. Parts are auto-placed in function blocks.'],
             [S('comment'), 2, 'Nets connect by label name. Global labels go across sheets.']]
 
 
@@ -469,3 +524,5 @@ for name in SHEETS:
 print('global nets:', len(GLOBAL), 'nets:', len(net_pins))
 for w in WARN:
     print('WARN', w)
+for m in design.NO_LCSC:
+    print('NO LCSC part number:', m)
