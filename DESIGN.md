@@ -307,7 +307,15 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 2. ~~Check every part against its datasheet~~ done (REVIEW.md).
 3. ~~LCSC part numbers~~ done: `kicad/bom.csv`.
 4. ~~FPGA HDL~~ done: `fpga/`, timing met in all 3 modes, pixel-perfect simulation.
-5. Schematic review (REVIEW.md), then firmware (RP2040), layout, prototype.
+5. Choose the FPGA source: JLC global sourcing, consigned, or BGA-256 (new pin plan). Blocks layout.
+6. Schematic review (REVIEW.md). Fix findings in `gen/design.py`.
+7. RP2040 firmware: FPGA load, Si5351 lock loop, phase scan, EDID mode select, USB. Can start now.
+8. PCB layout: 4 layers, about 85 × 41 mm, TMDS pairs matched, ECL coupled pair.
+9. Update the 3D-printed case.
+10. Order 5 assembled prototypes (JLCPCB).
+11. Bring-up (section 17). Calibrate h_start on a real TT.
+
+Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. ULX3S) with a Si5351 breakout.
 
 ## 19. KiCad project (`kicad/`)
 
