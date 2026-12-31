@@ -2,7 +2,7 @@
 
 Atari TT TT-HIGH video (1280×960, ECL) to HDMI. Frame-locked to the TT, pixel perfect.
 
-Status: schematic and FPGA ready for review, no PCB layout yet. Start with [REVIEW.md](REVIEW.md).
+Status: schematic, FPGA and firmware ready for review, no PCB layout yet. Start with [REVIEW.md](REVIEW.md).
 
 | Part | Where |
 |---|---|
@@ -10,6 +10,7 @@ Status: schematic and FPGA ready for review, no PCB layout yet. Start with [REVI
 | Schematic (KiCad 10) | `kicad/tenoxvga2.kicad_pro`, PDF: `kicad/tenoxvga2.pdf` |
 | BOM (JLCPCB) | `kicad/bom.csv` |
 | FPGA (ECP5, Verilog) | `fpga/` |
+| Firmware (RP2040, C) | `fw/` |
 
 ## Output modes
 
@@ -26,6 +27,7 @@ The schematic is generated from `kicad/gen/design.py`. Do not edit the `.kicad_s
 ```
 cd kicad && python3 gen/build.py . gen/ecp5u25.csv && python3 gen/check.py && python3 gen/export.py
 cd fpga && docker build -t tenoxvga-fpga docker && make && make sim
+cd fw && docker build -t tenoxvga-fw docker && make
 ```
 
 ## License

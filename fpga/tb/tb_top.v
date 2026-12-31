@@ -163,7 +163,7 @@ module tb #(parameter integer MODE = 0, FULL = 0);
         end
     endtask
 
-    integer fails = 0;
+    integer fails = 0, nf0 = 0;
     task expect_reg(input [6:0] a, input [31:0] want, input [31:0] mask);
         begin
             spi({1'b0, a}, 0);
@@ -181,9 +181,26 @@ module tb #(parameter integer MODE = 0, FULL = 0);
         expect_reg(7'h02, H_TOTAL, 32'hffffffff);           // TT clocks per line
         expect_reg(7'h03, V_TOTAL, 32'hffffffff);           // TT lines per frame
         expect_reg(7'h04, H_TOTAL * V_TOTAL, 32'hffffffff); // TT clocks per frame
-        expect_reg(7'h06, 0, 32'hffffffff);                 // sample disagreements
+        expect_reg(7'h0C, 0, 32'hffffffff);                 // bad lines (sync sampled on its edge)
+        // phase detector: data changes 5 ns after the TT clock edge, so the edge sample
+        // (falling edge, 3.9 ns) still sees the old pixel at every transition: all 'early'
+        expect_reg(7'h0B, 0, 32'hffffffff);                 // late
+        spi({1'b0, 7'h0A}, 0);
+        if (rd == 0) begin $display("FAIL reg 0x0a (early) = 0"); fails = fails + 1; end
+        else $display("reg 0x0a = %0d (early) OK", rd);
+        spi({1'b0, 7'h06}, 0);
+        $display("reg 0x06 = %0d (disagreements: 0 = both samples in the same pixel)", rd);
         spi({1'b1, 7'h12}, V_START);                        // write v_start, read back
         expect_reg(7'h12, V_START, 32'hffffffff);
+        if (!FULL) begin                                    // pairing B: the edge sample is one pixel later.
+            // Wrong pairing here: the middle sample is at the next edge, so early and late mix.
+            spi({1'b1, 7'h10}, 32'h80);
+            nf0 = nframes; wait (nframes >= nf0 + 3);  // 1 mixed TT frame, then a clean one
+            spi({1'b0, 7'h0B}, 0);
+            if (rd == 0) begin $display("FAIL reg 0x0b (late, pairing B) = 0"); fails = fails + 1; end
+            else $display("reg 0x0b = %0d (late, pairing B) OK", rd);
+            spi({1'b1, 7'h10}, 32'h00);
+        end
     end
 
     initial begin

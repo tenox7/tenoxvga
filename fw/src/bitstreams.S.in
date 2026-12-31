@@ -1,0 +1,16 @@
+// FPGA bitstreams, one per output mode (fpga/build/top_mode*.bit, made by make -C fpga).
+// CMake fills in the paths.
+    .section .rodata.bitstreams
+    .balign 4
+    .global bit0_start, bit0_end, bit1_start, bit1_end, bit2_start, bit2_end
+bit0_start:
+    .incbin "@BITDIR@/top_mode0.bit"
+bit0_end:
+    .balign 4
+bit1_start:
+    .incbin "@BITDIR@/top_mode1.bit"
+bit1_end:
+    .balign 4
+bit2_start:
+    .incbin "@BITDIR@/top_mode2.bit"
+bit2_end:

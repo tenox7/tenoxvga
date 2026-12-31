@@ -107,19 +107,18 @@ Receiver: TI SN65LVDS34 (dual) or SN65LVDS33 (quad).
 
 ## 7. Clock lock (genlock)
 
-Goal: one clock that is exactly the TT pixel clock. Then output timing is an exact ratio of it.
+Goal: one clock that is exactly the TT pixel clock, in phase with the TT pixels. Then output timing is an exact ratio of it.
 
-1. Si5351A (25 MHz crystal) makes PIXCLK ≈ 128.86 MHz. CLK0 MultiSynth = 6 (integer), VCO ≈ 773 MHz (range 600–900). PLL-A feedback is fractional: fine trim.
-2. FPGA counts PIXCLK per TT line. Target: exactly 1792.
-3. FPGA measures phase of the TT HSYNC edge against its line counter.
-4. RP2040 reads the error (SPI), runs a PI loop, writes Si5351 PLL-A numerator (I2C).
-5. Start-up: FPGA measures line period with the 25 MHz reference. RP2040 sets the first frequency. Then the fine loop locks.
-6. Lock = 1792 clocks per line and 1004 lines per frame, stable for N frames.
+1. Si5351A (25 MHz crystal) makes PIXCLK ≈ 128.86 MHz. CLK0 MultiSynth = 6 (integer), VCO ≈ 773 MHz (range 600–900). PLL-A feedback is fractional: step 3.97 Hz (0.031 ppm), with sigma-delta for finer steps. The RP2040 writes it once per TT frame (I2C).
+2. Frequency: the FPGA counts capture clocks per TT frame. Target: 1792 × 1004 = 1799168. The RP2040 averages 4, then 16, then 64 frames and sets the frequency.
+3. Phase: 2 samples per pixel (DDR). q0 is the data sample. The other sample is half a pixel away, on the edge. At each video edge the FPGA says if it saw the old pixel ('early') or the new one ('late'). Counts per frame: registers 0x0A, 0x0B.
+4. RP2040 PI loop on p = (late − early) / (late + early). Si5351 higher = samples earlier. kp 3 Hz, ki 0.15 Hz per frame. When the loop holds the edge sample on the edge, q0 is in the centre of the eye.
+5. Clock slip (frame count ≠ 1799168) adds a frequency term. So the loop can not stay one pixel off.
+6. Pairing: the Q0/Q1 order of IDDRX1F is not documented. So the edge sample is q1 of this pixel or of the one before (ctrl[7]). With the wrong one, p does not swing to both signs during a small frequency offset. The firmware tries both, keeps the right one and saves it in flash.
+7. No picture detail (few edges): hold, follow drift with the frame count. Lock again only after 16 frames with detail.
+8. Model in `fw/test/test_host.c`: jitter, TT drift, crystal error, blank screen, both pairings. Locks in 183–239 frames (2.6–3.3 s). q0 stays ≥ 0.31 pixel from the edges (0.5 = centre).
 
-Sample point:
-- ECP5 PLL makes the sample clock from PIXCLK with dynamic phase steps (≈ 1/8 VCO period, ≈ 0.2 ns; ≈ 40 steps per pixel).
-- RP2040 scans all phase steps and counts errors per step → eye map → picks centre.
-- 2 samples per pixel (DDR). Disagreement counter = quality meter.
+Phase scan (diagnostic, `eye` command): the ECP5 PLL steps the sample clock (1/8 VCO period, ≈ 0.19 ns; 40 steps per pixel). Shows early, late and disagree per step.
 
 Output clock: ECP5 PLL from PIXCLK with a fixed ratio. Output frame time = TT frame time, exactly. No drift, no dropped frames, no tearing.
 
@@ -152,7 +151,7 @@ Modules:
 
 | Module | Function |
 |---|---|
-| ecl_capture | DDR sample at set phase, 2-sample vote, error count |
+| ecl_capture | DDR sample, edge phase detector (early/late), disagree count |
 | tt_timing | H/V counters on PIXCLK, sync window check, flywheel |
 | lock_meas | clocks per line, HSYNC edge phase, line period vs 25 MHz |
 | line_buf | dual-port BRAM ring, 128 × 1280 bit |
@@ -194,8 +193,8 @@ Power filter (Lattice FPGA-TN-02038): VCC 2 × 10 µF + 100 nF per pin; VCCAUX 1
 - Si5351 setup and lock loop (I2C).
 - Reads EDID over DDC (through TPD12S016).
 - USB device on the USB-C port: CDC serial for diagnostics, UF2 for firmware + bitstream update.
-- Button: short = OSD diagnostics, long = next mode.
-- LEDs: power, lock.
+- Button: short = test pattern, long (1 s) = next mode (auto, 0, 1, 2).
+- LEDs: power, lock, status.
 
 GPIO map:
 
@@ -243,11 +242,11 @@ Estimate: ≈ 1.5 W. Any USB port or charger works.
 
 ## 13. Diagnostics (no scope)
 
-Shown on OSD (button) and USB serial:
+Shown on USB serial (OSD: not yet):
 - H freq, V freq, measured pixel clock, lines per frame, clocks per line.
 - Lock state, loop error, Si5351 trim value.
-- Eye map (errors per phase step), eye width in ps.
-- Vote-disagree count, bad-sync count per second.
+- Eye map (early, late, disagree per phase step).
+- Disagree count, bad lines per frame.
 - Selected mode, EDID summary.
 
 Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px lines) without a TT.
@@ -289,6 +288,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | 5 | ECP5 phase-step size, PLL limits | Check Lattice TN-02200 |
 | 6 | TFP410 rated 0–70 °C | OK for desk use |
 | 7 | LFE5U-25F-6TG144C is not stocked at LCSC | JLC global sourcing from Mouser (REVIEW.md decision 1) |
+| 8 | Mode 1 needs 153 MHz. Many 1280×1024 monitors declare 135–140 MHz max | EDID check then picks mode 2 or 0. Test on real monitors |
 
 ## 17. Bring-up (no scope)
 
@@ -296,7 +296,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 2. RP2040 loads FPGA. FPGA test pattern on HDMI (no TT).
 3. Connect TT. Read H/V freq on USB serial.
 4. Lock loop: check 1792 clocks per line, stable.
-5. Phase scan: read eye map. Pick centre.
+5. Genlock: pairing found and saved (`s`). `eye` shows the eye.
 6. Picture. Check disagree counter = 0 for minutes.
 7. Try termination options. Keep the widest eye.
 8. Test each output mode on 2–3 monitors.
@@ -309,7 +309,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 4. ~~FPGA HDL~~ done: `fpga/`, timing met in all 3 modes, pixel-perfect simulation.
 5. ~~FPGA source~~ done: TQFP-144 via JLC global sourcing from Mouser (REVIEW.md decision 1).
 6. Schematic review (REVIEW.md). Fix findings in `gen/design.py`.
-7. RP2040 firmware: FPGA load, Si5351 lock loop, phase scan, EDID mode select, USB. Can start now.
+7. ~~RP2040 firmware~~ done: `fw/` (section 21). Builds, host tests pass. Not run on hardware.
 8. PCB layout: 4 layers, about 85 × 41 mm, TMDS pairs matched, ECL coupled pair.
 9. Update the 3D-printed case.
 10. Order 5 assembled prototypes (JLCPCB).
@@ -334,8 +334,20 @@ Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. UL
 - `rtl/`: top.v (mode table, registers), ecl_capture (IDDR), tt_timing (capture counters, ring write),
   line_buf (16 × DP16KD, output register), out_timing (6-stage pipeline), tfp410_if, spi_regs, PLLs.
 - One bitstream per output mode (MODE 0, 1, 2). The RP2040 loads the one it needs.
-- `make` builds all 3 in Docker. Timing (nextpnr, speed 6): output clock 187 / 199 / 193 MHz max
-  for 128.9 / 153.0 / 161.1 MHz needed. Capture 146–174 MHz for 128.9 MHz. About 1460 LUT, 16 of 56 BRAM.
+- `make` builds all 3 in Docker. Timing (nextpnr, speed 6): output clock 187 / 192 / 202 MHz max
+  for 128.9 / 153.0 / 161.1 MHz needed. Capture 155–165 MHz for 128.9 MHz. About 1580 LUT, 16 of 56 BRAM.
 - `make sim`: short-frame simulation, mode 0. `make sim-full`: real 1792×1004 TT frames, all modes.
   Both: 0 wrong pixels, no tearing, registers read back over SPI.
 - `h_start` = clocks from the HSYNC edge to pixel 0 (572 from TT documents; calibrate on the real TT).
+
+## 21. Firmware (`fw/`)
+
+- RP2040, Pico SDK 2.1.1, C. The 3 bitstreams are linked in: one UF2 updates all. 565 KB of 2 MB.
+- Start: Si5351 on, EDID → mode, FPGA load (slave SPI, 25 MHz), registers. TFP410 on when the output PLL is locked.
+- Each TT frame (FPGA IRQ): read the measurements, genlock step (section 7), Si5351 write.
+- Learns, saves in flash: the pairing (ctrl[7]); the sync edge. If lines change length, it samples HSYNC/VSYNC on the other clock edge (ctrl[6]).
+- Registers: header of `fpga/rtl/top.v`.
+- USB serial and UART: `help`, `s` status, `w` watch, `eye`, `edid`, `mode`, `h`, `v`, `inv`, `pat`, `reg`, `save`, `boot`.
+- Files: main.c, fpga.c (config, register SPI), si5351.c, genlock.c, edid.c (mode choice), modes.c (vreset), settings.c (last flash sector).
+- `make` builds the UF2 in Docker; needs `make -C ../fpga`. `make test`: host tests.
+- Not run on hardware yet.

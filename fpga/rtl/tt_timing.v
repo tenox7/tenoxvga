@@ -16,6 +16,8 @@ module tt_timing #(
     input             vs,           // synchronized, 1 = sync active
     input             pix,
     input             disagree,
+    input             early,        // phase detector (ecl_capture)
+    input             late,
     input      [11:0] h_start,      // clocks from HSYNC leading edge to pixel x = 0
     input      [10:0] v_start,      // lines from frame start to line y = 0
     // line buffer write port
@@ -28,6 +30,9 @@ module tt_timing #(
     output reg [10:0] m_lines = 0,       // lines in the last frame (want 1004)
     output reg [23:0] m_frame_clks = 0,  // clocks in the last frame (want 1792*1004)
     output reg [19:0] m_disagree = 0,    // sample disagreements in the active window
+    output reg [19:0] m_early = 0,       // phase detector counts in the active window
+    output reg [19:0] m_late = 0,
+    output reg [10:0] m_badlines = 0,    // lines whose length differs from the line before
     output reg [10:0] m_xmin = 0,        // box of lit pixels in the window
     output reg [10:0] m_xmax = 0,
     output reg [10:0] m_ymin = 0,
@@ -37,7 +42,10 @@ module tt_timing #(
     reg [11:0] hcnt = 0;
     reg [10:0] vcnt = 0;
     reg [23:0] fcnt = 0;
-    reg [19:0] dcnt = 0;
+    reg [19:0] dcnt = 0, ecnt = 0, lcnt = 0;
+    reg [10:0] bcnt = 0;
+    reg [11:0] last_len = 0;
+    reg        len_chk = 0;              // 1 clock after HSYNC: compare the 2 last line lengths
     reg [10:0] xmin = 11'h7ff, xmax = 0, ymin = 11'h7ff, ymax = 0;
 
     // active window run
@@ -61,16 +69,28 @@ module tt_timing #(
 
         if (vs_rise) vs_pend <= 1'b1;
 
+        // bad lines: the line that just ended differs in length from the one before
+        // (counted 1 clock after HSYNC, so the last line of a frame goes to the next frame)
+        len_chk <= hs_rise;
+        if (len_chk && m_line_clks != last_len && bcnt != 11'h7ff) bcnt <= bcnt + 1'b1;
+
         // line and frame counters
         if (hs_rise) begin
             hcnt        <= 12'd0;
             m_line_clks <= hcnt + 1'b1;
+            last_len    <= m_line_clks;
             if (frame) begin
                 vcnt         <= 11'd0;
                 vs_pend      <= 1'b0;
                 m_lines      <= vcnt + 1'b1;
                 m_frame_clks <= fcnt + 1'b1;
                 m_disagree   <= dcnt;
+                m_early      <= ecnt;
+                m_late       <= lcnt;
+                m_badlines   <= bcnt;
+                ecnt <= 20'd0;
+                lcnt <= 20'd0;
+                bcnt <= 11'd0;
                 m_xmin <= xmin; m_xmax <= xmax; m_ymin <= ymin; m_ymax <= ymax;
                 fcnt <= 24'd0;
                 dcnt <= 20'd0;
@@ -103,6 +123,8 @@ module tt_timing #(
                 waddr <= {y[6:0], x[10:4]};
             end
             if (disagree) dcnt <= dcnt + 1'b1;
+            if (early) ecnt <= ecnt + 1'b1;
+            if (late)  lcnt <= lcnt + 1'b1;
             if (pix) begin
                 if (x < xmin) xmin <= x;
                 if (x > xmax) xmax <= x;

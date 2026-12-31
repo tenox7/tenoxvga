@@ -23,8 +23,13 @@
 //   0x06 R  sample disagreements per frame (eye quality)
 //   0x07 R  lit-pixel box x: [26:16] xmax, [10:0] xmin   0x08 R  same for y
 //   0x09 R  frame counter
+//   0x0A R  phase detector 'early' count per frame   0x0B R  'late' count per frame
+//           (genlock: early = late when the data sample is in the middle of the eye)
+//   0x0C R  bad lines per frame (line length changed: HSYNC sampled on its edge)
 //   0x10 RW control: [0] force test pattern [1] invert video [2] sample select
 //           [3] HSYNC active high [4] VSYNC active high [5] IRQ enable
+//           [6] sample HSYNC/VSYNC on the falling clock edge (use when 0x0C > 0)
+//           [7] phase detector pairing B (edge sample = q1 of the next pixel)
 //   0x11 RW h_start (clocks from HSYNC edge to x=0)   0x12 RW v_start (lines to y=0)
 //   0x13 RW vreset (output line number at TT frame start; sets the lag, see DESIGN.md)
 //   0x14 W  phase step: each write moves the capture clock one 45-degree VCO step,
@@ -118,11 +123,13 @@ module top #(
     wire [11:0] m_line_clks;
     wire [10:0] m_lines, m_xmin, m_xmax, m_ymin, m_ymax;
     wire [23:0] m_frame_clks;
-    wire [19:0] m_disagree;
+    wire [19:0] m_disagree, m_early, m_late;
+    wire [10:0] m_badlines;
     reg  [11:0] s_line_clks = 0;
     reg  [10:0] s_lines = 0, s_xmin = 0, s_xmax = 0, s_ymin = 0, s_ymax = 0;
     reg  [23:0] s_frame_clks = 0;
-    reg  [19:0] s_disagree = 0;
+    reg  [19:0] s_disagree = 0, s_early = 0, s_late = 0;
+    reg  [10:0] s_badlines = 0;
     reg  [15:0] s_frames = 0;
     reg         irq_tog = 0;
     wire        frame_r;
@@ -130,6 +137,7 @@ module top #(
     always @(posedge refclk) if (frame_r) begin
         s_line_clks <= m_line_clks; s_lines <= m_lines; s_frame_clks <= m_frame_clks;
         s_disagree <= m_disagree;
+        s_early <= m_early; s_late <= m_late; s_badlines <= m_badlines;
         s_xmin <= m_xmin; s_xmax <= m_xmax; s_ymin <= m_ymin; s_ymax <= m_ymax;
         s_frames <= s_frames + 1'b1;
         irq_tog <= ~irq_tog;
@@ -190,6 +198,9 @@ module top #(
             7'h07: r_rdata = {5'd0, s_xmax, 5'd0, s_xmin};
             7'h08: r_rdata = {5'd0, s_ymax, 5'd0, s_ymin};
             7'h09: r_rdata = {16'd0, s_frames};
+            7'h0A: r_rdata = {12'd0, s_early};
+            7'h0B: r_rdata = {12'd0, s_late};
+            7'h0C: r_rdata = {21'd0, s_badlines};
             7'h10: r_rdata = ctrl;
             7'h11: r_rdata = {20'd0, h_start};
             7'h12: r_rdata = {21'd0, v_start};
@@ -228,24 +239,30 @@ module top #(
     // ---------------------------------------------------------------- capture (clk_cap)
     wire [11:0] h_start_c;
     wire [10:0] v_start_c;
-    wire [3:0]  ctrl_c;
-    sync2 #(27) u_cc (.clk(clk_cap), .d({h_start, v_start, ctrl[4:1]}), .q({h_start_c, v_start_c, ctrl_c}));
+    wire [6:0]  ctrl_c;
+    sync2 #(30) u_cc (.clk(clk_cap), .d({h_start, v_start, ctrl[7:1]}), .q({h_start_c, v_start_c, ctrl_c}));
+    // HSYNC/VSYNC: first sample on the rising or the falling clock edge (ctrl[6]), so the
+    // sample point can be moved half a pixel away from the sync edge
+    reg hs_f = 0, vs_f = 0;
+    always @(negedge clk_cap) begin hs_f <= hs_in; vs_f <= vs_in; end
     wire hs_c, vs_c;
-    sync2 #(2) u_sc (.clk(clk_cap), .d({hs_in, vs_in}), .q({hs_c, vs_c}));
+    sync2 #(2) u_sc (.clk(clk_cap), .d(ctrl_c[5] ? {hs_f, vs_f} : {hs_in, vs_in}), .q({hs_c, vs_c}));
 
-    wire pix_c, dis_c;
-    ecl_capture u_cap (.clk(clk_cap), .pad(vid), .sel(ctrl_c[1]), .invert(ctrl_c[0]),
-                       .pix(pix_c), .disagree(dis_c));
+    wire pix_c, dis_c, early_c, late_c;
+    ecl_capture u_cap (.clk(clk_cap), .pad(vid), .sel(ctrl_c[1]), .invert(ctrl_c[0]), .pd_b(ctrl_c[6]),
+                       .pix(pix_c), .disagree(dis_c), .early(early_c), .late(late_c));
 
     wire        we;
     wire [13:0] waddr, raddr;
     wire [15:0] wdata, rdata;
     tt_timing #(.H_ACTIVE(1280), .V_ACTIVE(TT_V_ACTIVE)) u_tt (
         .clk(clk_cap), .hs(hs_c ^ ~ctrl_c[2]), .vs(vs_c ^ ~ctrl_c[3]),
-        .pix(pix_c), .disagree(dis_c), .h_start(h_start_c), .v_start(v_start_c),
+        .pix(pix_c), .disagree(dis_c), .early(early_c), .late(late_c),
+        .h_start(h_start_c), .v_start(v_start_c),
         .we(we), .waddr(waddr), .wdata(wdata),
         .frame_tog(frame_tog), .m_line_clks(m_line_clks), .m_lines(m_lines),
         .m_frame_clks(m_frame_clks), .m_disagree(m_disagree),
+        .m_early(m_early), .m_late(m_late), .m_badlines(m_badlines),
         .m_xmin(m_xmin), .m_xmax(m_xmax), .m_ymin(m_ymin), .m_ymax(m_ymax)
     );
 

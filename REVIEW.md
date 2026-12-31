@@ -1,6 +1,6 @@
 # TenoxVGA v2 — Review package
 
-Schematic and FPGA are ready for review. There is no PCB layout yet.
+Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 
 ## What to review
 
@@ -10,6 +10,7 @@ Schematic and FPGA are ready for review. There is no PCB layout yet.
 | `kicad/bom.csv` | BOM, JLCPCB format, LCSC part numbers |
 | `DESIGN.md` | Why the design is like this |
 | `fpga/` | Verilog (optional) |
+| `fw/` | RP2040 firmware, C (optional) |
 
 ## Status
 
@@ -20,9 +21,11 @@ Schematic and FPGA are ready for review. There is no PCB layout yet.
 | Footprints | every symbol pin is a pad (`gen/check.py`) | 202 parts, 0 problems |
 | Datasheets | 3 audits: power + input, FPGA + clock + MCU, HDMI | fixed, or open below |
 | FPGA pins | nextpnr with `tenoxvga2.lpf` | all pins legal, clocks on PLL pins |
-| FPGA timing | nextpnr, speed grade 6 | met in all 3 modes, margin ≥ 13 % |
+| FPGA timing | nextpnr, speed grade 6 | met in all 3 modes, margin ≥ 20 % |
 | Function | simulation, real TT frame, all modes | 0 wrong pixels, no tearing |
 | BOM | LCSC numbers | all fitted parts, except the FPGA |
+| Firmware | Pico SDK build | 0 warnings, 565 KB |
+| Genlock | host model (`fw/make test`): jitter, drift, blank screen, both pairings | locks in < 4 s, q0 ≥ 0.31 pixel from the edges |
 
 ## Changes after the datasheet audits
 
@@ -64,19 +67,20 @@ Schematic and FPGA are ready for review. There is no PCB layout yet.
 | 1 | TT ECL driver unknown | Solder jumpers on the termination; eye map |
 | 2 | Si5351 trim during run may glitch | Prototype. Plan B: VCXO |
 | 3 | Monitor rejects 71.6 Hz | Mode select from EDID; PSRAM 60 Hz option |
-| 4 | ECP5 phase step size | Scan by delay only, 40 steps per pixel |
+| 4 | IDDRX1F Q0/Q1 order not documented | Firmware finds the pairing and saves it |
 | 5 | FPGA stock at Mouser runs out (40-week lead time) | Order it with the first boards. Fallback: BGA-256 |
+| 6 | Mode 1 needs 153 MHz. Many 1280×1024 monitors declare 135–140 MHz max | EDID check then picks mode 2 or 0 |
 
 ## Firmware rules (RP2040)
 
-Not written yet. It must follow these rules:
+`fw/` follows these rules:
 
 - FPGA config (slave SPI): SN is a plain GPIO, low for the whole bitstream. CCLK ≤ 60 MHz.
 - INITN and DONE are open-drain: read them, or drive them low. Never drive them high.
 - Pull-downs on FPGA_IRQ and REG_MISO: bank 8 pins float during config.
 - Si5351: register 183 = 0x92 (8 pF crystal load). Drive 8 mA.
 - Si5351: CLK0 and CLK2 from PLL A, MultiSynth 6, same frequency. CLK1 = crystal pass-through (25 MHz REFCLK).
-- Capture phase scan: PHASEDIR = 0 (delay) only. 40 steps = 1 pixel; wrap around.
+- Genlock trims the Si5351, not the PLL phase. Phase scan (`eye`, diagnostic): PHASEDIR = 0 (delay). 40 steps = 1 pixel; wrap around.
 - TFP410: keep PD low until the FPGA is configured and the output PLL is locked.
 - Turn off the RP2040 pull-downs on GPIO15, GPIO18, GPIO19.
 - TPD12S016: never LS_OE high while CT_HPD is low.
@@ -106,6 +110,7 @@ Not written yet. It must follow these rules:
 ```
 cd kicad && python3 gen/build.py . gen/ecp5u25.csv && python3 gen/check.py && python3 gen/export.py
 cd fpga && docker build -t tenoxvga-fpga docker && make && make sim && make sim-full
+cd fw && docker build -t tenoxvga-fw docker && make test && make
 ```
 
 After `gen/build.py`, run `kicad-cli sch upgrade --force` on each `.kicad_sch` to get the KiCad 10 file format.
