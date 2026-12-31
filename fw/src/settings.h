@@ -5,7 +5,7 @@
 
 typedef struct {
     uint32_t magic, version;
-    int32_t mode_sel;          // -1 = auto (EDID), 0..2 = fixed output mode
+    int32_t mode_sel;          // -1 = auto (EDID), 0..4 = fixed output mode
     int32_t h_start, v_start;  // TT picture position
     uint8_t invert;            // video polarity
     uint8_t sync_fall;         // sample HSYNC/VSYNC on the falling edge (learned)

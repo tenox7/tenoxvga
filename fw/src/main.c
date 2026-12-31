@@ -3,7 +3,9 @@
 // Start: Si5351 clocks on, read the monitor EDID, choose the output mode, load its FPGA
 // bitstream, then once per TT frame: read the FPGA measurements, run the genlock loop,
 // trim the Si5351. TFP410 on only when the output PLL is locked.
-// MODE button: short = test pattern on/off, long (1 s) = next mode (auto, 0, 1, 2).
+// MODE button: short = test pattern on/off, long (1 s) = next mode (auto, 0..4).
+// Modes 0..2: 71.6 Hz, frame-locked, lag 0.03..1.4 ms. Modes 3, 4: 60 Hz with the PSRAM
+// frame buffer, for monitors that reject 71.6 Hz (lag 0.6..16 ms).
 // LEDs: LOCK = genlock locked. STAT: slow blink = no TT, fast blink = locking, on = locked.
 // USB serial (and UART on GP0/GP1): command line, "help".
 #include "board.h"
@@ -24,9 +26,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern const uint8_t bit0_start[], bit0_end[], bit1_start[], bit1_end[], bit2_start[], bit2_end[];
-static const uint8_t *const BIT_START[N_MODES] = {bit0_start, bit1_start, bit2_start};
-static const uint8_t *const BIT_END[N_MODES] = {bit0_end, bit1_end, bit2_end};
+extern const uint8_t bit0_start[], bit0_end[], bit1_start[], bit1_end[], bit2_start[], bit2_end[],
+    bit3_start[], bit3_end[], bit4_start[], bit4_end[];
+static const uint8_t *const BIT_START[N_MODES] = {bit0_start, bit1_start, bit2_start, bit3_start, bit4_start};
+static const uint8_t *const BIT_END[N_MODES] = {bit0_end, bit1_end, bit2_end, bit3_end, bit4_end};
 
 static settings_t cfg;
 static genlock_t gl;
@@ -134,6 +137,7 @@ static void load_mode(int m)
     uint32_t id, st;
     gpio_put(PIN_TFP_PDN, 0);
     cur_mode = m;
+    if (si_ok) si5351_clk2(MODES[m].pclk);     // PIXCLK_B: before the FPGA, so its PLL locks
     int e = fpga_load(BIT_START[m], BIT_END[m] - BIT_START[m], &id, &st);
     fpga_ok = (e == 0) && fpga_rd(R_ID) == FPGA_ID;
     printf("FPGA: mode %d (%s), %u bytes: %s, IDCODE %08lx, status %08lx, reg ID %08lx\n",
@@ -209,8 +213,14 @@ static void status(void)
     printf("picture: lit pixels x %lu..%lu, y %lu..%lu%s\n", (unsigned long)(bx & 0x7FF),
            (unsigned long)(bx >> 16 & 0x7FF), (unsigned long)(by & 0x7FF), (unsigned long)(by >> 16 & 0x7FF),
            pattern ? ", TEST PATTERN" : "");
-    printf("output: mode %d %s (%s), vreset %lu | monitor: HPD %d, %s %dx%d%s\n", cur_mode,
-           cur_mode >= 0 ? MODES[cur_mode].name : "-", mode_why, (unsigned long)fpga_rd(R_VRESET),
+    if (cur_mode >= 0 && MODE_IS_60(cur_mode)) {
+        uint32_t fb = fpga_rd(R_FB);
+        printf("frame buffer: PSRAM %s, reading buffer %c, late rows %lu (want 0)\n",
+               (fb & 2) ? "ready" : "NOT READY", (fb & 4) ? 'B' : 'A', (unsigned long)(fb >> 8 & 0xFF));
+    }
+    printf("output: mode %d %s %.1f Hz (%s), vreset %lu | monitor: HPD %d, %s %dx%d%s\n", cur_mode,
+           cur_mode >= 0 ? MODES[cur_mode].name : "-", cur_mode >= 0 ? mode_vfreq(cur_mode) : 0.0,
+           mode_why, (unsigned long)fpga_rd(R_VRESET),
            gpio_get(PIN_HPD), edid.valid ? edid.name : "(no EDID)", edid.native_w, edid.native_h,
            (edid.valid && cur_mode >= 0 && !edid_fits(&edid, cur_mode)) ? " OUT OF RANGE" : "");
     printf("power: VBUS %.2f V, -5V %.2f V, 1V1 %.2f V\n", adc_v(ADC_VBUS) * 2,
@@ -253,7 +263,7 @@ static void cmd(char *line)
     if (!a) return;
     if (!strcmp(a, "help") || !strcmp(a, "?")) {
         printf("s                status          w             status every second on/off\n"
-               "mode auto|0|1|2  output mode     edid          monitor data\n"
+               "mode auto|0..4   output mode     edid          monitor data\n"
                "h N, v N         TT picture position (h_start 572, v_start 40)\n"
                "inv 0|1          video polarity  pat 0|1       test pattern\n"
                "sync 0|1         sample sync on the falling edge\n"
@@ -269,8 +279,8 @@ static void cmd(char *line)
                ok ? "ok" : "none", edid.name, edid.native_w, edid.native_h, edid.vmin, edid.vmax,
                edid.hmin, edid.hmax, edid.pclk_max);
         for (int m = 0; m < N_MODES; m++)
-            printf("  mode %d %-9s %.2f kHz %.2f MHz: %s\n", m, MODES[m].name, mode_hfreq(m) / 1e3,
-                   mode_pclk(m) / 1e6, edid_fits(&edid, m) ? "fits" : "out of range");
+            printf("  mode %d %-12s %.1f Hz %.2f kHz %.2f MHz: %s\n", m, MODES[m].name, mode_vfreq(m),
+                   mode_hfreq(m) / 1e3, mode_pclk(m) / 1e6, edid_fits(&edid, m) ? "fits" : "out of range");
     } else if (!strcmp(a, "mode") && b) {
         cfg.mode_sel = !strcmp(b, "auto") ? -1 : atoi(b);
         if (cfg.mode_sel >= N_MODES) cfg.mode_sel = -1;

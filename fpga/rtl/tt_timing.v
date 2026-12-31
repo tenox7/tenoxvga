@@ -24,6 +24,8 @@ module tt_timing #(
     output reg        we = 0,
     output reg [13:0] waddr = 0,    // {y[6:0], x[10:4]}
     output reg [15:0] wdata = 0,    // bit n = pixel x[3:0] = n
+    output reg        row_done = 0, // 1-clock pulse with the last word of picture row row_y
+    output reg [10:0] row_y = 0,
     // frame start + measurements (stable between frame_tog toggles)
     output reg        frame_tog = 0,
     output reg [11:0] m_line_clks = 0,   // clocks in the last line (want 1792)
@@ -65,6 +67,7 @@ module tt_timing #(
         hs_d <= hs;
         vs_d <= vs;
         we   <= 1'b0;
+        row_done <= 1'b0;
         fcnt <= fcnt + 1'b1;
 
         if (vs_rise) vs_pend <= 1'b1;
@@ -122,6 +125,7 @@ module tt_timing #(
                 wdata <= {pix, acc[15:1]};
                 waddr <= {y[6:0], x[10:4]};
             end
+            if (x == H_ACTIVE - 1) begin row_done <= 1'b1; row_y <= y; end
             if (disagree) dcnt <= dcnt + 1'b1;
             if (early) ecnt <= ecnt + 1'b1;
             if (late)  lcnt <= lcnt + 1'b1;

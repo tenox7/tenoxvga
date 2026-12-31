@@ -19,18 +19,23 @@ module tb #(parameter integer MODE = 0, FULL = 0);
     localparam integer V_TOTAL = FULL ? 1004 : 64, V_ACT = FULL ? 960 : 40, V_START = FULL ? 40 : 12;
     localparam integer VS_LEN = 3;
     localparam integer VS_LEAD = 100;           // VSYNC starts this many clocks before HSYNC
-    // output mode (top.v table)
-    localparam integer OH_ACT = (MODE == 2) ? 1920 : 1280;
-    localparam integer OV_ACT = !FULL ? V_ACT : (MODE == 0) ? 960 : (MODE == 1) ? 1024 : 1080;
-    localparam integer X0 = (MODE == 2) ? 320 : 0, Y0 = (MODE == 0) ? 0 : (MODE == 1) ? 32 : 60;
-    localparam integer N_FRAMES = FULL ? 3 : 6; // output frames to check
-    localparam integer N_GOOD = FULL ? 2 : 3;   // last frames that must be perfect
+    // output mode (top.v table). MODE 3, 4: 60 Hz, PSRAM frame buffer, own output clock;
+    // short frames (FULL = 0): 68 output lines of 15.6 us = 1.19 TT frames, as 71.6 / 60 Hz
+    localparam integer FB60 = (MODE >= 3), WIDE = (MODE == 2 || MODE == 4);
+    localparam integer OH_ACT = WIDE ? 1920 : 1280;
+    localparam integer OV_ACT = !FULL ? V_ACT : (MODE == 0) ? 960 : WIDE ? 1080 : 1024;
+    localparam integer X0 = WIDE ? 320 : 0, Y0 = (!FULL || MODE == 0) ? 0 : WIDE ? 60 : 32;
+    localparam integer SIM_VT = FB60 ? 68 : V_TOTAL;
+    localparam real    TOUT = (MODE == 3) ? 9259.259 : 6734.007;    // ps, 108 / 148.5 MHz
+    localparam integer N_FRAMES = FB60 ? (FULL ? 4 : 12) : (FULL ? 3 : 6);  // output frames to check
+    localparam integer N_GOOD = FB60 ? (FULL ? 3 : 9) : (FULL ? 2 : 3);    // last frames that must be perfect
     localparam integer SEARCH_STEP = FULL ? 32 : 1;   // rows used in the offset search
     localparam real TSPI = 500000.0;            // ps, SPI half period (1 MHz)
 
     // ------------------------------------------------------------ clocks
-    reg ttclk = 0, refclk = 0;
+    reg ttclk = 0, refclk = 0, oclk = 0;
     always #(TPIX / 2) ttclk = ~ttclk;
+    always #(TOUT / 2) oclk = ~oclk;            // 60 Hz modes: Si5351 CLK2 from PLL B
     always #20000 refclk = ~refclk;             // 25 MHz
 
     // ------------------------------------------------------------ TT model
@@ -49,6 +54,7 @@ module tb #(parameter integer MODE = 0, FULL = 0);
     reg vid = 0, hs_n = 1, vs_n = 1;
     integer g, c, l, f, x, y, pv;
     realtime t_y0 = 0;                           // when TT line y=0, pixel 0 went out
+    realtime t_y0f [0:7];                        // same, per TT frame (frame mod 8)
     always @(posedge ttclk) begin
         g = tc / H_TOTAL;                        // global line number
         c = tc % H_TOTAL;                        // clock in the line
@@ -59,7 +65,7 @@ module tb #(parameter integer MODE = 0, FULL = 0);
         y = (l % V_TOTAL) - V_START;
         pv = (l >= 0 && x < H_ACT && y >= 0 && y < V_ACT) ? pixval(f, y, x) : 0;
         // launched 5 ns after the clock edge (TT shifter + ECL receiver delay)
-        if (l >= 0 && x == 0 && y == 0) t_y0 = $realtime + 5000;
+        if (l >= 0 && x == 0 && y == 0) begin t_y0 = $realtime + 5000; t_y0f[f % 8] = t_y0; end
         vid  <= #5000 pv[0];
         hs_n <= #5000 !(c < H_SYNC);                                     // active low
         vs_n <= #5000 !((((tc + VS_LEAD) / H_TOTAL) % V_TOTAL) < VS_LEN); // active low
@@ -71,22 +77,24 @@ module tb #(parameter integer MODE = 0, FULL = 0);
     wire miso, irq, idck, de, hs, vs, led;
     wire [11:0] d;
     wire [3:0] ps_d;
+    wire ps_clk, ps_cs;
     top #(
         .MODE(MODE), .TT_V_ACTIVE(V_ACT), .H_START_DEF(H_START), .V_START_DEF(V_START),
-        .SIM_V_TOTAL(FULL ? 0 : V_TOTAL), .SIM_V_ACTIVE(FULL ? 0 : V_ACT),
-        .TT_PRESENT_WIN(12), .TT_PRESENT_MIN(4)
+        .SIM_V_TOTAL(FULL ? 0 : SIM_VT), .SIM_V_ACTIVE(FULL ? 0 : V_ACT),
+        .TT_PRESENT_WIN(12), .TT_PRESENT_MIN(4), .PS_POR(FULL ? 15 : 10)
     ) dut (
-        .vid(vid), .hs_in(hs_n), .vs_in(vs_n), .pixclk_a(ttclk), .pixclk_b(ttclk), .refclk(refclk),
+        .vid(vid), .hs_in(hs_n), .vs_in(vs_n), .pixclk_a(ttclk), .pixclk_b(FB60 ? oclk : ttclk), .refclk(refclk),
         .reg_sck(sck), .reg_mosi(mosi), .reg_csn(csn), .reg_miso(miso), .fpga_irq(irq),
         .tfp_d(d), .tfp_idck(idck), .tfp_de(de), .tfp_hs(hs), .tfp_vs(vs), .fpga_led(led),
-        .vga_r(), .vga_g(), .vga_b(), .vga_hs(), .vga_vs(), .ps_clk(), .ps_cs(), .ps_d(ps_d)
+        .vga_r(), .vga_g(), .vga_b(), .vga_hs(), .vga_vs(), .ps_clk(ps_clk), .ps_cs(ps_cs), .ps_d(ps_d)
     );
+    psram_model #(.TPU(FULL ? 150.0e6 : 5.0e6)) u_psram (.ce_n(ps_cs), .sck(ps_clk), .sio(ps_d));
 
     // ------------------------------------------------------------ checker
     reg obuf [0:V_ACT * H_ACT - 1];
     integer oline = -1, ox = 0, exp_f = 0, nframes = 0, ngood = 0, bad_bus = 0, border = 0;
-    integer line_len_err = 0, dx, dy, k, m, best, bdx, bdy, m0;
-    realtime lag = 0;
+    integer line_len_err = 0, dx, dy, k, m, best, bdx, bdy, m0, cf, m1;
+    realtime lag = 0, t_o0 = 0;
     reg de_d = 0, vs_d = 0;
 
     function automatic integer count_bad(input integer ef, input integer ddx, input integer ddy,
@@ -106,6 +114,16 @@ module tb #(parameter integer MODE = 0, FULL = 0);
 
     task check_frame;
         begin
+            if (FB60) begin                      // the frame buffer shows a whole recent TT frame
+                cf = exp_f; m0 = count_bad(exp_f, 0, 0, 1);
+                for (k = 1; k <= 2; k = k + 1)
+                    if (m0 != 0 && exp_f - k >= 0) begin
+                        m1 = count_bad(exp_f - k, 0, 0, 1);
+                        if (m1 < m0) begin m0 = m1; cf = exp_f - k; end
+                    end
+                exp_f = cf;
+                lag = t_o0 - t_y0f[cf % 8];
+            end else
             m0 = count_bad(exp_f, 0, 0, 1);
             best = m0; bdx = 0; bdy = 0;
             if (m0 != 0)
@@ -134,6 +152,7 @@ module tb #(parameter integer MODE = 0, FULL = 0);
             if (oline == Y0) begin
                 exp_f = (tc / H_TOTAL) / V_TOTAL;      // TT frame on the wire now
                 lag = $realtime - t_y0;                // TT pixel 0,0 in -> out at the TFP410
+                t_o0 = $realtime;
             end
         end
         if (!de && de_d && oline >= 0 && ox != OH_ACT && nframes > 0)  // first lines: before lock
@@ -177,7 +196,11 @@ module tb #(parameter integer MODE = 0, FULL = 0);
     initial begin
         wait (nframes >= 2);
         expect_reg(7'h00, 32'h54564132, 32'hffffffff);      // ID "TVA2"
-        expect_reg(7'h01, FULL ? 32'h1f : 32'h0f, FULL ? 32'h1f : 32'h0f);  // locks, TT present, aligned, 1792x1004
+        if (FB60)   // locks, TT present, 1792x1004, PSRAM ready; not aligned (free-running output)
+            expect_reg(7'h01, FULL ? 32'h37 : 32'h27, FULL ? 32'h3f : 32'h2f);
+        else        // locks, TT present, aligned, 1792x1004
+            expect_reg(7'h01, FULL ? 32'h1f : 32'h0f, FULL ? 32'h1f : 32'h0f);
+        expect_reg(7'h16, FB60 ? 32'h0003 : 32'h0000, 32'hff03);   // 60 Hz: PSRAM ready, 0 late rows
         expect_reg(7'h02, H_TOTAL, 32'hffffffff);           // TT clocks per line
         expect_reg(7'h03, V_TOTAL, 32'hffffffff);           // TT lines per frame
         expect_reg(7'h04, H_TOTAL * V_TOTAL, 32'hffffffff); // TT clocks per frame
@@ -208,13 +231,15 @@ module tb #(parameter integer MODE = 0, FULL = 0);
                  H_ACT, V_ACT, H_TOTAL, V_TOTAL, MODE, OH_ACT, OV_ACT, X0, Y0);
         fork
             wait (nframes >= N_FRAMES);
-            #(FULL ? 80.0e9 : 12.0e9);                      // time limit: 80 ms / 12 ms
+            #(FB60 ? (FULL ? 100.0e9 : 20.0e9) : (FULL ? 80.0e9 : 12.0e9));   // time limit
         join_any
         #(100.0e6);                                         // let the SPI reads finish
         if (nframes < N_FRAMES) begin $display("FAIL: only %0d output frames", nframes); fails = fails + 1; end
         if (ngood < N_GOOD) begin $display("FAIL: last %0d frames not all perfect", N_GOOD); fails = fails + 1; end
         if (bad_bus) begin $display("FAIL: %0d samples with TFP data bits not all equal", bad_bus); fails = fails + 1; end
         if (line_len_err) begin $display("FAIL: %0d DE lines not %0d pixels", line_len_err, OH_ACT); fails = fails + 1; end
+        if (u_psram.errors) begin $display("FAIL: %0d PSRAM timing errors", u_psram.errors); fails = fails + 1; end
+        if (FB60) $display("PSRAM bursts: %0d", u_psram.bursts);
         if (fails) $display("RESULT: FAIL");
         else $display("RESULT: PASS (pixel perfect, last %0d frames)", ngood);
         $finish;

@@ -13,6 +13,10 @@
 //   1  1280x1024 @ 71.6 Hz, 132.887 MHz, 1757x1056 total  (x33/32, picture at Y0=32;
 //      inside the 1280x1024 @ 75 Hz limits: 135 MHz, 80 kHz)
 //   2  1920x1080 @ 71.6 Hz, 161.075 MHz, 2008x1120 total  (x5/4, picture at 320,60)
+//   3  1280x1024 @ 60 Hz,   108.000 MHz, 1688x1066 total  (VESA DMT, picture at Y0=32)
+//   4  1920x1080 @ 60 Hz,   148.500 MHz, 2200x1125 total  (CEA-861, picture at 320,60)
+//   Modes 3 and 4 are for monitors that reject 71.6 Hz: PSRAM frame buffer (fb60.v), free-running
+//   output clock (Si5351 CLK2 from its PLL B), lag 0.6..16 ms, about 1 in 6 TT frames not shown.
 //
 // Register map (SPI, see spi_regs.v):
 //   0x00 R  ID "TVA2"
@@ -36,6 +40,9 @@
 //   0x14 W  phase step: each write moves the capture clock one 45-degree VCO step,
 //           [0] = 1 advance, 0 = delay.  R: signed step count
 //   0x15 R  build MODE
+//   0x16 R  60 Hz frame buffer: [0] this is a 60 Hz mode [1] PSRAM ready [2] buffer read now
+//           [15:8] late rows (shown before they were read from the PSRAM; want 0)
+//   0x01 status [5]: PSRAM ready (60 Hz modes)
 module top #(
     parameter MODE    = 0,
     // TT input geometry and defaults (calibrated at run time by the RP2040)
@@ -47,7 +54,9 @@ module top #(
     parameter SIM_V_ACTIVE = 0,
     // TT present = more than TT_PRESENT_MIN HSYNC edges per 2^TT_PRESENT_WIN refclk clocks
     parameter TT_PRESENT_WIN = 18,
-    parameter TT_PRESENT_MIN = 512
+    parameter TT_PRESENT_MIN = 512,
+    // PSRAM start-up wait, 2^PS_POR capture clocks (254 us; shorter in simulation)
+    parameter PS_POR = 15
 ) (
     input         vid,
     input         hs_in,
@@ -76,18 +85,22 @@ module top #(
     inout  [3:0]  ps_d
 );
     // ---------------------------------------------------------------- output mode table
-    localparam OH_TOTAL  = (MODE == 0) ? 1792 : (MODE == 1) ? 1757 : 2008;
-    localparam OH_ACTIVE = (MODE == 2) ? 1920 : 1280;
-    localparam OH_FP     = (MODE == 2) ? 16 : (MODE == 1) ? 16 : 32;
-    localparam OH_SYNC   = (MODE == 2) ? 32 : (MODE == 1) ? 144 : 192;
-    localparam OV_TOTAL  = SIM_V_TOTAL  ? SIM_V_TOTAL  : (MODE == 0) ? 1004 : (MODE == 1) ? 1056 : 1120;
-    localparam OV_ACTIVE = SIM_V_ACTIVE ? SIM_V_ACTIVE : (MODE == 0) ? 960  : (MODE == 1) ? 1024 : 1080;
-    localparam OV_SYNC   = (MODE == 2) ? 5 : 3;
-    localparam OX0       = (MODE == 2) ? 320 : 0;
-    localparam OY0       = (MODE == 0) ? 0 : (MODE == 1) ? 32 : 60;
+    localparam FB60      = (MODE >= 3);
+    localparam WIDE      = (MODE == 2) || (MODE == 4);
+    localparam OH_TOTAL  = (MODE == 0) ? 1792 : (MODE == 1) ? 1757 : (MODE == 2) ? 2008 : (MODE == 3) ? 1688 : 2200;
+    localparam OH_ACTIVE = WIDE ? 1920 : 1280;
+    localparam OH_FP     = (MODE == 0) ? 32 : (MODE == 3) ? 48 : (MODE == 4) ? 88 : 16;
+    localparam OH_SYNC   = (MODE == 0) ? 192 : (MODE == 1) ? 144 : (MODE == 2) ? 32 : (MODE == 3) ? 112 : 44;
+    localparam OV_TOTAL  = SIM_V_TOTAL  ? SIM_V_TOTAL  :
+                           (MODE == 0) ? 1004 : (MODE == 1) ? 1056 : (MODE == 2) ? 1120 : (MODE == 3) ? 1066 : 1125;
+    localparam OV_ACTIVE = SIM_V_ACTIVE ? SIM_V_ACTIVE : (MODE == 0) ? 960 : WIDE ? 1080 : 1024;
+    localparam OV_FP     = (MODE == 3) ? 1 : (MODE == 4) ? 4 : 3;
+    localparam OV_SYNC   = WIDE ? 5 : 3;
+    localparam OX0       = WIDE ? 320 : 0;
+    localparam OY0       = (SIM_V_ACTIVE || MODE == 0) ? 0 : WIDE ? 60 : 32;
     // lag: output line at TT frame start, for v_start = V_START_DEF (DESIGN.md section 8)
     localparam VRESET_DEF = (MODE == 0) ? OV_TOTAL - (V_START_DEF + 2) :
-                            (MODE == 1) ? OV_TOTAL - 62 : OV_TOTAL - 98;
+                            (MODE == 1) ? OV_TOTAL - 62 : (MODE == 2) ? OV_TOTAL - 98 : 0;
 
     // ---------------------------------------------------------------- clocks
     wire clk_cap, clk_cap_fb, cap_lock;
@@ -103,8 +116,12 @@ module top #(
             pll_out_native p (.clkin(pixclk_b), .clkout0(clk_out), .clkout1(), .locked(out_lock));
         end else if (MODE == 1) begin : g_pll
             pll_out_1024 p (.clkin(pixclk_b), .clkout0(clk_out), .clkout1(), .locked(out_lock));
-        end else begin : g_pll
+        end else if (MODE == 2) begin : g_pll
             pll_out_1080 p (.clkin(pixclk_b), .clkout0(clk_out), .clkout1(), .locked(out_lock));
+        end else if (MODE == 3) begin : g_pll
+            pll_out_108 p (.clkin(pixclk_b), .clkout0(clk_out), .clkout1(), .locked(out_lock));
+        end else begin : g_pll
+            pll_out_148 p (.clkin(pixclk_b), .clkout0(clk_out), .clkout1(), .locked(out_lock));
         end
     endgenerate
 
@@ -181,6 +198,9 @@ module top #(
     wire out_aligned;                          // from out_timing (clk_out domain)
     wire out_aligned_r, cap_lock_r, out_lock_r;
     sync2 #(3) u_st (.clk(refclk), .d({out_aligned, cap_lock, out_lock}), .q({out_aligned_r, cap_lock_r, out_lock_r}));
+    wire       fb_ready, fb_buf, fb_ready_r, fb_buf_r;   // 60 Hz frame buffer (clk_cap domain)
+    wire [7:0] fb_late, fb_late_r;
+    sync2 #(10) u_fbs (.clk(refclk), .d({fb_late, fb_buf, fb_ready}), .q({fb_late_r, fb_buf_r, fb_ready_r}));
     wire frame_ok = (s_line_clks == 12'd1792) && (s_lines == 11'd1004);
 
     spi_regs u_spi (
@@ -190,7 +210,7 @@ module top #(
     always @(*) begin
         case (r_addr)
             7'h00: r_rdata = 32'h54564132;
-            7'h01: r_rdata = {27'd0, frame_ok, out_aligned_r, tt_present, out_lock_r, cap_lock_r};
+            7'h01: r_rdata = {26'd0, fb_ready_r, frame_ok, out_aligned_r, tt_present, out_lock_r, cap_lock_r};
             7'h02: r_rdata = {20'd0, s_line_clks};
             7'h03: r_rdata = {21'd0, s_lines};
             7'h04: r_rdata = {8'd0, s_frame_clks};
@@ -208,6 +228,7 @@ module top #(
             7'h13: r_rdata = {21'd0, vreset};
             7'h14: r_rdata = {{16{phase_pos[15]}}, phase_pos};
             7'h15: r_rdata = MODE;
+            7'h16: r_rdata = {16'd0, fb_late_r, 5'd0, fb_buf_r, fb_ready_r, FB60 ? 1'b1 : 1'b0};
             default: r_rdata = 32'hdeadbeef;
         endcase
     end
@@ -253,39 +274,43 @@ module top #(
     ecl_capture u_cap (.clk(clk_cap), .pad(vid), .sel(ctrl_c[1]), .invert(ctrl_c[0]), .pd_b(ctrl_c[6]),
                        .pix(pix_c), .disagree(dis_c), .early(early_c), .late(late_c));
 
-    wire        we;
-    wire [13:0] waddr, raddr;
-    wire [15:0] wdata, rdata;
+    wire        we, row_done_c;
+    wire [10:0] row_y_c;
+    wire [13:0] waddr, raddr, fb_raddr;
+    wire [15:0] wdata, rdata, ob_rdata;
     tt_timing #(.H_ACTIVE(1280), .V_ACTIVE(TT_V_ACTIVE)) u_tt (
         .clk(clk_cap), .hs(hs_c ^ ~ctrl_c[2]), .vs(vs_c ^ ~ctrl_c[3]),
         .pix(pix_c), .disagree(dis_c), .early(early_c), .late(late_c),
         .h_start(h_start_c), .v_start(v_start_c),
-        .we(we), .waddr(waddr), .wdata(wdata),
+        .we(we), .waddr(waddr), .wdata(wdata), .row_done(row_done_c), .row_y(row_y_c),
         .frame_tog(frame_tog), .m_line_clks(m_line_clks), .m_lines(m_lines),
         .m_frame_clks(m_frame_clks), .m_disagree(m_disagree),
         .m_early(m_early), .m_late(m_late), .m_badlines(m_badlines),
         .m_xmin(m_xmin), .m_xmax(m_xmax), .m_ymin(m_ymin), .m_ymax(m_ymax)
     );
 
+    // line_buf read port: output timing (71.6 Hz modes) or the PSRAM writer (60 Hz modes)
     line_buf u_buf (.wclk(clk_cap), .we(we), .waddr(waddr), .wdata(wdata),
-                    .rclk(clk_out), .raddr(raddr), .rdata(rdata));
+                    .rclk(FB60 ? clk_cap : clk_out), .raddr(FB60 ? fb_raddr : raddr), .rdata(rdata));
 
     // ---------------------------------------------------------------- output (clk_out)
     wire        tt_frame_o;
     wire [10:0] vreset_o;
     wire        pattern_o;
     toggle_sync u_fo (.clk(clk_out), .tog(frame_tog), .pulse(tt_frame_o));
+    wire        o_frame_start, o_row_done;
     sync2 #(12) u_co (.clk(clk_out), .d({vreset, ctrl[0] | ~(tt_present & cap_lock_r)}),
                       .q({vreset_o, pattern_o}));
 
     wire de, hs, vs, pix;
     out_timing #(
         .H_TOTAL(OH_TOTAL), .H_ACTIVE(OH_ACTIVE), .H_FP(OH_FP), .H_SYNC(OH_SYNC),
-        .V_TOTAL(OV_TOTAL), .V_ACTIVE(OV_ACTIVE), .V_FP(3), .V_SYNC(OV_SYNC),
+        .V_TOTAL(OV_TOTAL), .V_ACTIVE(OV_ACTIVE), .V_FP(OV_FP), .V_SYNC(OV_SYNC),
         .X0(OX0), .Y0(OY0), .PIC_W(1280), .PIC_H(TT_V_ACTIVE)
     ) u_out (
-        .clk(clk_out), .tt_frame(tt_frame_o), .vreset(vreset_o), .pattern(pattern_o),
-        .raddr(raddr), .rdata(rdata), .de(de), .hs(hs), .vs(vs), .pix(pix), .aligned(out_aligned)
+        .clk(clk_out), .tt_frame(FB60 ? 1'b0 : tt_frame_o), .vreset(vreset_o), .pattern(pattern_o),
+        .raddr(raddr), .rdata(FB60 ? ob_rdata : rdata), .de(de), .hs(hs), .vs(vs), .pix(pix),
+        .aligned(out_aligned), .frame_start(o_frame_start), .row_done(o_row_done)
     );
 
     tfp410_if u_tfp (
@@ -299,8 +324,43 @@ module top #(
         vga_hs <= hs; vga_vs <= vs;
     end
 
-    // PSRAM option (60 Hz fallback, not fitted): idle
-    assign ps_cs  = 1'b1;
-    assign ps_clk = 1'b0;
-    assign ps_d   = 4'bzzzz;
+    // ---------------------------------------------------------------- 60 Hz frame buffer (PSRAM)
+    generate
+        if (FB60) begin : g_fb
+            // output frame start and picture rows done -> capture clock
+            reg of_tog = 0, or_tog = 0;
+            always @(posedge clk_out) begin
+                if (o_frame_start) of_tog <= ~of_tog;
+                if (o_row_done)    or_tog <= ~or_tog;
+            end
+            wire o_frame_c, o_row_c;
+            toggle_sync u_of (.clk(clk_cap), .tog(of_tog), .pulse(o_frame_c));
+            toggle_sync u_or (.clk(clk_cap), .tog(or_tog), .pulse(o_row_c));
+            wire ob_we;
+            wire [8:0] ob_waddr;
+            wire [15:0] ob_wdata;
+            wire [3:0] ps_do, ps_oe;
+            fb60 #(.PIC_H(TT_V_ACTIVE), .POR(PS_POR)) u_fb (
+                .clk(clk_cap), .row_done(row_done_c), .row_y(row_y_c), .lb_raddr(fb_raddr), .lb_rdata(rdata),
+                .o_frame(o_frame_c), .o_row(o_row_c),
+                .ob_we(ob_we), .ob_waddr(ob_waddr), .ob_wdata(ob_wdata),
+                .ps_ready(fb_ready), .late(fb_late), .rd_buf(fb_buf),
+                .ps_cs_n(ps_cs), .ps_clk(ps_clk), .ps_do(ps_do), .ps_oe(ps_oe), .ps_di(ps_d)
+            );
+            // out_buf: 4 picture rows (slot = row mod 4). A line_buf: its RAM output register
+            // keeps the 148.5 MHz read path short (16 block RAMs, 32 of 56 in all)
+            line_buf u_ob (.wclk(clk_cap), .we(ob_we), .waddr({5'd0, ob_waddr}), .wdata(ob_wdata),
+                           .rclk(clk_out), .raddr({5'd0, raddr[8:0]}), .rdata(ob_rdata));
+            genvar i;
+            for (i = 0; i < 4; i = i + 1) begin : g_io
+                assign ps_d[i] = ps_oe[i] ? ps_do[i] : 1'bz;
+            end
+        end else begin : g_nofb
+            assign ps_cs  = 1'b1;
+            assign ps_clk = 1'b0;
+            assign ps_d   = 4'bzzzz;
+            assign fb_raddr = 14'd0, ob_rdata = 16'd0;
+            assign fb_ready = 1'b0, fb_buf = 1'b0, fb_late = 8'd0;
+        end
+    endgenerate
 endmodule

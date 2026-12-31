@@ -201,12 +201,13 @@ F.append(Part('J', 'Connector_Generic:Conn_01x06', 'JTAG', 'Connector_PinHeader_
               {'1': '+3V3', '2': 'JTAG_TCK', '3': 'JTAG_TDI', '4': 'JTAG_TDO', '5': 'JTAG_TMS', '6': 'GND'}, dnp=True))
 block('FPGA LED')
 F += [R('1k', 'FPGA_LED', 'LED_F_A'), LED('LED_F_A', v='FPGA')]
-block('PSRAM option (not fitted): 60 Hz fallback')
-# PSRAM option: 60 Hz fallback frame buffer
+block('PSRAM: 60 Hz fallback frame buffer')
+# PSRAM: frame buffer for the 60 Hz modes (monitors that reject 71.6 Hz). CS pull-up: CE# must
+# stay high while the FPGA is not configured (APS6404L power-up: 150 us, CE# high)
 F.append(Part('U', 'Memory_RAM:APS6404L-3SQRx-SN', 'APS6404L-3SQR-SN', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
               {'1': 'PS_CS', '6': 'PS_CLK', '5': 'PS_D0', '2': 'PS_D1', '3': 'PS_D2', '7': 'PS_D3',
-               '8': '+3V3', '4': 'GND'}, dnp=True))
-F += [C('100n', '+3V3', dnp=True), R('10k', '+3V3', 'PS_CS', dnp=True)]
+               '8': '+3V3', '4': 'GND'}))
+F += [C('1u', '+3V3'), C('100n', '+3V3'), R('10k', '+3V3', 'PS_CS')]
 SHEETS['fpga'] = F
 
 # ------------------------------------------------------------------ clock + MCU

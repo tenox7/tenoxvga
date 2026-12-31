@@ -6839,6 +6839,160 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 264.16 41.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "02634e09-f33b-5167-922a-8b57c93c94c8")
+		(property "Reference" "#PWR0220"
+			(at 264.16 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 264.16 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 264.16 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8cf13413-3b52-5e9d-9c3a-367397e8eeea")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0220")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 238.76 72.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0582e537-2cf2-5ead-80c7-6e02275da7dd")
+		(property "Reference" "#PWR0232"
+			(at 238.76 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 238.76 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 238.76 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d0af5104-8ad4-52b2-89d0-4a92007493bd")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0232")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 289.56 68.58 0)
 		(unit 1)
@@ -7210,83 +7364,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 264.16 29.21 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0d39201d-1bd9-59ac-a50e-954249ab33ac")
-		(property "Reference" "#PWR0217"
-			(at 264.16 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 264.16 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 264.16 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f62185a1-ce26-547b-9659-db91e1dbec7c")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0217")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 154.94 198.12 0)
 		(unit 1)
@@ -7399,237 +7476,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 294.64 92.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0e820615-0014-5ab7-bbaf-7fc77d71200f")
-		(property "Reference" "#PWR0239"
-			(at 294.64 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 294.64 89.154 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 294.64 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 294.64 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 294.64 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "80a040f8-1152-5864-8bd1-239afe5eb952")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0239")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 289.56 41.91 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0faf838a-24a6-5b40-9f69-deb94a3c21ba")
-		(property "Reference" "#PWR0222"
-			(at 289.56 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 289.56 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 289.56 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8192f3a4-5cc1-5eae-8050-e759b5bb7eae")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0222")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 314.96 29.21 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1311e4b4-2967-5cd7-bca6-6df4fb51e819")
-		(property "Reference" "#PWR0225"
-			(at 314.96 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 314.96 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 314.96 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 314.96 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 314.96 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a9132949-2ac3-54bd-a389-e41dcf2148a1")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0225")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 165.1 167.64 0)
 		(unit 1)
@@ -7731,6 +7577,160 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 314.96 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1998951f-8b0c-5139-b40e-d03616a67070")
+		(property "Reference" "#PWR0238"
+			(at 314.96 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.96 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 314.96 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8762bd37-aba6-5a72-80f4-1020f31a7042")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0238")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 175.26 171.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1a3b653b-0c09-56d6-bdae-6f2724f4da01")
+		(property "Reference" "#PWR0249"
+			(at 175.26 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 175.26 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e5c0fcc2-70ca-5472-979c-6aafe57c4c7b")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0249")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 269.24 101.6 0)
 		(unit 1)
@@ -7826,160 +7826,6 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
 					(reference "R407")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 276.86 74.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "207868ed-5668-529c-a919-0b4e54914f22")
-		(property "Reference" "#PWR0234"
-			(at 276.86 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 276.86 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 276.86 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 276.86 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8087c858-c000-573a-8cc4-9a828b7a4805")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0234")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 251.46 72.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2087a1eb-732f-5784-be02-4b22f346336e")
-		(property "Reference" "#PWR0232"
-			(at 251.46 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 251.46 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 251.46 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 251.46 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 251.46 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d03ed2e9-1579-5a39-b9c3-e2ff081f26ce")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0232")
 					(unit 1)
 				)
 			)
@@ -8099,83 +7945,6 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
 					(reference "U403")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 40.64 193.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "239a934b-268e-5b63-9b78-762e36db0092")
-		(property "Reference" "#PWR0240"
-			(at 40.64 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 40.64 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 40.64 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 40.64 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "53635928-1ca1-512f-9c2d-61384d4d28d4")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0240")
 					(unit 1)
 				)
 			)
@@ -8487,6 +8256,160 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 165.1 33.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2d9783cd-2155-53bc-b1c1-b25007961dd5")
+		(property "Reference" "#PWR0213"
+			(at 165.1 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 165.1 29.464 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 165.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e265f9fd-d88a-5965-9629-1ab9902a4181")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0213")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 58.42 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2ffadd3e-b551-58af-81d1-bd85206beec5")
+		(property "Reference" "#PWR0207"
+			(at 58.42 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 58.42 76.454 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 58.42 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9fe62c2b-8fe1-5d19-8738-3cbdacf39a39")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0207")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 246.38 107.95 0)
 		(unit 1)
@@ -8496,8 +8419,8 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "30925346-aac1-508b-b8bc-d8c62b5ad459")
-		(property "Reference" "#PWR0237"
+		(uuid "323b365b-e650-5816-abf9-03a42976fb11")
+		(property "Reference" "#PWR0239"
 			(at 246.38 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -8552,89 +8475,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fbac34e9-3902-5251-86bc-2835a98464a7")
+			(uuid "8bf259ba-e50e-5966-8f51-41b93c042b90")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0237")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 68.58 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "30d11f0b-cec9-5d18-a3ad-2b655b0c86dd")
-		(property "Reference" "#PWR0206"
-			(at 68.58 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 68.58 76.454 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 68.58 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 68.58 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3577df8-e460-5c0e-9c69-cbf85c35b359")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0206")
+					(reference "#PWR0239")
 					(unit 1)
 				)
 			)
@@ -8853,8 +8699,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 165.1 161.29 0)
+		(lib_id "power:GND")
+		(at 40.64 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8862,9 +8708,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "37a4c680-fff4-5378-80d9-98cedf39c0cb")
-		(property "Reference" "#PWR0246"
-			(at 165.1 165.1 0)
+		(uuid "3568eb99-2c7a-5af9-b875-4719a329f169")
+		(property "Reference" "#PWR0201"
+			(at 40.64 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8874,8 +8720,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 165.1 157.734 0)
+		(property "Value" "GND"
+			(at 40.64 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8885,7 +8731,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 161.29 0)
+			(at 40.64 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8896,7 +8742,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 161.29 0)
+			(at 40.64 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8906,8 +8752,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 165.1 161.29 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 40.64 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8918,12 +8764,166 @@
 			)
 		)
 		(pin "1"
-			(uuid "3afec4a4-5306-50cd-bad8-2d1a5b2fb10f")
+			(uuid "eb918d01-dc02-5c6e-b78d-9d2f62346851")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0246")
+					(reference "#PWR0201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 45.72 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "374c6958-3f48-50eb-93bb-6856e2872ff7")
+		(property "Reference" "#PWR0206"
+			(at 45.72 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 45.72 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dacea023-525e-5dbe-a3c7-92e59ca2d626")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0206")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 314.96 41.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38069c77-acdb-5091-a744-7a6316429cf3")
+		(property "Reference" "#PWR0228"
+			(at 314.96 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.96 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 314.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "24ad3138-f9c2-5722-b530-e7572c32e419")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0228")
 					(unit 1)
 				)
 			)
@@ -9027,83 +9027,6 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
 					(reference "C412")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 238.76 72.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3afbb7c0-33af-5862-91ae-3825855b0220")
-		(property "Reference" "#PWR0230"
-			(at 238.76 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 238.76 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 238.76 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "17200b97-2275-560a-84ad-bb839394f34b")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0230")
 					(unit 1)
 				)
 			)
@@ -9235,83 +9158,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 251.46 59.69 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3c3a7809-6090-5508-b28e-89623d22dbc3")
-		(property "Reference" "#PWR0231"
-			(at 251.46 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 251.46 56.134 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 251.46 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 251.46 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 251.46 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2b233558-5613-544b-a34d-620ac074506d")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0231")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 251.46 66.04 0)
 		(unit 1)
@@ -9416,7 +9262,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 180.34 33.02 0)
+		(at 238.76 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9424,9 +9270,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3e86cec9-c6da-507f-9aed-c91e786e60e6")
-		(property "Reference" "#PWR0210"
-			(at 180.34 36.83 0)
+		(uuid "3fb7f048-f8fa-57b3-a16b-7974a9fb7180")
+		(property "Reference" "#PWR0231"
+			(at 238.76 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9437,7 +9283,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 180.34 29.464 0)
+			(at 238.76 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9447,7 +9293,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 180.34 33.02 0)
+			(at 238.76 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9458,7 +9304,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 33.02 0)
+			(at 238.76 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9469,7 +9315,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 180.34 33.02 0)
+			(at 238.76 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9480,12 +9326,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "baaed0ed-864b-5d0f-ab22-72c99a401e13")
+			(uuid "2ead72bc-e844-56ad-af3b-7576add373b9")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0210")
+					(reference "#PWR0231")
 					(unit 1)
 				)
 			)
@@ -9493,7 +9339,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 314.96 66.04 0)
+		(at 68.58 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9501,9 +9347,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "42732805-512b-5cfe-9179-b54ea625e64b")
-		(property "Reference" "#PWR0236"
-			(at 314.96 72.39 0)
+		(uuid "41a52805-ebd2-5191-9aba-388602eae359")
+		(property "Reference" "#PWR0245"
+			(at 68.58 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9514,7 +9360,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 314.96 69.85 0)
+			(at 68.58 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9524,7 +9370,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 314.96 66.04 0)
+			(at 68.58 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9535,7 +9381,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 314.96 66.04 0)
+			(at 68.58 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9546,7 +9392,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 314.96 66.04 0)
+			(at 68.58 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9557,12 +9403,243 @@
 			)
 		)
 		(pin "1"
-			(uuid "8cd58b88-7515-549b-be08-2634805edcd0")
+			(uuid "b6e7d070-047d-5eed-85f7-3e5658f90666")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0236")
+					(reference "#PWR0245")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 68.58 161.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "424d0795-3e80-54d6-804f-5ae9c62381aa")
+		(property "Reference" "#PWR0244"
+			(at 68.58 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 68.58 157.734 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 68.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 68.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f3422196-f8f4-5b8f-9a87-1b0700cc1959")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0244")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 148.59 198.12 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "427ede5b-d415-5c5d-b146-1d42cea1f682")
+		(property "Reference" "#PWR0251"
+			(at 142.24 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 198.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.59 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 148.59 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fe7370eb-111a-5aad-a971-9f130470a108")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0251")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 238.76 41.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "43332859-45f4-5dd0-bb47-a2a35dea0fc9")
+		(property "Reference" "#PWR0216"
+			(at 238.76 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 238.76 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 238.76 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0962e5c7-2416-500a-acc0-8b550dedc4a5")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0216")
 					(unit 1)
 				)
 			)
@@ -9672,237 +9749,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 33.02 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "44c54db4-4a11-538b-a72d-bbb182eea048")
-		(property "Reference" "#PWR0203"
-			(at 33.02 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 33.02 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 33.02 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 33.02 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 33.02 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fdc7212d-a176-5466-973c-03d2aa0a0f67")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 276.86 29.21 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "45906c7f-730c-5d0e-b1eb-cc3668c3ba36")
-		(property "Reference" "#PWR0219"
-			(at 276.86 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 276.86 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 276.86 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 276.86 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "45916f26-f1f7-5ef1-b283-60c675278001")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0219")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 121.92 157.48 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4a20b5cb-02e5-5286-aa76-957c37bd5d75")
-		(property "Reference" "#PWR0244"
-			(at 128.27 157.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 125.73 157.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 121.92 157.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 157.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 121.92 157.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "49254ec4-2ac6-575c-aee1-f669440bb0ac")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0244")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 294.64 99.06 0)
 		(unit 1)
@@ -9998,6 +9844,83 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
 					(reference "R410")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 276.86 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4c30d994-1992-570b-9c2f-265b9a54a30c")
+		(property "Reference" "#PWR0221"
+			(at 276.86 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 276.86 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 276.86 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 276.86 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3df350e9-23e0-53a5-9766-28b0c8704f45")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0221")
 					(unit 1)
 				)
 			)
@@ -10211,7 +10134,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 187.96 210.82 270)
+		(at 276.86 41.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10219,9 +10142,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "564cb7b4-3762-5f0d-9f73-0baaec477cad")
-		(property "Reference" "#PWR0251"
-			(at 181.61 210.82 90)
+		(uuid "52712933-539d-54b4-95d7-daa504c22b1d")
+		(property "Reference" "#PWR0222"
+			(at 276.86 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10232,7 +10155,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 184.15 210.82 90)
+			(at 276.86 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10242,7 +10165,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 187.96 210.82 90)
+			(at 276.86 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10253,7 +10176,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 210.82 90)
+			(at 276.86 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10264,7 +10187,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 187.96 210.82 90)
+			(at 276.86 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10275,12 +10198,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "64a3f1c5-e1f5-507b-a1f1-bf0925bc0cc0")
+			(uuid "12fb4103-02c0-5b2a-822c-d97573ea4fa9")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0251")
+					(reference "#PWR0222")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 40.64 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "57789ecb-3602-5555-a727-22e3e71da78c")
+		(property "Reference" "#PWR0243"
+			(at 40.64 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 40.64 159.004 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 40.64 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1f9b1e4-0b8c-5b2e-8382-f4c107b93eff")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0243")
 					(unit 1)
 				)
 			)
@@ -10384,83 +10384,6 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
 					(reference "C415")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 259.08 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5b3369ff-6622-548c-a8a0-cde0012e60ce")
-		(property "Reference" "#PWR0238"
-			(at 259.08 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 259.08 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 259.08 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 259.08 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 259.08 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c29eced0-ce19-54f6-9806-e7749c041209")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0238")
 					(unit 1)
 				)
 			)
@@ -10674,7 +10597,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 152.4 157.48 90)
+		(at 264.16 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10682,9 +10605,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6841e747-6703-58d0-9119-54a3af5cf736")
-		(property "Reference" "#PWR0245"
-			(at 158.75 157.48 90)
+		(uuid "60e0ecb2-52db-567f-a575-9806844dbc50")
+		(property "Reference" "#PWR0235"
+			(at 264.16 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10695,7 +10618,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 156.21 157.48 90)
+			(at 264.16 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10705,7 +10628,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 157.48 90)
+			(at 264.16 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10716,7 +10639,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 157.48 90)
+			(at 264.16 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10727,7 +10650,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 152.4 157.48 90)
+			(at 264.16 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10738,89 +10661,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9cc04f8c-86ce-58e6-a663-a251f124c1cb")
+			(uuid "3c832708-9a45-504d-855c-d5c337cafbb2")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0245")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 81.28 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6934bdfe-27c9-5b5a-aa67-b51fcabdf1f5")
-		(property "Reference" "#PWR0200"
-			(at 81.28 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 81.28 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 81.28 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "63ab4767-da30-5d51-acb7-72dc7fb8dab8")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0200")
+					(reference "#PWR0235")
 					(unit 1)
 				)
 			)
@@ -10828,7 +10674,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 167.64 33.02 0)
+		(at 180.34 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10836,9 +10682,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6e9d6856-67b7-52c3-bb85-cb2a2a7c136f")
-		(property "Reference" "#PWR0209"
-			(at 167.64 36.83 0)
+		(uuid "614ddcf6-d974-599c-9658-5b8c9f644679")
+		(property "Reference" "#PWR0212"
+			(at 180.34 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10849,7 +10695,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 167.64 29.464 0)
+			(at 180.34 29.464 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10859,7 +10705,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 33.02 0)
+			(at 180.34 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10870,7 +10716,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 33.02 0)
+			(at 180.34 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10881,7 +10727,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 167.64 33.02 0)
+			(at 180.34 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10892,12 +10738,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c13372e5-b8ad-5599-942d-eed7f29d56b1")
+			(uuid "8912c041-1621-5c6b-854d-1a58e801e46d")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0209")
+					(reference "#PWR0212")
 					(unit 1)
 				)
 			)
@@ -11005,8 +10851,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 251.46 29.21 0)
+		(lib_id "power:GND")
+		(at 289.56 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11014,9 +10860,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "70fcad0b-9873-517f-83e3-37ab47a39543")
-		(property "Reference" "#PWR0215"
-			(at 251.46 33.02 0)
+		(uuid "71a9a9dc-74ec-5387-b471-5b0916c8740c")
+		(property "Reference" "#PWR0237"
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11026,8 +10872,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 251.46 25.654 0)
+		(property "Value" "GND"
+			(at 289.56 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11037,7 +10883,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 251.46 29.21 0)
+			(at 289.56 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11048,7 +10894,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 251.46 29.21 0)
+			(at 289.56 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11058,8 +10904,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 251.46 29.21 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 289.56 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11070,7 +10916,84 @@
 			)
 		)
 		(pin "1"
-			(uuid "1bae6588-69d9-5975-95da-1cf748744619")
+			(uuid "10ab2b89-c244-5d5e-8a1d-b23ce0128fd5")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0237")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 238.76 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7594b9aa-1d46-5173-8d5e-5b4df8bc9874")
+		(property "Reference" "#PWR0215"
+			(at 238.76 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 238.76 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 238.76 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d5ada2b8-c92a-590d-9303-bf9a3f52efdb")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -11082,85 +11005,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 68.58 161.29 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "71c8df42-4a3a-5d2c-824e-72def92c9b04")
-		(property "Reference" "#PWR0242"
-			(at 68.58 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 68.58 157.734 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 68.58 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 68.58 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7fa40568-ed98-54d3-814a-1f19f41114c5")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0242")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 238.76 41.91 0)
+		(at 20.32 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11168,9 +11014,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "729c19e8-ad93-592c-acbf-6004f7eaa1dc")
-		(property "Reference" "#PWR0214"
-			(at 238.76 48.26 0)
+		(uuid "75e45760-c43a-5467-bc1b-0f6f1cd49180")
+		(property "Reference" "#PWR0204"
+			(at 20.32 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11181,7 +11027,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 238.76 45.72 0)
+			(at 20.32 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11191,7 +11037,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 41.91 0)
+			(at 20.32 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11202,7 +11048,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 41.91 0)
+			(at 20.32 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11213,7 +11059,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 41.91 0)
+			(at 20.32 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11224,12 +11070,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1e51389-3f1e-5c90-91b0-4076eacc1343")
+			(uuid "bb70f681-b7ef-54e0-b7dd-67f3c165eeac")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0214")
+					(reference "#PWR0204")
 					(unit 1)
 				)
 			)
@@ -11337,8 +11183,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 327.66 29.21 0)
+		(lib_id "power:GND")
+		(at 327.66 41.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11346,9 +11192,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "782fff97-8eb4-51f3-90f0-6e76be013249")
-		(property "Reference" "#PWR0227"
-			(at 327.66 33.02 0)
+		(uuid "78904ffe-0e9c-5811-936f-5182c1456722")
+		(property "Reference" "#PWR0230"
+			(at 327.66 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11358,8 +11204,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 327.66 25.654 0)
+		(property "Value" "GND"
+			(at 327.66 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11369,7 +11215,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 327.66 29.21 0)
+			(at 327.66 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11380,7 +11226,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 29.21 0)
+			(at 327.66 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11390,8 +11236,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 327.66 29.21 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 327.66 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11402,12 +11248,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3a3c7dc-9d4f-55fe-a595-a1a14160550f")
+			(uuid "bcff5fc9-d401-567b-aa62-d739d270b1c6")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0227")
+					(reference "#PWR0230")
 					(unit 1)
 				)
 			)
@@ -11518,7 +11364,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 251.46 41.91 0)
+		(at 121.92 157.48 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11526,9 +11372,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7b9aa616-bb58-5802-b2d2-0d4db8d28639")
-		(property "Reference" "#PWR0216"
-			(at 251.46 48.26 0)
+		(uuid "79a7ff87-08ac-5950-9ec5-f9fe99f1ecf0")
+		(property "Reference" "#PWR0246"
+			(at 128.27 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11539,7 +11385,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 251.46 45.72 0)
+			(at 125.73 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11549,7 +11395,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 251.46 41.91 0)
+			(at 121.92 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11560,7 +11406,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 251.46 41.91 0)
+			(at 121.92 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11571,7 +11417,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 251.46 41.91 0)
+			(at 121.92 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11582,12 +11428,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b26e799-d171-5cb0-863c-330047586101")
+			(uuid "dc7f09f1-e754-5812-9d4a-36f53d9aed08")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0216")
+					(reference "#PWR0246")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 289.56 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c264a84-1508-5c06-a81d-400bdf1eb1a7")
+		(property "Reference" "#PWR0223"
+			(at 289.56 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 289.56 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 289.56 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 289.56 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63f5a319-0cb2-59e9-ab89-3600f37685fe")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0223")
 					(unit 1)
 				)
 			)
@@ -11595,7 +11518,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 276.86 41.91 0)
+		(at 33.02 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11603,9 +11526,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7e3b1ec0-41f8-58e8-865e-636731941bfa")
-		(property "Reference" "#PWR0220"
-			(at 276.86 48.26 0)
+		(uuid "7e298125-c36d-5671-b69b-2a7a565b8828")
+		(property "Reference" "#PWR0205"
+			(at 33.02 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11616,7 +11539,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 276.86 45.72 0)
+			(at 33.02 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11626,7 +11549,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 276.86 41.91 0)
+			(at 33.02 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11637,7 +11560,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 41.91 0)
+			(at 33.02 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11648,7 +11571,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 276.86 41.91 0)
+			(at 33.02 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11659,20 +11582,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "c0a211b0-2cbd-5f2c-80dc-59ea1bc80618")
+			(uuid "98ab28d6-e496-511b-8a23-db95d60f995a")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0220")
+					(reference "#PWR0205")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 289.56 74.93 0)
+		(lib_id "power:+3V3")
+		(at 175.26 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11680,9 +11603,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7f4b0283-242d-5c59-b89e-0d4f17289b09")
-		(property "Reference" "#PWR0235"
-			(at 289.56 81.28 0)
+		(uuid "7fef8e8a-5409-5a99-a082-49c62f4651a2")
+		(property "Reference" "#PWR0209"
+			(at 175.26 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11692,8 +11615,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 289.56 78.74 0)
+		(property "Value" "+3V3"
+			(at 175.26 29.464 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11703,7 +11626,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 289.56 74.93 0)
+			(at 175.26 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11714,7 +11637,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 74.93 0)
+			(at 175.26 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11724,8 +11647,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 74.93 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 175.26 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11736,12 +11659,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d7a12d7c-2e51-5f3e-b752-ccf5e2027734")
+			(uuid "f6b61955-9d2b-5f04-b33c-c6221be16d64")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0235")
+					(reference "#PWR0209")
 					(unit 1)
 				)
 			)
@@ -11849,8 +11772,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 148.59 198.12 270)
+		(lib_id "power:+3V3")
+		(at 327.66 29.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11858,9 +11781,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "88faa2c3-647d-5412-a50c-d928fc9e8bf3")
-		(property "Reference" "#PWR0249"
-			(at 142.24 198.12 90)
+		(uuid "88931a5e-f8d3-525f-a107-2400b7b8df74")
+		(property "Reference" "#PWR0229"
+			(at 327.66 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11870,8 +11793,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 144.78 198.12 90)
+		(property "Value" "+3V3"
+			(at 327.66 25.654 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11881,7 +11804,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 148.59 198.12 90)
+			(at 327.66 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11892,7 +11815,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 198.12 90)
+			(at 327.66 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11902,8 +11825,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 148.59 198.12 90)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 327.66 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11914,12 +11837,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "ced5225a-4e5d-5196-96b0-0bdda14feacd")
+			(uuid "d4f3e0c1-e586-5f7c-8a8d-196f1b32afd1")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0249")
+					(reference "#PWR0229")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 68.58 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8b8996e2-1121-51af-a891-7b976eb7300f")
+		(property "Reference" "#PWR0208"
+			(at 68.58 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 68.58 76.454 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 68.58 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 68.58 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "68096da1-f9b7-5adf-8c7f-dd133415f361")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -11927,7 +11927,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 327.66 41.91 0)
+		(at 152.4 157.48 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11935,9 +11935,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8cc350ba-a82f-52eb-8ce2-0af6c7c69cf0")
-		(property "Reference" "#PWR0228"
-			(at 327.66 48.26 0)
+		(uuid "8f3e0ae9-9965-5f89-8480-7dcffc8febc8")
+		(property "Reference" "#PWR0247"
+			(at 158.75 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11948,7 +11948,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 327.66 45.72 0)
+			(at 156.21 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11958,7 +11958,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 327.66 41.91 0)
+			(at 152.4 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11969,7 +11969,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 41.91 0)
+			(at 152.4 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11980,7 +11980,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 327.66 41.91 0)
+			(at 152.4 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11991,12 +11991,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "23f14e33-ad30-532e-aeba-6dee11508ff4")
+			(uuid "b4067afc-78cb-5be1-942c-4f2a9181816b")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0228")
+					(reference "#PWR0247")
 					(unit 1)
 				)
 			)
@@ -12375,7 +12375,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 58.42 80.01 0)
+		(at 251.46 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12383,9 +12383,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9a9cfd80-8d89-5520-9ba3-0a328f0d5bf6")
-		(property "Reference" "#PWR0205"
-			(at 58.42 83.82 0)
+		(uuid "9abad860-9cde-5d7b-9c02-2d59359e1133")
+		(property "Reference" "#PWR0233"
+			(at 251.46 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12396,7 +12396,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 58.42 76.454 0)
+			(at 251.46 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12406,7 +12406,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 58.42 80.01 0)
+			(at 251.46 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12417,7 +12417,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 80.01 0)
+			(at 251.46 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12428,7 +12428,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 58.42 80.01 0)
+			(at 251.46 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12439,20 +12439,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "3fb7bd12-aec4-5978-8e7a-3c83c499bbbf")
+			(uuid "8806b3d5-61a8-575c-b719-e8963cb76c6e")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0205")
+					(reference "#PWR0233")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 109.22 30.48 0)
+		(lib_id "power:GND")
+		(at 251.46 72.39 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12460,9 +12460,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9ad383f9-1a4e-5e5c-8ec0-a428583e9a78")
-		(property "Reference" "#PWR0201"
-			(at 109.22 34.29 0)
+		(uuid "9bfa314e-2a86-503d-8979-f7bca5f7a527")
+		(property "Reference" "#PWR0234"
+			(at 251.46 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12472,8 +12472,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 109.22 26.924 0)
+		(property "Value" "GND"
+			(at 251.46 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12483,7 +12483,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 30.48 0)
+			(at 251.46 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12494,7 +12494,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 30.48 0)
+			(at 251.46 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12504,8 +12504,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 109.22 30.48 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12516,12 +12516,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2954fa63-cc30-593d-afd5-782b6d9b4514")
+			(uuid "f497240f-fac3-5c89-8c51-0b8daf48113d")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0201")
+					(reference "#PWR0234")
 					(unit 1)
 				)
 			)
@@ -12837,85 +12837,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 177.8 129.54 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a6f20953-38f0-558d-971c-0bcb8fd43334")
-		(property "Reference" "#PWR0212"
-			(at 177.8 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 177.8 133.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 177.8 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c2d5ce67-8791-566c-b5dc-d5cd2122a6b0")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0212")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
-		(at 289.56 29.21 0)
+		(at 167.64 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12923,9 +12846,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "aab72347-13bf-5ba8-9544-012f6bbcd5c3")
-		(property "Reference" "#PWR0221"
-			(at 289.56 33.02 0)
+		(uuid "a8f8607b-0289-5361-ad12-ccbcbf8fe4cf")
+		(property "Reference" "#PWR0211"
+			(at 167.64 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12936,7 +12859,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 289.56 25.654 0)
+			(at 167.64 29.464 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12946,7 +12869,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 289.56 29.21 0)
+			(at 167.64 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12957,7 +12880,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 29.21 0)
+			(at 167.64 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12968,7 +12891,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 289.56 29.21 0)
+			(at 167.64 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12979,89 +12902,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff6eb86a-82e0-5eb7-8eef-7854701c4143")
+			(uuid "01abf6ad-f193-5477-a6fe-e146aeb7f2d4")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0221")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 175.26 171.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ac2c5032-6fd7-5c41-8279-0dc39345957e")
-		(property "Reference" "#PWR0247"
-			(at 175.26 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 175.26 175.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 175.26 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 175.26 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 175.26 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5a6dea75-4286-5df9-8ab2-0308796bf6ec")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0247")
+					(reference "#PWR0211")
 					(unit 1)
 				)
 			)
@@ -13069,7 +12915,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 302.26 29.21 0)
+		(at 264.16 29.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13077,9 +12923,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ae22b7d5-14d0-544e-86e1-51d085030883")
-		(property "Reference" "#PWR0223"
-			(at 302.26 33.02 0)
+		(uuid "ae12e57b-a6c1-5cbe-9232-81dad065578b")
+		(property "Reference" "#PWR0219"
+			(at 264.16 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13090,7 +12936,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 302.26 25.654 0)
+			(at 264.16 25.654 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13100,7 +12946,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 302.26 29.21 0)
+			(at 264.16 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13111,7 +12957,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 302.26 29.21 0)
+			(at 264.16 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13122,7 +12968,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 302.26 29.21 0)
+			(at 264.16 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13133,166 +12979,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bdcc53d3-8aa6-58a7-b4e1-10ea4eb7abdb")
+			(uuid "37f330f5-afbe-57f0-b5ee-0a8f91e15fdc")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0223")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 45.72 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "af957bf8-0b2f-5e31-bb8b-65f2e6702150")
-		(property "Reference" "#PWR0204"
-			(at 45.72 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 45.72 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 45.72 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 45.72 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "980cce13-9241-5285-b658-9f7f395214a8")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 238.76 29.21 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b14b3bc1-4d7e-59d0-8cf5-fd5b1716760a")
-		(property "Reference" "#PWR0213"
-			(at 238.76 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 238.76 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 238.76 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 238.76 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "31efa088-70c9-5ab6-92ea-77456b1ca7c4")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0213")
+					(reference "#PWR0219")
 					(unit 1)
 				)
 			)
@@ -13401,7 +13093,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 68.58 173.99 0)
+		(at 251.46 41.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13409,9 +13101,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b716b91d-4bd5-57dd-9f85-c2b7deca9ddd")
-		(property "Reference" "#PWR0243"
-			(at 68.58 180.34 0)
+		(uuid "bac06cb0-b330-5815-af64-43b349dd1d5a")
+		(property "Reference" "#PWR0218"
+			(at 251.46 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13422,7 +13114,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 177.8 0)
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13432,7 +13124,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 173.99 0)
+			(at 251.46 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13443,7 +13135,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 173.99 0)
+			(at 251.46 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13454,7 +13146,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 68.58 173.99 0)
+			(at 251.46 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13465,12 +13157,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "a4a3c437-f117-57ad-84af-f8238e1edde2")
+			(uuid "f159a338-b581-5ed7-a16e-2b2f1264b751")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0243")
+					(reference "#PWR0218")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 314.96 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c2d47bed-4d1e-5b60-b662-9a169cb1e0db")
+		(property "Reference" "#PWR0227"
+			(at 314.96 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 314.96 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 314.96 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fcdb52c5-727a-508b-ac65-c8c80d9a9813")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0227")
 					(unit 1)
 				)
 			)
@@ -13486,8 +13255,8 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b76f4dd4-3855-5b01-98e2-4844459208c3")
-		(property "Reference" "#PWR0224"
+		(uuid "c3ff9857-4e9b-52fb-873a-4369ea3286a5")
+		(property "Reference" "#PWR0226"
 			(at 302.26 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -13542,12 +13311,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb8feaed-027b-5b0d-91bc-1d2be99fa3d2")
+			(uuid "34182e8d-fcb6-5b6e-844a-7140ebbba4ae")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0224")
+					(reference "#PWR0226")
 					(unit 1)
 				)
 			)
@@ -13555,7 +13324,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 149.86 50.8 270)
+		(at 177.8 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13563,9 +13332,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b8df3b42-ca6b-5c18-b9e3-612284f3f1f1")
-		(property "Reference" "#PWR0208"
-			(at 143.51 50.8 90)
+		(uuid "c4cbfe5c-ba65-547e-b63a-d656ded0d9b4")
+		(property "Reference" "#PWR0214"
+			(at 177.8 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13576,7 +13345,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 146.05 50.8 90)
+			(at 177.8 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13586,7 +13355,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 50.8 90)
+			(at 177.8 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13597,7 +13366,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 50.8 90)
+			(at 177.8 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13608,7 +13377,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 149.86 50.8 90)
+			(at 177.8 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13619,89 +13388,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "66c94bfb-79f3-56cd-bc0f-444a8f05e1cf")
+			(uuid "a7a01592-ed06-5d8f-9cbb-447548022c45")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0208")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 238.76 59.69 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bfe84639-d9e7-5a03-8440-a24c3fbdae91")
-		(property "Reference" "#PWR0229"
-			(at 238.76 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 238.76 56.134 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 238.76 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 238.76 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "132315fd-fe66-5300-8bd9-ab8797925e53")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0229")
+					(reference "#PWR0214")
 					(unit 1)
 				)
 			)
@@ -13821,7 +13513,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 314.96 41.91 0)
+		(at 187.96 210.82 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13829,9 +13521,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c611d17a-03cf-596f-bc95-822c78326614")
-		(property "Reference" "#PWR0226"
-			(at 314.96 48.26 0)
+		(uuid "c60e1325-b05a-5f3a-a835-1eddd492abf1")
+		(property "Reference" "#PWR0253"
+			(at 181.61 210.82 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13842,7 +13534,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 314.96 45.72 0)
+			(at 184.15 210.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13852,7 +13544,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 314.96 41.91 0)
+			(at 187.96 210.82 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13863,7 +13555,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 314.96 41.91 0)
+			(at 187.96 210.82 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13874,7 +13566,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 314.96 41.91 0)
+			(at 187.96 210.82 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13885,12 +13577,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "187ff2dc-8581-59cd-b7c7-89bd83654ce1")
+			(uuid "8a1f34bc-6e8c-540b-b9f3-96ed3407f048")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0226")
+					(reference "#PWR0253")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 294.64 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c6e16537-dec7-551b-83e5-266a899ecadf")
+		(property "Reference" "#PWR0241"
+			(at 294.64 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 294.64 89.154 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 294.64 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9a721cc7-76af-5f9e-8c34-e574f4823fe0")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0241")
 					(unit 1)
 				)
 			)
@@ -14109,83 +13878,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 264.16 74.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "caf32f54-8033-5ef4-a82f-eb4682a3ff6d")
-		(property "Reference" "#PWR0233"
-			(at 264.16 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 264.16 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 264.16 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c9ffe07d-c201-5c16-8a7a-f8e611661bad")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0233")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 134.62 213.36 0)
 		(unit 1)
@@ -14288,7 +13980,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 175.26 33.02 0)
+		(at 187.96 198.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14296,9 +13988,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cf8ea0a7-1345-5751-830a-71c2a489112d")
-		(property "Reference" "#PWR0207"
-			(at 175.26 36.83 0)
+		(uuid "ccda7830-64e2-54e0-ad39-c22634c80e15")
+		(property "Reference" "#PWR0252"
+			(at 191.77 198.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14309,7 +14001,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 175.26 29.464 0)
+			(at 184.404 198.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14319,7 +14011,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 33.02 0)
+			(at 187.96 198.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14330,7 +14022,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 33.02 0)
+			(at 187.96 198.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14341,7 +14033,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 175.26 33.02 0)
+			(at 187.96 198.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14352,12 +14044,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "661f2c59-68bc-5632-b14c-4a4d99bb9516")
+			(uuid "9cee125c-d541-5726-b910-e6d174413771")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0207")
+					(reference "#PWR0252")
 					(unit 1)
 				)
 			)
@@ -14466,7 +14158,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 102.87 198.12 270)
+		(at 276.86 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14474,9 +14166,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d20baa69-911d-51c7-b40d-23aac81db9e3")
-		(property "Reference" "#PWR0248"
-			(at 96.52 198.12 90)
+		(uuid "d223d059-47cc-51ed-a90d-116dd087ddeb")
+		(property "Reference" "#PWR0236"
+			(at 276.86 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14487,7 +14179,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 198.12 90)
+			(at 276.86 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14497,7 +14189,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 102.87 198.12 90)
+			(at 276.86 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14508,7 +14200,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 102.87 198.12 90)
+			(at 276.86 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14519,7 +14211,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 102.87 198.12 90)
+			(at 276.86 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14530,7 +14222,238 @@
 			)
 		)
 		(pin "1"
-			(uuid "780de7ed-dd33-5236-af98-b8af026b8742")
+			(uuid "0103be63-2fda-5b73-9625-71378799c583")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0236")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 251.46 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3408af2-97b2-5f11-985a-c9fd679ba275")
+		(property "Reference" "#PWR0217"
+			(at 251.46 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 251.46 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 251.46 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b13f7025-a5e7-5259-82ef-4f82bb986527")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0217")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 149.86 50.8 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d587bd88-faff-5a6f-beaa-d44473c9f691")
+		(property "Reference" "#PWR0210"
+			(at 143.51 50.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 146.05 50.8 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 50.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 50.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 149.86 50.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee687ee7-8189-5ed9-bc7e-88b203c8b711")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0210")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 165.1 161.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "da58139e-8c82-5e2b-8b8c-3843a1ca4f9f")
+		(property "Reference" "#PWR0248"
+			(at 165.1 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 165.1 157.734 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 165.1 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "16a3c70f-4648-5155-92a1-ce281dd714cf")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -14542,8 +14465,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 165.1 33.02 0)
+		(lib_id "power:GND")
+		(at 289.56 41.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14551,9 +14474,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "db012b15-ded0-5c5e-bdb7-be2cd3868359")
-		(property "Reference" "#PWR0211"
-			(at 165.1 36.83 0)
+		(uuid "dad4e239-e62d-5df9-9b41-1fe0147aeb56")
+		(property "Reference" "#PWR0224"
+			(at 289.56 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14563,8 +14486,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 165.1 29.464 0)
+		(property "Value" "GND"
+			(at 289.56 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14574,7 +14497,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 33.02 0)
+			(at 289.56 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14585,7 +14508,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 33.02 0)
+			(at 289.56 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14595,8 +14518,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 165.1 33.02 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 289.56 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14607,12 +14530,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "eacb5a62-df2e-5b07-a3d5-8fb9e545c610")
+			(uuid "8dc16712-4fbe-5087-8eba-67f2c8ec6814")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0211")
+					(reference "#PWR0224")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 302.26 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "db4f17cf-8645-5d94-b3f3-27de153e9768")
+		(property "Reference" "#PWR0225"
+			(at 302.26 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 302.26 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 302.26 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 302.26 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b1558e82-acd5-5690-99d8-8206566e2516")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0225")
 					(unit 1)
 				)
 			)
@@ -14823,6 +14823,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 81.28 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df11c14b-6984-5279-8bf0-a76809577df7")
+		(property "Reference" "#PWR0202"
+			(at 81.28 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 81.28 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 81.28 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 81.28 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "576dbe4e-6d84-5cc1-856d-e9d785cff4e4")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 236.22 101.6 0)
 		(unit 1)
@@ -15027,83 +15104,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 40.64 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e581015c-5247-5d32-b333-7bd5bc700b4c")
-		(property "Reference" "#PWR0241"
-			(at 40.64 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 40.64 159.004 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 40.64 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 40.64 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ea8974ef-0887-53ec-a4f7-a44d1441a5df")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0241")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 20.32 88.9 0)
 		(unit 1)
@@ -15201,6 +15201,83 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
 					(reference "C401")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 40.64 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e8af01d6-0b9e-5fe3-92e1-2fe063a596a9")
+		(property "Reference" "#PWR0242"
+			(at 40.64 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 40.64 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 40.64 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad8f9b51-82f7-5a11-aafd-4b97b3c482ba")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0242")
 					(unit 1)
 				)
 			)
@@ -15309,8 +15386,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 264.16 41.91 0)
+		(lib_id "power:+3V3")
+		(at 109.22 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15318,9 +15395,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "eaea9c9e-3caf-5a94-9229-5b3b4dff84ae")
-		(property "Reference" "#PWR0218"
-			(at 264.16 48.26 0)
+		(uuid "ea6d0b9a-bfe5-5bc6-9e15-a59c3b200e6d")
+		(property "Reference" "#PWR0203"
+			(at 109.22 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15330,8 +15407,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 264.16 45.72 0)
+		(property "Value" "+3V3"
+			(at 109.22 26.924 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15341,7 +15418,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 264.16 41.91 0)
+			(at 109.22 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15352,7 +15429,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 41.91 0)
+			(at 109.22 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15362,8 +15439,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 264.16 41.91 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 109.22 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15374,12 +15451,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc5b5e0b-3641-5fe0-a4e9-da5b60da30b5")
+			(uuid "3cf9fb1a-2532-5d65-bb97-00c6f8e30ec8")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0218")
+					(reference "#PWR0203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 102.87 198.12 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec0b0540-8630-5777-bd31-17ce6c6d6701")
+		(property "Reference" "#PWR0250"
+			(at 96.52 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 99.06 198.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 102.87 198.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4f9d8be0-919f-58fd-9297-408868b15d56")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
+					(reference "#PWR0250")
 					(unit 1)
 				)
 			)
@@ -15490,7 +15644,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 40.64 63.5 0)
+		(at 259.08 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15498,9 +15652,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f61990bc-c4d6-536b-b429-00a53c1dab16")
-		(property "Reference" "#PWR0199"
-			(at 40.64 69.85 0)
+		(uuid "f6ec800c-ef42-5f14-8449-727e4800049f")
+		(property "Reference" "#PWR0240"
+			(at 259.08 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15511,7 +15665,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 40.64 67.31 0)
+			(at 259.08 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15521,7 +15675,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 63.5 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15532,7 +15686,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 63.5 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15543,7 +15697,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 40.64 63.5 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15554,166 +15708,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "44cebb4e-96fe-5ece-b51d-866f4bda3e8a")
+			(uuid "b291376b-b781-598f-99db-b73a5f6cda61")
 		)
 		(instances
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0199")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 187.96 198.12 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f7580168-08c7-52db-ad5b-ba3fe79e7f1b")
-		(property "Reference" "#PWR0250"
-			(at 191.77 198.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 184.404 198.12 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 187.96 198.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 187.96 198.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 187.96 198.12 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "20a35427-5f69-50a5-8afe-630b1be2dc26")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0250")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 20.32 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fc95e403-a568-5fe4-827f-38da75bde291")
-		(property "Reference" "#PWR0202"
-			(at 20.32 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 20.32 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 20.32 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 20.32 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 20.32 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3e32e433-2890-5672-8c48-0f73ad3b01d3")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/fdfdfeea-f41e-5c20-b0fa-a69338574e00"
-					(reference "#PWR0202")
+					(reference "#PWR0240")
 					(unit 1)
 				)
 			)

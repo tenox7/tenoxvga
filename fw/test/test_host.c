@@ -76,7 +76,17 @@ static void test_edid(void)
     edid_make(b, 1920, 1080, 56, 61, 30, 83, 17, "60 Hz only");
     edid_parse(b, &e);
     edid_choose(&e, &why);
-    CHECK(!edid_fits(&e, 0) && !edid_fits(&e, 1) && !edid_fits(&e, 2), "60 Hz monitor: no mode fits");
+    CHECK(!edid_fits(&e, 0) && !edid_fits(&e, 1) && !edid_fits(&e, 2), "60 Hz monitor: no 71.6 Hz mode fits");
+    CHECK(edid_choose(&e, &why) == 4, "1080p, 56-61 Hz -> mode 4 (60 Hz)");
+    edid_make(b, 1280, 1024, 56, 61, 30, 81, 14, "SXGA 60 only");
+    edid_parse(b, &e);
+    CHECK(edid_choose(&e, &why) == 3, "1280x1024, 56-61 Hz -> mode 3 (60 Hz)");
+    edid_make(b, 1280, 1024, 50, 85, 31, 81, 14, "LCD1990SXi");  // NEC: H 31.5-81.1, V 50-85
+    edid_parse(b, &e);
+    CHECK(edid_choose(&e, &why) == 1, "NEC LCD1990SXi -> mode 1 (71.6 Hz)");
+    CHECK(fabs(mode_vfreq(3) - 60.02) < 0.01 && fabs(mode_vfreq(4) - 60.0) < 0.01, "60 Hz modes: %.3f %.3f Hz",
+          mode_vfreq(3), mode_vfreq(4));
+    CHECK(fabs(mode_vfreq(1) - 71.62) < 0.01, "mode 1: %.3f Hz", mode_vfreq(1));
     b[10] ^= 1;
     CHECK(!edid_parse(b, &e), "bad checksum rejected");
     printf("edid: %s\n", fails ? "errors" : "OK");

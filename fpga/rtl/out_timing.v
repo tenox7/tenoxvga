@@ -24,7 +24,9 @@ module out_timing #(
     output reg        hs = 0,
     output reg        vs = 0,
     output reg        pix = 0,
-    output reg        aligned = 0
+    output reg        aligned = 0,
+    output reg        frame_start = 0,   // 1-clock pulse: the active area ended, the next frame comes (60 Hz modes)
+    output reg        row_done = 0       // 1-clock pulse: a picture row has been read (60 Hz modes)
 );
     reg [11:0] h = 0;
     reg [10:0] v = 0;
@@ -39,6 +41,8 @@ module out_timing #(
     reg        in_tol = 0, frame_d1 = 0, frame_d2 = 0;
 
     always @(posedge clk) begin
+        frame_start <= h_end && (v == V_ACTIVE);   // first blank line: time to fetch rows 0..3
+        row_done    <= h_end && (v >= Y0) && (v < Y0 + PIC_H);
         vr_prev  <= (vreset == 0) ? V_TOTAL - 1 : vreset - 1'b1;    // vreset is static
         t_vr     <= (v == vreset);
         t_vp     <= (v == vr_prev);

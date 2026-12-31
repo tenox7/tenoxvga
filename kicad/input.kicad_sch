@@ -4176,16 +4176,16 @@
 			(uuid "b0a4bf42-d206-5a65-b371-f4a929d1ea32")
 		)
 		(pin "1"
-			(uuid "46436d05-bbaa-450f-93d7-aec5dbc1447b")
+			(uuid "09ebdb0c-343f-46bd-8c51-6fa9ad6b7e8d")
 		)
 		(pin "6"
-			(uuid "712a9140-3765-414d-b440-f71506b4fefc")
+			(uuid "91de2382-e75a-4d04-810c-77ac3feedd99")
 		)
 		(pin "3"
-			(uuid "2113a30a-5638-4507-bd23-1268fe027b1d")
+			(uuid "3e8af90e-82c4-4c3d-8c0f-329dda28278f")
 		)
 		(pin "4"
-			(uuid "1079af73-a37d-43e9-9173-c653c3c4502b")
+			(uuid "cff62d53-15af-40dc-a01a-4e9a5aac4ff2")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -8506,16 +8506,16 @@
 			(uuid "03d8e8f2-9713-5ecf-9193-dd496c8d95d7")
 		)
 		(pin "1"
-			(uuid "1a98311d-25b7-45a7-aa1d-b362d0eb05b4")
+			(uuid "388da79c-7a39-494e-a498-b778b056cb18")
 		)
 		(pin "6"
-			(uuid "87af9e35-7748-44ba-8cfd-97b1382f3dec")
+			(uuid "48b96cf0-6067-4235-83d0-8a9de1363648")
 		)
 		(pin "2"
-			(uuid "3557fb9e-ed7e-4816-b079-79e718e23f99")
+			(uuid "9c709664-87d6-482c-a879-706c6b5aa94d")
 		)
 		(pin "5"
-			(uuid "ff3b48ce-61b0-4c4e-b59a-d2cf3d938dd8")
+			(uuid "4461e041-3cd8-48cd-99b4-5fe501dc7d4f")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -8898,16 +8898,16 @@
 			(uuid "c6923901-1a9f-5c80-9b4a-3c1bf239b382")
 		)
 		(pin "3"
-			(uuid "ada88686-5435-42db-8ff1-99bb0a478dc9")
+			(uuid "25fc2631-fb96-4fd5-81f6-787948df272d")
 		)
 		(pin "4"
-			(uuid "8ab20b9a-8ab2-4b1c-92e6-215fab26b8ad")
+			(uuid "0f355fd9-14cd-4bbd-a8fe-18022e442035")
 		)
 		(pin "2"
-			(uuid "40bc4013-531e-40e5-9bb2-64ccbe5daf17")
+			(uuid "36d3a351-e36e-471b-9e77-eb0e5fabab1d")
 		)
 		(pin "5"
-			(uuid "6e04b6b1-24c0-416a-9277-0779eb932b92")
+			(uuid "d754d5c4-e3aa-46d1-bc1e-07d46ea573b4")
 		)
 		(instances
 			(project "tenoxvga2"

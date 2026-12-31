@@ -61,7 +61,8 @@ Pin 9 ──────┤ 100Ω → GND                             │   │
                                                      ▼
  25 MHz ─► Si5351A ─► PIXCLK 128.86 MHz ─────► ECP5 LFE5U-25F ─► TFP410 ─► TPD12S016 ─► HDMI
               ▲ I2C                               ▲ SPI  │                    ▲ DDC/HPD
-              └──────────── RP2040 ───────────────┘      └─► VGA option (DNP)  │
+              └──────────── RP2040 ───────────────┘      ├─► VGA option (DNP)  │
+                                                         └─► PSRAM (60 Hz)      │
                               │ USB (power, update, diag) ─────────────────────┘ EDID
  USB-C 5V ─► 3.3 V buck ─► 2.5 V, 1.8 V LDOs; 1.1 V buck;  TPS60400 −5 V (termination only)
 ```
@@ -124,13 +125,15 @@ Output clock: ECP5 PLL from PIXCLK with a fixed ratio. Output frame time = TT fr
 
 ## 8. Output modes
 
-All modes: frame locked to the TT. Image 1:1, black border where needed.
+Modes 0–2: frame locked to the TT, about 0 lag. Modes 3, 4: 60 Hz with a frame buffer, only for monitors that reject 71.6 Hz. Image 1:1, black border where needed.
 
-| Mode | Ratio | Total | Pixel clock | H | Lag | Line buffer |
-|---|---|---|---|---|---|---|
-| 1280×960 @ 71.6 (TT timing) | 1 | 1792×1004 | 128.860 MHz | 71.91 kHz | 23 µs | 2 lines |
-| 1280×1024 @ 71.6 | 33/32 | 1757×1056 | 132.887 MHz | 75.63 kHz | 0.68 ms → 0.03 ms | 49 lines |
-| 1920×1080 @ 71.6 | 5/4 | 2008×1120 | 161.075 MHz | 80.22 kHz | 1.41 ms → 0.03 ms | 101 lines |
+| # | Mode | Ratio | Total | Pixel clock | H | Lag | Buffer |
+|---|---|---|---|---|---|---|---|
+| 0 | 1280×960 @ 71.6 (TT timing) | 1 | 1792×1004 | 128.860 MHz | 71.91 kHz | 23 µs | 2 lines |
+| 1 | 1280×1024 @ 71.6 | 33/32 | 1757×1056 | 132.887 MHz | 75.63 kHz | 0.68 ms → 0.03 ms | 49 lines |
+| 2 | 1920×1080 @ 71.6 | 5/4 | 2008×1120 | 161.075 MHz | 80.22 kHz | 1.41 ms → 0.03 ms | 101 lines |
+| 3 | 1280×1024 @ 60 (VESA DMT) | free | 1688×1066 | 108.000 MHz | 63.98 kHz | 0.6–16 ms | PSRAM, 2 frames |
+| 4 | 1920×1080 @ 60 (CEA-861) | free | 2200×1125 | 148.500 MHz | 67.50 kHz | 0.6–16 ms | PSRAM, 2 frames |
 
 Lag = time from a TT pixel on the DE-15 to the same pixel on the TFP410 pins, top row → bottom row. Measured in the full-frame simulation (`make sim-full`).
 
@@ -141,9 +144,15 @@ Lag = time from a TT pixel on the DE-15 to the same pixel on the TFP410 pins, to
 - vreset (register 0x13) sets the lag. It depends on v_start: firmware must recompute it when v_start changes (see REVIEW.md).
 - 4K monitors with integer scaling of 1080p also give 1:1 (2×).
 - The monitor's own lag adds on top. Use game mode.
-- Mode select: auto from EDID (native size, V range ≥ 72 Hz, H range). Button override. Saved in flash.
+- Mode select: auto from EDID (native size, V range ≥ 72 Hz, H range). No 71.6 Hz mode fits: mode 4 (native width ≥ 1920) or mode 3. Button override (auto, 0–4). Saved in flash.
 
-Fallback (option, not default): 60 Hz with a full frame buffer in QSPI PSRAM (e.g. APS6404L, 8 MB). Lag up to 1 frame. Only for monitors that reject 72 Hz.
+60 Hz modes (3, 4), `fpga/rtl/fb60.v`, `psram.v`:
+
+- Output clock: Si5351 CLK2 from PLL B (108 / 148.5 MHz), not locked to the TT. Capture is genlocked as in the other modes (CLK0, PLL A).
+- PSRAM APS6404L (8 MB), QPI, SCK = capture clock / 2 = 64.4 MHz. Two frame buffers, A and B. Each TT frame goes into the other one. Each row = 2 bursts of 80 bytes; CE# low 2.7 µs (limit 4 µs). PSRAM busy about 67 %.
+- Each output frame, in its vertical blanking, the reader chooses: the buffer being written, if 8 or more rows are in it; else the last full one. The writer is faster (71.6 > 60) and stays ahead, so each output frame is one whole TT frame: no tearing. About 1 in 6 TT frames is not shown.
+- The reader keeps 4 rows ahead in block RAM (out_buf). Register 0x16 counts rows shown before they came from the PSRAM (want 0).
+- Lag 0.6–16 ms, about 8 ms on average.
 
 ## 9. FPGA (ECP5 LFE5U-25F-6TG144C)
 
@@ -155,6 +164,7 @@ Modules:
 | tt_timing | H/V counters on PIXCLK, sync window check, flywheel |
 | lock_meas | clocks per line, HSYNC edge phase, line period vs 25 MHz |
 | line_buf | dual-port BRAM ring, 128 × 1280 bit |
+| fb60, psram | 60 Hz modes: frame buffer in the PSRAM (QPI controller), out_buf (4 rows) |
 | out_timing | per-mode totals, DE/HS/VS, frame offset to TT VSYNC |
 | osd | text overlay (8×16 font), diagnostics and menu |
 | tfp410_if | 24-bit single-edge bus (12 pins, each drives 2 TFP410 inputs), differential IDCK, DE, HS, VS |
@@ -182,7 +192,7 @@ Pin plan (VCCIO = 3.3 V, except bank 2 = 1.8 V). Generated into `fpga/tenoxvga2.
 | 2 (1.8 V) | 88–95, 97, 99, 102–108 | TFP410, SSTL18: VS, HS, DE, D0–D11, IDCK pair 99/97 (98 unused) |
 | 3 | 72 | FPGA LED |
 | 1 | 110–114 | VGA option R, G, B, HS, VS |
-| 1 | 115–120 | PSRAM option CLK, CS, D0–D3 |
+| 1 | 115–120 | PSRAM CLK, CS, D0–D3 (8 mA, fast slew). CS 10k pull-up: high while the FPGA is not configured |
 
 Power filter (Lattice FPGA-TN-02038): VCC 2 × 10 µF + 100 nF per pin; VCCAUX 120 Ω bead + 10 µF + 100 nF per pin; VCCIO 10 µF + 100 nF per pin (VCCIO2: 1 µF + 100 nF). Bulk is limited by the TLV62569 (10–47 µF per rail).
 
@@ -193,7 +203,7 @@ Power filter (Lattice FPGA-TN-02038): VCC 2 × 10 µF + 100 nF per pin; VCCAUX 1
 - Si5351 setup and lock loop (I2C).
 - Reads EDID over DDC (through TPD12S016).
 - USB device on the USB-C port: CDC serial for diagnostics, UF2 for firmware + bitstream update.
-- Button: short = test pattern, long (1 s) = next mode (auto, 0, 1, 2).
+- Button: short = test pattern, long (1 s) = next mode (auto, 0–4).
 - LEDs: power, lock, status.
 
 GPIO map:
@@ -275,7 +285,8 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | J1 | DE-15 male, right angle (as v1) | |
 | J2 | HDMI type A | |
 | J3 | USB-C receptacle (USB 2.0) | |
-| Option | APS6404L QSPI PSRAM, VGA DE-15 | DNP |
+| PSRAM | AP Memory APS6404L-3SQR-SN, 8 MB QSPI | 60 Hz frame buffer (C5333729) |
+| Option | VGA DE-15 | DNP |
 
 ## 16. Risks and open items
 
@@ -284,11 +295,11 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | 1 | TT ECL driver unknown (internal pull-downs?) | Jumper termination; eye map shows result |
 | 2 | Exact TT pixel clock unknown (±0.1 %) | Measured at run time |
 | 3 | Si5351 trim during run may glitch | Prototype. Plan B: VCXO + PWM DAC. Plan C: 4× oversampling, all digital |
-| 4 | Monitor rejects 72 Hz | EDID check; PSRAM 60 Hz fallback |
+| 4 | Monitor rejects 72 Hz | EDID check; 60 Hz modes 3, 4 (PSRAM frame buffer, lag up to 16 ms) |
 | 5 | ECP5 phase-step size, PLL limits | Check Lattice TN-02200 |
 | 6 | TFP410 rated 0–70 °C | OK for desk use |
 | 7 | LFE5U-25F-6TG144C is not stocked at LCSC | JLC global sourcing from Mouser (REVIEW.md decision 1) |
-| 8 | Monitors with a 60 Hz or 80 kHz limit (mode 2 is 80.2 kHz) | Mode 1 is inside the 1280×1024 @ 75 Hz limits (132.9 MHz, 75.6 kHz). Others: EDID check |
+| 8 | Monitors with a 60 Hz or 80 kHz limit (mode 2 is 80.2 kHz) | Mode 1 is inside the 1280×1024 @ 75 Hz limits (132.9 MHz, 75.6 kHz). Others: 60 Hz modes |
 
 ## 17. Bring-up (no scope)
 
@@ -306,7 +317,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 1. ~~KiCad project, 5 sheets~~ done: `kicad/` (see section 19).
 2. ~~Check every part against its datasheet~~ done (REVIEW.md).
 3. ~~LCSC part numbers~~ done: `kicad/bom.csv`.
-4. ~~FPGA HDL~~ done: `fpga/`, timing met in all 3 modes, pixel-perfect simulation.
+4. ~~FPGA HDL~~ done: `fpga/`, timing met in all 5 modes, pixel-perfect simulation.
 5. ~~FPGA source~~ done: TQFP-144 via JLC global sourcing from Mouser (REVIEW.md decision 1).
 6. Schematic review (REVIEW.md). Fix findings in `gen/design.py`.
 7. ~~RP2040 firmware~~ done: `fw/` (section 21). Builds, host tests pass. Not run on hardware.
@@ -324,7 +335,7 @@ Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. UL
 - Custom symbols in `tenoxvga2.kicad_sym`: LFE5U-25F-6TG144C (5 units, from the Lattice pinout CSV), SN65LVDS34D, TPD12S016PW.
 - Made by `gen/build.py` from the netlist in `gen/design.py`. Regenerate: `python3 gen/build.py . gen/ecp5u25.csv`. This overwrites the .kicad_sch files, so hand edits are lost. Use the generator until the netlist is stable, then edit in KiCad only.
 - Parts are auto-placed in function blocks (`block()` in design.py), one dashed box per circuit.
-- `gen/check.py`: ERC (0 errors, 0 warnings), KiCad netlist = `gen/design.py` (788 pins, 0 differences), every pin on a footprint pad.
+- `gen/check.py`: ERC (0 errors, 0 warnings), KiCad netlist = `gen/design.py` (790 pins, 0 differences), every pin on a footprint pad.
 - `gen/export.py`: `tenoxvga2.pdf` and `bom.csv` (JLCPCB format, LCSC numbers from `gen/parts.py`).
 - `gen/lpf.py`: FPGA pin file from the same netlist, so the pins can not disagree.
 - Ref numbers: sheet number × 100 (R1xx power, R2xx input, R3xx FPGA, R4xx clock/MCU, R5xx HDMI).
@@ -332,18 +343,24 @@ Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. UL
 ## 20. FPGA (`fpga/`)
 
 - `rtl/`: top.v (mode table, registers), ecl_capture (IDDR), tt_timing (capture counters, ring write),
-  line_buf (16 × DP16KD, output register), out_timing (6-stage pipeline), tfp410_if, spi_regs, PLLs.
-- One bitstream per output mode (MODE 0, 1, 2). The RP2040 loads the one it needs.
-- `make` builds all 3 in Docker. Timing (nextpnr, speed 6): output clock 187 / 198 / 202 MHz max
-  for 128.9 / 132.9 / 161.1 MHz needed. Capture 155–163 MHz for 128.9 MHz. About 1580 LUT, 16 of 56 BRAM.
-- `make sim`: short-frame simulation, mode 0. `make sim-full`: real 1792×1004 TT frames, all modes.
-  Both: 0 wrong pixels, no tearing, registers read back over SPI.
+  line_buf (16 × DP16KD, output register), out_timing (6-stage pipeline), tfp410_if, spi_regs, PLLs,
+  fb60 + psram (60 Hz modes).
+- One bitstream per output mode (MODE 0–4). The RP2040 loads the one it needs.
+- `make` builds all 5 in Docker. Timing (nextpnr, speed 6), max / needed:
+  output clock 192 / 128.9, 186 / 132.9, 175 / 161.1, 181 / 108, 198 / 148.5 MHz.
+  Capture 137–161 MHz for 128.9 MHz (lowest in the 60 Hz modes). About 1570 LUT, 16 of 56 BRAM
+  (60 Hz modes: 1950 LUT, 32 BRAM).
+- `make sim`: short-frame simulation, mode 0. `make sim-60`: same for mode 3, with a PSRAM model
+  (`tb/psram_model.v`: QPI commands, tACLK 5 ns, checks tCEM, tCPH, tPU, SCK ≤ 84 MHz).
+  `make sim-full`: real 1792×1004 TT frames, all 5 modes. All: 0 wrong pixels, no tearing,
+  registers read back over SPI.
 - `h_start` = clocks from the HSYNC edge to pixel 0 (572 from TT documents; calibrate on the real TT).
 
 ## 21. Firmware (`fw/`)
 
-- RP2040, Pico SDK 2.1.1, C. The 3 bitstreams are linked in: one UF2 updates all. 565 KB of 2 MB.
+- RP2040, Pico SDK 2.1.1, C. The 5 bitstreams are linked in: one UF2 updates all. 992 KB of 2 MB.
 - Start: Si5351 on, EDID → mode, FPGA load (slave SPI, 25 MHz), registers. TFP410 on when the output PLL is locked.
+- 60 Hz modes: CLK2 from Si5351 PLL B (108 / 148.5 MHz), set before the FPGA load. Back to PLL A for modes 0–2.
 - Each TT frame (FPGA IRQ): read the measurements, genlock step (section 7), Si5351 write.
 - Learns, saves in flash: the pairing (ctrl[7]); the sync edge. If lines change length, it samples HSYNC/VSYNC on the other clock edge (ctrl[6]).
 - Registers: header of `fpga/rtl/top.v`.

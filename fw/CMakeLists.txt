@@ -9,7 +9,7 @@ pico_sdk_init()
 
 # FPGA bitstreams (make -C ../fpga), linked into the firmware
 set(BITDIR ${CMAKE_CURRENT_LIST_DIR}/../fpga/build)
-foreach(m 0 1 2)
+foreach(m 0 1 2 3 4)
     if(NOT EXISTS ${BITDIR}/top_mode${m}.bit)
         message(FATAL_ERROR "missing ${BITDIR}/top_mode${m}.bit: build the FPGA first (make -C fpga)")
     endif()

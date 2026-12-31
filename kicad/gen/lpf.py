@@ -38,10 +38,11 @@ for net in sorted(pins, key=lambda n: int(pins[n])):
         attrs = 'IO_TYPE=SSTL18D_I'
     elif SSTL.match(net):
         attrs = 'IO_TYPE=SSTL18_I'
+    elif net.startswith('PS_'):
+        # PSRAM, 64 MHz clock: its rise/fall time must be <= 1.5 ns (APS6404L tKHKL)
+        attrs += ' DRIVE=8 SLEWRATE=FAST PULLMODE=NONE'
     elif OUTPUTS.match(net):
         attrs += ' DRIVE=4 SLEWRATE=SLOW'
-    elif net.startswith('PS_D'):
-        attrs += ' PULLMODE=NONE'
     elif net == 'REG_CSN':
         attrs += ' PULLMODE=UP'
     else:

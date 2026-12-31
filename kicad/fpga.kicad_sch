@@ -4749,7 +4749,7 @@
 	)
 	(rectangle
 		(start 477.535 12.7)
-		(end 559.561 71.27)
+		(end 572.261 71.27)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4795,7 +4795,7 @@
 		)
 		(uuid "664ce4cf-85de-5d00-ab87-f4fd06018181")
 	)
-	(text "PSRAM option (not fitted): 60 Hz fallback"
+	(text "PSRAM: 60 Hz fallback frame buffer"
 		(exclude_from_sim no)
 		(at 478.805 13.97 0)
 		(effects
@@ -6285,16 +6285,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 246.38) (xy 25.4 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a484aedf-6495-5a64-a112-77c19c54145d")
-	)
-	(wire
-		(pts
 			(xy 492.76 38.1) (xy 490.22 38.1)
 		)
 		(stroke
@@ -6322,6 +6312,16 @@
 			(type default)
 		)
 		(uuid "ad0c2e80-1ee2-55dc-8f4c-fd5feb636183")
+	)
+	(wire
+		(pts
+			(xy 566.42 39.37) (xy 566.42 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ade566d0-d974-597a-b2f2-caddf9a3b497")
 	)
 	(wire
 		(pts
@@ -6592,6 +6592,16 @@
 			(type default)
 		)
 		(uuid "c732e907-791a-5633-83ba-c9d241781950")
+	)
+	(wire
+		(pts
+			(xy 25.4 246.38) (xy 25.4 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8175615-2cd1-510b-9551-7744569f3e28")
 	)
 	(wire
 		(pts
@@ -6935,6 +6945,16 @@
 	)
 	(wire
 		(pts
+			(xy 566.42 31.75) (xy 566.42 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f62377e6-67ef-52ca-b9ff-989ae49c6bf9")
+	)
+	(wire
+		(pts
 			(xy 81.28 149.86) (xy 83.82 149.86)
 		)
 		(stroke
@@ -6982,6 +7002,16 @@
 			(justify left bottom)
 		)
 		(uuid "0a05c331-cfbf-555e-a1aa-b51606173fdc")
+	)
+	(label "VCCAUX"
+		(at 25.4 248.92 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0f311e5c-c8e0-57ba-a333-f56ed2919a05")
 	)
 	(label "CFG0"
 		(at 256.54 41.91 270)
@@ -7082,6 +7112,16 @@
 			(justify left bottom)
 		)
 		(uuid "4cbf36e0-67a2-57fc-9b00-087f6d74ce6a")
+	)
+	(label "PS_CS"
+		(at 566.42 41.91 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4eddeb8e-61b1-5de0-9c4c-5efa345c6c93")
 	)
 	(label "JTAG_TCK"
 		(at 386.08 34.29 90)
@@ -7192,16 +7232,6 @@
 			(justify left bottom)
 		)
 		(uuid "787e3b0d-91a5-5e34-a36c-de1f98452586")
-	)
-	(label "VCCAUX"
-		(at 25.4 248.92 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8308b22b-14c6-52cb-b72a-83762f9aa046")
 	)
 	(label "PS_D3"
 		(at 490.22 50.8 180)
@@ -7402,16 +7432,6 @@
 			(justify left bottom)
 		)
 		(uuid "e30e0de0-17f7-5d26-94c0-2c94ad9bc04d")
-	)
-	(label "PS_CS"
-		(at 553.72 41.91 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e77f4b23-ab51-5921-bdd2-aa4cc6bcb1aa")
 	)
 	(label "PS_CS"
 		(at 25.4 200.66 180)
@@ -10782,367 +10802,367 @@
 			(uuid "f9fb4a05-5ea9-5781-95f4-1f3e4c2b09ed")
 		)
 		(pin "1"
-			(uuid "16cc2d63-eabe-42e5-aa2f-eda223f6bd05")
+			(uuid "61873db8-131f-4a14-9f8a-958e337d49f7")
 		)
 		(pin "2"
-			(uuid "058c4a38-b8f8-40e5-a2e0-043e61e80f9d")
+			(uuid "7d7a99eb-b6fe-4c4f-911d-decd26610fea")
 		)
 		(pin "3"
-			(uuid "5091f3f5-aecf-4f0f-988b-5bae8cf4ae28")
+			(uuid "960805df-dc95-4e75-b476-d6a30381a3da")
 		)
 		(pin "4"
-			(uuid "d2ef9622-d803-4e8a-9088-528a70172c98")
+			(uuid "9224d480-e378-42bc-b321-d9994aea4332")
 		)
 		(pin "5"
-			(uuid "9ae466b5-df72-4b07-bf3e-5aa1996d2f04")
+			(uuid "e64777b8-7f1e-474e-b87a-cfac901b72ce")
 		)
 		(pin "6"
-			(uuid "af5e6816-ac99-4d9d-afb9-dee22a83dbf0")
+			(uuid "2562f2dd-4501-4083-842e-0d5ddfa07a79")
 		)
 		(pin "7"
-			(uuid "29dd9279-0ae6-4cd5-9808-ff2b61118c02")
+			(uuid "fba20207-39bb-44b7-a0cf-857b1ab9f719")
 		)
 		(pin "10"
-			(uuid "00be92f4-657a-4fcb-8c20-5bee662cc7d0")
+			(uuid "e9538f87-faf2-460e-b035-dc820a725b2d")
 		)
 		(pin "11"
-			(uuid "24a60b7a-1473-4fad-aff4-83e3f5e2d7ac")
+			(uuid "70ecd4c9-003b-4d2d-a6da-9dceb4b4e7af")
 		)
 		(pin "12"
-			(uuid "07f33bf3-0f34-416e-837b-91bab1abfce5")
+			(uuid "55206cd6-e0e8-4344-aa82-23c34584ff76")
 		)
 		(pin "13"
-			(uuid "1b4498e6-782a-4b50-853c-42e237aa8f20")
+			(uuid "500aced3-7741-4b91-93fa-5e604b1969c0")
 		)
 		(pin "14"
-			(uuid "dd0d5476-85c3-45b8-b6ba-9ae19f642a44")
+			(uuid "be534a9a-8869-427d-989e-96b1be767a2a")
 		)
 		(pin "18"
-			(uuid "c5e7d244-9059-4523-8723-270cbf76eb06")
+			(uuid "6a659765-6b44-46f0-a6e6-597fdd76f0b9")
 		)
 		(pin "19"
-			(uuid "42f7f1ce-679e-49ca-8e68-fb91704dcea9")
+			(uuid "47c86ef9-beb5-4687-9127-64ee62b5d461")
 		)
 		(pin "22"
-			(uuid "8d3e8ef3-97b6-40e9-8738-45f7029c1984")
+			(uuid "f6cd7ddf-e94b-4ba2-aad6-7dbec7c493dc")
 		)
 		(pin "23"
-			(uuid "e4738ed7-cb22-4ef0-b9fe-510e186bf2c8")
+			(uuid "280145c8-ff31-4e68-8048-27c745071102")
 		)
 		(pin "24"
-			(uuid "c9543297-a8ad-43c1-b11b-444bb8e12963")
+			(uuid "be27e03d-70cd-44c2-b113-8b66e66561ff")
 		)
 		(pin "25"
-			(uuid "754fd12a-3070-47cb-9761-26e2330755de")
+			(uuid "ea4b08a0-29ad-4e85-b962-551504a765c6")
 		)
 		(pin "26"
-			(uuid "84d9591a-6dcf-44f2-987f-d663d3fc06b8")
+			(uuid "04351b26-543a-403a-8b4f-6995958a3cc7")
 		)
 		(pin "27"
-			(uuid "f567ff05-0ff4-4e0a-820a-c2d0090f9ba4")
+			(uuid "c441e06d-fc82-4773-ba8d-47ca006b9a04")
 		)
 		(pin "28"
-			(uuid "cd12c5e7-fddc-4185-b195-ee50f8876289")
+			(uuid "91c70224-801c-41c3-ab2a-96318866ad51")
 		)
 		(pin "30"
-			(uuid "36eb7875-7ea4-415d-92db-20dbc97ab08d")
+			(uuid "c49293bb-a6a4-4b8d-8d64-2497967955dc")
 		)
 		(pin "31"
-			(uuid "91a75863-4f0f-4400-af3d-28a7f05d29a5")
+			(uuid "286e2a55-646b-4397-9e89-915c45f0fcf9")
 		)
 		(pin "33"
-			(uuid "16b4073b-0f62-450d-9b25-759e4a829237")
+			(uuid "a46caec5-f422-4e2c-bf5b-08d4d9650f6a")
 		)
 		(pin "34"
-			(uuid "add4010b-9c17-444a-a977-9c974a302814")
+			(uuid "a9544792-e2d0-466e-b721-5fb8efd4e678")
 		)
 		(pin "35"
-			(uuid "c334b3cf-094c-4c5d-8258-01b6d8a8bf45")
+			(uuid "ab6394ab-a117-4041-aa59-ea38ede944bc")
 		)
 		(pin "37"
-			(uuid "0f7a5877-7f65-4fd3-8530-b47cb1c014b6")
+			(uuid "42347887-886a-4f3d-baca-6da09e52a9c4")
 		)
 		(pin "67"
-			(uuid "3fb399d6-ddcd-4ab8-be74-44139d4809be")
+			(uuid "2574a066-7683-45d9-915f-815c4b826079")
 		)
 		(pin "68"
-			(uuid "e586127b-89f3-4ef6-afa3-2d5970097945")
+			(uuid "f35b3743-a324-4494-9575-e86da22e06ee")
 		)
 		(pin "69"
-			(uuid "0c19c300-9fcf-4b03-9ee7-aedb4ff1efc1")
+			(uuid "f3f4aa40-0f53-4980-a2cb-4fe97b7b0c18")
 		)
 		(pin "71"
-			(uuid "e27a3254-09e0-405e-8045-ac7ecd9ebd96")
+			(uuid "7ce5d61c-74e8-4ad3-a243-9f5bb7e63420")
 		)
 		(pin "72"
-			(uuid "c056109b-2608-4b6b-a525-4cf5928e4788")
+			(uuid "6f3d43d5-d205-4544-b95d-381b087b3df8")
 		)
 		(pin "73"
-			(uuid "d25e55b7-504f-4515-a43c-2a90bcfa424d")
+			(uuid "23b973ca-ab3a-4b5c-b6a9-8dcbea777a83")
 		)
 		(pin "74"
-			(uuid "7c82eb94-d924-44cb-a60b-89b76952405a")
+			(uuid "0171429c-fd04-4a63-90e6-90b01736594a")
 		)
 		(pin "76"
-			(uuid "68ea65f5-9639-4ee1-936c-8a5fbb30c811")
+			(uuid "0682424d-7d6d-4b98-9489-bf75c094c1d3")
 		)
 		(pin "77"
-			(uuid "214e19f6-edcd-4125-9ef4-29719084a7ad")
+			(uuid "a6226f5f-3245-4f54-9bac-995965760bee")
 		)
 		(pin "78"
-			(uuid "064807c4-d532-4dc7-843e-01666ee81ecd")
+			(uuid "5d479a39-852f-46cb-a721-f7ad7db7498d")
 		)
 		(pin "79"
-			(uuid "45b62a37-f781-4861-8663-f2ec486f96a1")
+			(uuid "9476855f-3b68-459c-8774-e26ded5a86b3")
 		)
 		(pin "80"
-			(uuid "0d90ed03-ea4f-4abe-bc64-061d40856480")
+			(uuid "aca26f32-2aa9-47ba-9357-dcbe04141274")
 		)
 		(pin "81"
-			(uuid "d4c118ca-41c2-49e6-9357-23f29f9bcb5a")
+			(uuid "7ed4fcd6-fafa-44e9-809e-014b0a00b62f")
 		)
 		(pin "82"
-			(uuid "eb861a7b-ba02-43a2-ab7b-02b9b652c8cc")
+			(uuid "b716aa6b-96b7-4a06-b7d3-83279649c318")
 		)
 		(pin "84"
-			(uuid "976a6e6f-bbd7-41e2-afa2-432232de02ba")
+			(uuid "b4332198-9e6f-48cd-a300-475c1a917f38")
 		)
 		(pin "88"
-			(uuid "1a29aa83-9577-4ac3-98c1-7712ae09d157")
+			(uuid "804fe137-29d4-41c0-b1d7-d4f68a02c700")
 		)
 		(pin "89"
-			(uuid "ff37cc94-cfda-4d99-bc22-7de0081c85f4")
+			(uuid "9c7808e8-5b28-4759-89a8-10ab2b275769")
 		)
 		(pin "90"
-			(uuid "105f4557-0bce-4ab1-8160-cbba46efdcf6")
+			(uuid "a18e69c8-b23d-4d50-ad99-5c181358c74d")
 		)
 		(pin "91"
-			(uuid "9bcf1217-11dc-4a26-8548-d39068be7c49")
+			(uuid "86368491-d71f-4965-9aed-01101083b8d2")
 		)
 		(pin "92"
-			(uuid "d2c1424e-11aa-4a58-a202-f89fe0663064")
+			(uuid "2724efc5-e5f8-4618-840b-0ef44c5ac62b")
 		)
 		(pin "93"
-			(uuid "60c7574f-3db4-4e9d-88f9-bfef2faa7828")
+			(uuid "76036577-add1-41ef-9fd1-4cede78b2ae7")
 		)
 		(pin "94"
-			(uuid "00f47fa4-470f-46e6-98a1-ab01a1d04697")
+			(uuid "d3438077-f490-45f8-8dcf-67b90b7d70e9")
 		)
 		(pin "95"
-			(uuid "4e65a71f-ff41-4fe2-993b-c1b509106f08")
+			(uuid "2087e042-4ad4-496a-9382-f7ea32094d10")
 		)
 		(pin "97"
-			(uuid "1c58f0c7-43f1-4f13-8e8f-f53f270d61f5")
+			(uuid "6651f5ed-fc9c-447b-b6ee-37fe93458f47")
 		)
 		(pin "98"
-			(uuid "2141fcda-56eb-4a07-8914-856bb0bcc725")
+			(uuid "f8824798-3720-4048-b636-e52ae03e94c0")
 		)
 		(pin "99"
-			(uuid "8c51b7ee-dbc8-42a4-b5be-59a515f32b79")
+			(uuid "20f3671f-5484-40b3-bdba-de43d6321234")
 		)
 		(pin "102"
-			(uuid "411f4e6b-d26c-43a7-8945-78404bd3ef57")
+			(uuid "81806b58-74a9-4b9c-a785-85816cb41dba")
 		)
 		(pin "103"
-			(uuid "a63e5e50-78aa-4fcc-985a-10a1a753bce2")
+			(uuid "721811a9-83a4-44d4-93f0-763b53dd856c")
 		)
 		(pin "104"
-			(uuid "fc7959a6-3a92-4f2f-bb24-94563e4bbe0c")
+			(uuid "3dd97045-69f1-4adc-8c83-de75f50a2274")
 		)
 		(pin "105"
-			(uuid "d2399119-8872-4eee-bc76-b0e1c52c1262")
+			(uuid "95de9cc7-7f29-43c3-b5a4-d760257b2b43")
 		)
 		(pin "106"
-			(uuid "cc392412-71a3-455a-9ef1-359a8699471d")
+			(uuid "e5a7b03d-3ea8-4b3a-b6f6-7f22372e77fc")
 		)
 		(pin "107"
-			(uuid "3c339b26-2701-486a-aeaf-34cffeb52b37")
+			(uuid "f294830a-1e99-45d2-b90f-7421afd2e718")
 		)
 		(pin "108"
-			(uuid "b5e60694-f3ab-4965-a7d0-5ba983314e42")
+			(uuid "0cb24068-3280-4f12-a17e-8c555a7081a8")
 		)
 		(pin "110"
-			(uuid "1d91c9e0-80ab-40ef-b6fa-a59e24df5ce6")
+			(uuid "0fce766e-fbea-4d34-97a9-1704510dd36b")
 		)
 		(pin "111"
-			(uuid "7b82731c-d931-416f-849c-f4c724548d8d")
+			(uuid "842596fb-2424-46ae-b83c-db5ae642914f")
 		)
 		(pin "112"
-			(uuid "88b4cd18-98b3-4ba4-946b-d9a8291546d0")
+			(uuid "4ce030a7-80e2-491b-ae72-72708ed7fad1")
 		)
 		(pin "113"
-			(uuid "886e12aa-4999-4dd7-b410-b9087aa3bcca")
+			(uuid "b6d0ce81-5711-45bc-ba83-0e6806b5cea4")
 		)
 		(pin "114"
-			(uuid "a2f6b67e-1667-468a-a820-4476431a45a5")
+			(uuid "aee86025-e0d0-44c0-bd4b-ec140ba6a2a7")
 		)
 		(pin "115"
-			(uuid "a3a72439-b08d-402d-94d7-1ea731447720")
+			(uuid "81fd76ba-164a-4853-bb1f-785d293a7872")
 		)
 		(pin "116"
-			(uuid "9394a9d6-4bdc-4830-934b-6dcf61153eb7")
+			(uuid "b3af8121-a0db-4c71-86b6-4ec2f11298b8")
 		)
 		(pin "117"
-			(uuid "101a6e11-3371-4966-a19f-451906468ff4")
+			(uuid "705958ad-ca07-4df3-87e1-593ebe5a623a")
 		)
 		(pin "118"
-			(uuid "a9e6cdc6-123d-403b-b70a-2ebc8c90f092")
+			(uuid "d00cfb44-44ad-4e39-ad76-7fbb141c9fa8")
 		)
 		(pin "119"
-			(uuid "54fcae4e-ee04-4215-a558-95ef67dd3b6b")
+			(uuid "89b71f64-0236-4049-9839-af86e71a1b04")
 		)
 		(pin "120"
-			(uuid "e2daea30-d76b-4f97-91b0-143e8d93900d")
+			(uuid "88acd17e-a232-4e34-b9f1-1001feb38914")
 		)
 		(pin "121"
-			(uuid "3eab5cb3-22d7-44e0-acc2-d34eac195dbf")
+			(uuid "27fcee56-47af-4f53-a1d3-57f403822be2")
 		)
 		(pin "124"
-			(uuid "612acb99-945d-49b3-ad69-54baf75a83a2")
+			(uuid "dd859dc0-af2f-4d54-ba6b-dddb7067596d")
 		)
 		(pin "125"
-			(uuid "3795caa7-45f1-41c9-be50-e54ff34314a5")
+			(uuid "b7616431-4ba8-45c5-b985-205bae271be8")
 		)
 		(pin "126"
-			(uuid "4667ab99-eb16-42b3-b615-b27840e8a697")
+			(uuid "9cad0be1-4d8d-4154-a266-fda777b0cc27")
 		)
 		(pin "127"
-			(uuid "1e187f1e-7e0b-4fb1-91ea-fb2c4b1fac9e")
+			(uuid "4c8de314-91d2-4d23-98b1-4dbe97e712cb")
 		)
 		(pin "128"
-			(uuid "af787196-7af6-4cc4-96fe-20797313678d")
+			(uuid "ea92fc91-2c38-4007-b4ab-6d71fe34c489")
 		)
 		(pin "133"
-			(uuid "c2908fd7-fa0e-4baf-a75d-e4c22775c145")
+			(uuid "6170ebf5-8741-4b0e-a56d-edff2b3e691e")
 		)
 		(pin "134"
-			(uuid "7f734f9a-a45f-4e78-ac9e-e0ed8961a983")
+			(uuid "74aea131-9bac-4466-9b99-3c2a09a70e3e")
 		)
 		(pin "135"
-			(uuid "a3113eac-2d5f-4cff-8314-feabf87f2208")
+			(uuid "76d4065c-1bfe-4f40-9af6-30056c1cb98d")
 		)
 		(pin "136"
-			(uuid "4531ff4a-9544-426b-b65f-ebf36f2664a6")
+			(uuid "946083be-638a-4f1e-8bf0-9a7211f7b68f")
 		)
 		(pin "139"
-			(uuid "b3c36338-9349-4401-ab10-6b5aa8b2babb")
+			(uuid "28a438ec-9356-4ad6-b27e-2a7485c88a10")
 		)
 		(pin "140"
-			(uuid "d4b3865d-a9a2-4256-8df8-490b3a46abce")
+			(uuid "33c11607-a03f-4170-aad6-38013afa37ea")
 		)
 		(pin "141"
-			(uuid "b34e6242-7afb-4f5c-a297-7a409b95025f")
+			(uuid "b618dbe9-9147-445c-86b6-6ec664ad2a22")
 		)
 		(pin "142"
-			(uuid "10eae4d8-41af-403e-8483-5e282c876543")
+			(uuid "8db318e3-e289-4e9a-b085-f9e5da731460")
 		)
 		(pin "143"
-			(uuid "f9885bd4-64a1-4221-9f61-25ab9934da9c")
+			(uuid "9cdcde24-c064-4dda-9e86-6dde2878b3f3")
 		)
 		(pin "8"
-			(uuid "2aca4523-de33-4ebe-9160-af2fe6259201")
+			(uuid "59a0121a-fc4d-414a-8ebb-47679db42fd8")
 		)
 		(pin "9"
-			(uuid "f8eeeebc-6177-4dbb-99d6-fdb30ae25fbd")
+			(uuid "bf5ebe99-4ecb-4fa5-bb56-8d27074dc94c")
 		)
 		(pin "15"
-			(uuid "f9033edf-fb4b-4f8d-9f02-e8b3ee28a528")
+			(uuid "3c7ca3ad-3d53-4055-a37b-502270676a2d")
 		)
 		(pin "16"
-			(uuid "fcf68d50-583a-4226-b5fa-be50b7e980da")
+			(uuid "ab4c51de-43f5-45ae-91b5-c8f24ceaa5e7")
 		)
 		(pin "17"
-			(uuid "c77594dd-d2ab-4425-b728-7753de17ca55")
+			(uuid "5cb05b94-32f9-4bf0-b2cd-9b39390f014f")
 		)
 		(pin "20"
-			(uuid "c99df0b7-3645-4fcd-9884-a3f1af3c61f5")
+			(uuid "25160719-a799-4d21-b544-cc3846302f84")
 		)
 		(pin "21"
-			(uuid "73f349f4-1eac-45a6-9659-2e0dd1c17cb4")
+			(uuid "fcafe07d-ad97-4327-844a-5850722c73c0")
 		)
 		(pin "29"
-			(uuid "cdf19c4a-27ac-44c0-9a00-1b7a2dda24eb")
+			(uuid "7c9f6dcd-a44e-4179-83f5-892b0a98b935")
 		)
 		(pin "32"
-			(uuid "d7a4b7fe-b698-4344-a243-ba8b8c242eeb")
+			(uuid "48f1d7d6-f47a-45d8-841f-d27e9204bd48")
 		)
 		(pin "36"
-			(uuid "08f8b334-61a4-417f-9559-42a35020a0f0")
+			(uuid "e246f531-177f-4a5a-a98c-4ab2d84c0d00")
 		)
 		(pin "38"
-			(uuid "b83576f7-3b3f-4704-b2af-dff805b650f7")
+			(uuid "90938763-a04d-43ff-81a0-c42df628e5c9")
 		)
 		(pin "42"
-			(uuid "5aacf52e-bdd9-4731-9a95-cc40813cb5c6")
+			(uuid "2ee29e0b-d786-41b0-a552-1525e2b7ede6")
 		)
 		(pin "43"
-			(uuid "526714ea-0d91-43bc-8cc9-b94fbc432762")
+			(uuid "5aedca08-8c5d-4cbd-b6d3-cd4d20d8de8e")
 		)
 		(pin "53"
-			(uuid "f4022b93-48a1-4339-82c8-85cd3b51d984")
+			(uuid "4a96b272-980b-43c1-a4d5-1ecbf942af14")
 		)
 		(pin "65"
-			(uuid "0c7ac168-0ef8-4885-8aba-83a451de28d2")
+			(uuid "64692d9e-ecd1-4785-9cc6-5e69d652542f")
 		)
 		(pin "66"
-			(uuid "ce8e96ab-786c-4b72-a3dc-7dd7ef49a932")
+			(uuid "f09f0bfb-dd22-4f5d-98d4-805e466e7d1d")
 		)
 		(pin "70"
-			(uuid "b8e6267d-12d5-4ac4-8dae-385ab41e6bb9")
+			(uuid "a98afcf4-8543-40e4-9593-b5cfef15419d")
 		)
 		(pin "75"
-			(uuid "068090b7-5555-447c-a846-68ac45c55686")
+			(uuid "5b5f7e1a-cc97-4810-a8ee-a5dbb0a25ac3")
 		)
 		(pin "83"
-			(uuid "5a4ea74f-d8da-4521-92c6-7e35999d6869")
+			(uuid "c82b46e5-a9ef-4833-a025-d817dbf061f9")
 		)
 		(pin "85"
-			(uuid "814e2682-22a7-4321-aa64-11da48257c64")
+			(uuid "f8e6c73c-9ba3-43b3-9215-7a5d35472c10")
 		)
 		(pin "86"
-			(uuid "658015ff-d593-42ea-8ab1-867ad412cec3")
+			(uuid "d997eb8b-99a4-4398-a635-2a7f3c79cbd0")
 		)
 		(pin "87"
-			(uuid "68a60202-6543-4adb-9bab-5eebb4db4c0d")
+			(uuid "df55999c-b823-4788-a261-4041c77d3679")
 		)
 		(pin "96"
-			(uuid "2f8c36ca-4a24-495b-bf02-9eed694d5bb8")
+			(uuid "ff207194-832d-4201-aa6e-49efde5c96a0")
 		)
 		(pin "100"
-			(uuid "341cbf86-ac88-4d60-8d9e-1bbb7058e0ff")
+			(uuid "bae66c53-d3a7-4ca4-a216-2c8179cc8686")
 		)
 		(pin "101"
-			(uuid "bb338784-74fa-4513-8d22-8d79eda67393")
+			(uuid "c2c302a5-8a38-419a-a6a2-165050f97335")
 		)
 		(pin "109"
-			(uuid "2b5c04d9-004d-447f-99e8-851762269ace")
+			(uuid "0e5529a2-505e-40f2-a594-bd5a26e12336")
 		)
 		(pin "122"
-			(uuid "7d5006e3-094c-4f38-b8eb-6d26c1fa747d")
+			(uuid "77028e19-7481-4673-89b2-7f60c7d82db7")
 		)
 		(pin "123"
-			(uuid "58be0617-b386-4b8a-8d45-d0681206e0c2")
+			(uuid "82fb2fcb-519d-404a-ac55-816077d4a238")
 		)
 		(pin "129"
-			(uuid "c52026c4-378b-4b2a-b07d-95c5f0d7c3cf")
+			(uuid "64cf28da-f600-4a93-9914-ebf4ced07a69")
 		)
 		(pin "130"
-			(uuid "606f17c6-ebae-4a51-a312-c35b834412b9")
+			(uuid "7855fecb-2feb-406a-a3b9-4e475a4e3f39")
 		)
 		(pin "131"
-			(uuid "e093d1b3-af6a-48e3-9742-8f516991e8af")
+			(uuid "ff987e50-a69b-416c-8c21-acf3bd9f6cb0")
 		)
 		(pin "132"
-			(uuid "7312dbc3-b162-40f7-8e9d-489e942bd3a0")
+			(uuid "66f74195-eeb8-4a2e-ab98-8bf9b976d047")
 		)
 		(pin "137"
-			(uuid "0a3cb89c-86e6-46d7-87fd-8349bbe02f82")
+			(uuid "25563eae-ea48-4599-b565-8d1f67102b8e")
 		)
 		(pin "138"
-			(uuid "4e8a1a1a-0ac4-4005-8adb-97f0950a8aec")
+			(uuid "b5363858-5543-4bd9-8e3d-40d98c8f4ee7")
 		)
 		(pin "144"
-			(uuid "4debfe1e-b190-41e3-9de8-78bd32a3e3e1")
+			(uuid "e9f2db34-0f6e-4c4d-8bcc-dcf6e2392d46")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -12020,6 +12040,109 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
 					(reference "#PWR0187")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 553.72 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3927087e-8866-539b-a9e9-bd5af6e6c44b")
+		(property "Reference" "C327"
+			(at 554.355 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 554.355 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 554.6852 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 553.72 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 553.72 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 553.72 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 553.72 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "45b8e613-3b05-5895-88e1-5bdf48734a4f")
+		)
+		(pin "2"
+			(uuid "b0bf9939-8799-5051-978e-3c04072c7c94")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
+					(reference "C327")
 					(unit 1)
 				)
 			)
@@ -13163,7 +13286,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "517f8434-ef39-5e33-9f73-2d63c7bccfa0")
 		(property "Reference" "U302"
 			(at 496.57 34.29 0)
@@ -13218,7 +13341,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C5333729"
 			(at 502.92 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15269,83 +15392,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 25.4 246.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8498317d-f2d3-5d19-be50-20ddaea8f0c3")
-		(property "Reference" "#FLG0006"
-			(at 25.4 244.475 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 25.4 242.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 25.4 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 25.4 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 25.4 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bd53efe7-f1ce-57b3-9beb-a51275b02394")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
-					(reference "#FLG0006")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 147.32 153.67 0)
 		(unit 1)
@@ -15571,6 +15617,83 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
 					(reference "#PWR0163")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 25.4 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8a0b6079-3054-5505-8827-7249a7411085")
+		(property "Reference" "#FLG0006"
+			(at 25.4 244.475 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 25.4 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25.4 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 25.4 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "38b31cf3-f1d5-5efc-819c-4e37f28032f1")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
+					(reference "#FLG0006")
 					(unit 1)
 				)
 			)
@@ -16332,358 +16455,358 @@
 			(uuid "b28d16d1-d6c4-5e48-8b59-11d211088625")
 		)
 		(pin "1"
-			(uuid "8f610f48-4f3a-4bea-a0d4-990f7353ff21")
+			(uuid "dda0da8f-1c31-4230-b607-c5a2dcd05160")
 		)
 		(pin "2"
-			(uuid "afa1f81f-9ab5-46bb-8d42-7c5e2ce5fbd1")
+			(uuid "6b8c919b-21af-4a13-8349-1d8594b90b2b")
 		)
 		(pin "3"
-			(uuid "48889067-9114-4a25-9c2a-79ed41d34e07")
+			(uuid "d863ea6a-1539-4837-b3b1-7eb875fd721a")
 		)
 		(pin "4"
-			(uuid "3a1336b9-5571-43fc-af8d-dc36dac18fc5")
+			(uuid "a0aa972c-079c-4c2c-883d-af6f9aaae122")
 		)
 		(pin "5"
-			(uuid "0616c223-9aa1-4230-99c0-668ef7894ec2")
+			(uuid "6f3f86f9-99c2-41bb-b983-1cda955b5311")
 		)
 		(pin "6"
-			(uuid "9bf03b3c-b595-45e7-865b-e0c1de41f83e")
+			(uuid "9e02d550-efbe-4df9-84b6-052003e47e6d")
 		)
 		(pin "7"
-			(uuid "978d8a01-05ce-4be3-abd0-30f316d3e002")
+			(uuid "da6de00e-299a-4f0d-96ad-fb4aee3a2265")
 		)
 		(pin "10"
-			(uuid "6f3b2b94-753c-4713-8d4c-630219f1f5f8")
+			(uuid "8b11952e-d9c2-4448-865b-1f17f8e67e84")
 		)
 		(pin "11"
-			(uuid "36cfba54-b5d0-4428-b948-237180c9c6bf")
+			(uuid "9869b8c2-14ee-4be9-a16c-df14cc691fd4")
 		)
 		(pin "12"
-			(uuid "811002a9-736b-4fea-86fe-6e83d1020805")
+			(uuid "ed1386a6-59ab-41eb-a66e-1a9206a4dfc6")
 		)
 		(pin "13"
-			(uuid "575cb8cd-1b58-4f59-b0c3-a8c213558ed0")
+			(uuid "2846016f-2c4a-4512-965c-0886a7934a83")
 		)
 		(pin "14"
-			(uuid "db65a47b-9f5e-46b3-8878-970c4248a610")
+			(uuid "eac0ae88-05b4-4255-be80-50b4f3897f1e")
 		)
 		(pin "18"
-			(uuid "d0954df9-15db-4d42-8ea6-31d63fdf6721")
+			(uuid "3d206402-ecfd-4395-86f8-975b773d67ed")
 		)
 		(pin "19"
-			(uuid "9417fce2-b9e9-4846-bd58-cee3e5e57067")
+			(uuid "be1cc42b-8b94-4020-a9f1-dabcdaaccd91")
 		)
 		(pin "22"
-			(uuid "f38fa37f-2b87-460d-a037-04558b0950fd")
+			(uuid "234ebe40-80ff-4c9a-96ae-f3537ec49600")
 		)
 		(pin "23"
-			(uuid "d0124950-ba18-4f44-8f69-ad096fbea440")
+			(uuid "1484896e-52ef-4523-890f-9fcb1983d6e5")
 		)
 		(pin "24"
-			(uuid "645805c7-9847-4cab-9c99-6dfa9deec7f0")
+			(uuid "9440f67f-a363-472e-90c8-7d0cd725b865")
 		)
 		(pin "25"
-			(uuid "80df515c-0dd3-4ae4-9178-2861da0f8046")
+			(uuid "bb4ac4d2-faf6-4d02-9555-f367b3ce49e9")
 		)
 		(pin "26"
-			(uuid "d6cca531-7a02-4bcb-a1f7-6bca2e1e6cf4")
+			(uuid "f0617e35-7867-4a4d-9463-e20bba1a55b9")
 		)
 		(pin "27"
-			(uuid "e86843c7-8b68-4875-b61d-fa482fef095e")
+			(uuid "ac92bd58-67f5-4923-968d-ea8104125598")
 		)
 		(pin "28"
-			(uuid "43ff0e1b-93b8-4993-83af-1f15d47311dd")
+			(uuid "21bc0cb9-216b-4cf9-bbe2-67544ff23229")
 		)
 		(pin "30"
-			(uuid "e0540f1f-4342-4633-b0dc-9a4d5731ecad")
+			(uuid "dbb46589-4e75-42bd-8ea1-7ff6a3f9c7a5")
 		)
 		(pin "31"
-			(uuid "c6672722-651c-487e-9181-cf3ec00b27ca")
+			(uuid "59b7c5c1-c5b6-42e0-91bc-625e93ac476e")
 		)
 		(pin "33"
-			(uuid "5e6db782-3fdc-4087-9142-e2290c8169a5")
+			(uuid "a48b62b4-d70a-4452-ba23-b8d17f65a703")
 		)
 		(pin "34"
-			(uuid "b54c0b15-f110-4f8f-85b3-ef541d5fc8ef")
+			(uuid "9fa3eb4c-a870-4d25-84c4-b6143c4024c1")
 		)
 		(pin "35"
-			(uuid "b8304915-19a4-4203-b7fb-da34693066b9")
+			(uuid "a2aa990e-8815-47ae-821f-b7484b04d849")
 		)
 		(pin "37"
-			(uuid "d06eccea-5c31-44c0-ac62-151002aa7c2d")
+			(uuid "744f29a0-0930-4cc1-927d-30dde59c44a5")
 		)
 		(pin "39"
-			(uuid "f0d12a54-86fe-47b1-9cda-2893507e9385")
+			(uuid "3643ee09-026d-4ecf-9dc4-ff6f5ca33792")
 		)
 		(pin "40"
-			(uuid "dc445988-f892-4735-ac76-0e1463ebf679")
+			(uuid "d790943c-6969-4597-809f-01f8a169f8f7")
 		)
 		(pin "41"
-			(uuid "142acacc-96a9-4def-8da8-b9ada547b447")
+			(uuid "5368ec72-3aad-4081-aeb5-9cb11908651c")
 		)
 		(pin "44"
-			(uuid "e34cad42-b984-49a3-84e8-87e75c61732e")
+			(uuid "f539c94b-16a0-475c-8301-550b14728b2c")
 		)
 		(pin "45"
-			(uuid "8984638c-2d8f-4aad-a576-7d9f85e2382e")
+			(uuid "6b814cb4-8349-4bf2-a546-0e13a48f4bfa")
 		)
 		(pin "46"
-			(uuid "00b6f100-e065-4a23-a5a7-74eaa33d377a")
+			(uuid "aa9c43f9-7ee9-4f9e-8afa-0474e45fc230")
 		)
 		(pin "47"
-			(uuid "613ebf61-0323-4a9e-99bf-24a168870b93")
+			(uuid "9e849b3f-831d-4e63-ad3b-78991211b968")
 		)
 		(pin "48"
-			(uuid "64c33de2-7277-4465-bb2d-f7dec7c9b33f")
+			(uuid "7dc53a14-553f-4147-ae26-344469bcc401")
 		)
 		(pin "49"
-			(uuid "472fc761-c6da-4227-8824-0bc6b18f692b")
+			(uuid "77369172-6fb6-4317-9060-cd59a3aaba44")
 		)
 		(pin "50"
-			(uuid "1bd39b77-5f66-44a3-b984-c3a77f8355be")
+			(uuid "fad4a52d-2bad-4a3a-b8c1-461363a4c6d5")
 		)
 		(pin "51"
-			(uuid "9476c72f-367d-483c-8f3a-7e4def535636")
+			(uuid "7709e907-40a0-488b-b2b6-1c1ae295063b")
 		)
 		(pin "52"
-			(uuid "d4bd4b22-ed52-4d9a-b487-443070020472")
+			(uuid "40667f48-e4d3-4688-b020-d216b43ed0ba")
 		)
 		(pin "54"
-			(uuid "165fa162-ee14-4cd5-883c-5179c28eb41c")
+			(uuid "8cb0c36a-bc18-4a85-b7fc-807ae1de6c9e")
 		)
 		(pin "55"
-			(uuid "bad25ab9-4f1f-4b41-b858-626e622e059c")
+			(uuid "c461d663-15ec-4bb3-a68c-4b7a016cf298")
 		)
 		(pin "56"
-			(uuid "78c1c776-bcc8-492a-ac30-ae6d72d3fc15")
+			(uuid "514f0502-0047-4dbd-be01-6565a5f1f4ab")
 		)
 		(pin "57"
-			(uuid "790ddd80-003e-446f-b83f-f891e1229564")
+			(uuid "fe83923d-6abc-40ab-b8bb-441baa165e85")
 		)
 		(pin "58"
-			(uuid "98fbf2c0-4e00-4d0f-a78b-dcd100edc165")
+			(uuid "92d420fa-244d-48d2-8c8e-35f6da3750b0")
 		)
 		(pin "59"
-			(uuid "b1f28fb5-c4a9-4fb6-986c-12a2a833e073")
+			(uuid "513542d2-513d-4bc3-a23a-e5c31961a466")
 		)
 		(pin "60"
-			(uuid "a38c8d0a-bd0c-4c02-a314-0ca0865d178c")
+			(uuid "e961b20e-275d-49cc-8147-c442caaa672a")
 		)
 		(pin "61"
-			(uuid "ccdd2059-c3b9-4a92-925b-d08dc325204f")
+			(uuid "c92970e4-ac1f-426d-bc75-b7ca33a46978")
 		)
 		(pin "62"
-			(uuid "43e9aa99-1e8a-4651-87d9-1a02c83de488")
+			(uuid "845a5167-de3d-4113-b25f-6eddca3356ea")
 		)
 		(pin "63"
-			(uuid "b44a07be-04d0-4da8-9281-294c5d9a4899")
+			(uuid "4dd2df2d-571b-444d-a92e-82e5e174f628")
 		)
 		(pin "64"
-			(uuid "a0beab87-2b3a-4ad1-b4d7-9e623dd2d040")
+			(uuid "42f9bb01-f267-4419-863f-59e484fc01f7")
 		)
 		(pin "67"
-			(uuid "eeac773f-9fe7-470e-b188-54eaa5a0ea91")
+			(uuid "92a41e08-17f0-49dd-8deb-2649b4c419eb")
 		)
 		(pin "68"
-			(uuid "fd78f06f-aad3-444d-8b47-55416cc34976")
+			(uuid "e18e60cf-d118-42dd-a2c3-1dc013b1f37e")
 		)
 		(pin "69"
-			(uuid "fe3b766b-405f-4d7d-9b00-3188aa5a7b6a")
+			(uuid "5f95dbba-0988-44a0-a85c-a925e7163127")
 		)
 		(pin "71"
-			(uuid "1f8797d4-8eee-46d8-8a49-ae0c8e5ab865")
+			(uuid "e373ba82-fb78-4d78-abd8-b969dc2b8ebe")
 		)
 		(pin "72"
-			(uuid "1491d096-bcf6-40cc-8780-e9af6fbdd050")
+			(uuid "5c5ff49e-e2dd-43d6-9eff-b71518d58187")
 		)
 		(pin "73"
-			(uuid "cc5c7ffb-c1c7-4830-8979-d5570c5b9f81")
+			(uuid "ab5106a8-5ca4-4977-aa22-b5f9198f59c0")
 		)
 		(pin "74"
-			(uuid "092c3549-7250-40ba-9fd9-146057711bfa")
+			(uuid "115bcd88-106a-4b1b-817c-5beecc06d04c")
 		)
 		(pin "76"
-			(uuid "731943d6-0041-472d-bfef-fffe03e7a2d0")
+			(uuid "18907c20-15ac-411b-9056-67ff0bf0b8eb")
 		)
 		(pin "77"
-			(uuid "e8a1bcda-d039-4afd-8de5-b7d3f795d79e")
+			(uuid "d76889a1-d063-44db-8912-013cfba257c5")
 		)
 		(pin "78"
-			(uuid "dacd8848-e154-493b-a61c-6e35f25ca1f6")
+			(uuid "06f9881a-c0d5-4c26-a44d-1fde8d504d64")
 		)
 		(pin "79"
-			(uuid "e083826c-9eb6-4bcd-bcb3-ed4f1a1ca1ee")
+			(uuid "1c6559cf-83c1-49f8-b0e0-0e49e259c717")
 		)
 		(pin "80"
-			(uuid "87b07dde-0458-4563-9eab-34de63b24110")
+			(uuid "c04b36c0-6e9e-40c2-955d-b31bbc477cdc")
 		)
 		(pin "81"
-			(uuid "7185ca05-938f-4d9a-bbfe-be65fcb0ef5f")
+			(uuid "087d46fc-5485-48b7-837f-ae28866bb363")
 		)
 		(pin "82"
-			(uuid "33385204-75a1-49b2-b156-a3a4b101aefc")
+			(uuid "8b10a401-dc76-447f-85ed-3ccd3f62662e")
 		)
 		(pin "84"
-			(uuid "fa1d3d65-b57c-4995-8ca2-5fef4a5e8c18")
+			(uuid "1f368cef-7997-4275-b4f8-06ba1bbc5c44")
 		)
 		(pin "88"
-			(uuid "b925c8af-186b-4846-a22c-2c0c68151921")
+			(uuid "6c09aa96-cb2c-4286-bed2-35878ba0cb25")
 		)
 		(pin "89"
-			(uuid "379bf269-2ce4-4b03-8db3-0defe0e0603a")
+			(uuid "500b40e1-2d53-48c7-9ede-86df47ba8c18")
 		)
 		(pin "90"
-			(uuid "f55532e3-d86c-42bc-8def-bfa6273a2234")
+			(uuid "40a083c4-9eae-4ca0-bcd2-e51e50a09ec3")
 		)
 		(pin "91"
-			(uuid "4d4fb208-1922-4ad3-a935-8881d375cc52")
+			(uuid "c0747870-63fa-4d54-85db-011fe8338159")
 		)
 		(pin "92"
-			(uuid "4fbf4923-a8a2-4d1d-9e6e-5b14407e9d3a")
+			(uuid "1dfad896-9d27-47b9-8e04-6f3c6a93b86b")
 		)
 		(pin "93"
-			(uuid "befc7ee1-08ca-498f-b2fc-e739e84d6b35")
+			(uuid "4f4f258a-cf85-4a4a-bb7a-cee3726426ac")
 		)
 		(pin "94"
-			(uuid "a720212c-b096-48f7-8ccf-fbcc215f24d2")
+			(uuid "d3741655-f8e8-4871-a8b1-398735e245a3")
 		)
 		(pin "95"
-			(uuid "97bec50c-d431-401b-9e0c-e20cf80c5c03")
+			(uuid "e765cfcf-9e46-41b2-bd3e-9e2ee0b48919")
 		)
 		(pin "97"
-			(uuid "748b9ce5-4f43-4750-9a16-84bb3cb7772b")
+			(uuid "29d93831-2cba-4a4e-8340-bbab7e8b38ec")
 		)
 		(pin "98"
-			(uuid "81663b93-cc52-44c8-970d-11243b3b32f9")
+			(uuid "09195c6e-5a66-4764-8abd-756efde6e652")
 		)
 		(pin "99"
-			(uuid "a488c559-5214-4401-99a9-00798acae893")
+			(uuid "89109bf5-0131-4c45-a57e-be604187552e")
 		)
 		(pin "102"
-			(uuid "641da108-8b1e-4494-9118-b63d873640c8")
+			(uuid "7d0146db-a5e1-40f7-a590-1b52763a9409")
 		)
 		(pin "103"
-			(uuid "60451c05-cefd-4add-91d1-3659692ad04c")
+			(uuid "6d7fa413-8881-4714-82b6-d3823b6a934b")
 		)
 		(pin "104"
-			(uuid "2fcc6c39-2861-43a3-99b7-e7dbe5a9b69c")
+			(uuid "fc02f4e3-47a8-494b-af68-30905e989239")
 		)
 		(pin "105"
-			(uuid "aa8e4e45-a267-4ce0-9cc0-05bd89e31549")
+			(uuid "7cf3503c-dfdf-45b6-8c9f-4f256a4dcd1e")
 		)
 		(pin "106"
-			(uuid "91313070-f69f-499c-b6e8-2597d6e75dda")
+			(uuid "4e8b13e2-d718-4953-90a0-6823aa71081e")
 		)
 		(pin "107"
-			(uuid "b78ecd0c-a85f-4447-bf8f-9b39d9ad9241")
+			(uuid "077f3c05-0fc9-4787-830d-026fcfd74bb4")
 		)
 		(pin "108"
-			(uuid "d1f59a94-6195-4db9-a56c-efc831813972")
+			(uuid "8857bd8e-ce87-4137-bd78-16091af16b00")
 		)
 		(pin "8"
-			(uuid "665cfd6b-c76b-4168-bf34-201b15dbfe7c")
+			(uuid "91f0f26e-348b-44a8-b7b9-3221e6ff35e1")
 		)
 		(pin "9"
-			(uuid "39f119d0-6e4c-4623-b995-80b49aabcba7")
+			(uuid "2d225f81-2944-4ad4-94f0-a50d59dd4b40")
 		)
 		(pin "15"
-			(uuid "ae977ea8-fad4-40da-baae-7ff449ad3318")
+			(uuid "6bcc10c9-e47b-4d02-90fc-124c261091fe")
 		)
 		(pin "16"
-			(uuid "c4ac9c94-e198-4244-a126-0050abda1333")
+			(uuid "f086a3cd-8c96-491a-a9e0-e2ee4dda7598")
 		)
 		(pin "17"
-			(uuid "1b920395-305a-45d3-8a0e-23d45cde6867")
+			(uuid "6c99f0c0-83db-49e7-9d79-1e6bf9acaae8")
 		)
 		(pin "20"
-			(uuid "7539b514-615a-42d0-97d3-c8d66f9025cf")
+			(uuid "42d2afc4-ac48-41b7-b73d-c1502d740882")
 		)
 		(pin "21"
-			(uuid "c1b8f886-bec3-4721-8ac5-9bd00f71081b")
+			(uuid "55bbb5a6-92f3-4a8a-baaa-8d19a3344257")
 		)
 		(pin "29"
-			(uuid "04bbeeff-d27d-4a70-93df-f3e174f39240")
+			(uuid "e00b6e49-d003-44db-9fa8-be3f5d7fb082")
 		)
 		(pin "32"
-			(uuid "ad02dd4f-8537-4b86-b8e6-6833199e869d")
+			(uuid "d2beb5ea-c498-463e-9c5b-2b6dce0be36d")
 		)
 		(pin "36"
-			(uuid "066b5fd1-7225-4807-b1e0-1aca1a12d0ee")
+			(uuid "3290e5dc-de95-44f0-9a97-5abf9d58e71f")
 		)
 		(pin "38"
-			(uuid "a925b9cc-5621-4815-8dcd-43d6489d770b")
+			(uuid "705bb39d-b816-420f-b431-bc99eb3456d8")
 		)
 		(pin "42"
-			(uuid "b77819a5-b3cf-4e33-978f-5a5c79f108ee")
+			(uuid "2c86ff7c-2003-4840-8792-e2a54e5b2e99")
 		)
 		(pin "43"
-			(uuid "8890862b-2f88-4f37-977c-179544fc61aa")
+			(uuid "b5b8cb0c-c3aa-43d7-a1e0-9c8143bf72cd")
 		)
 		(pin "53"
-			(uuid "b84bd5cc-8b33-4ea4-bfbf-d28b81e22edf")
+			(uuid "c5c5be4f-d92d-4a41-a899-a9a8198db149")
 		)
 		(pin "65"
-			(uuid "22bfc210-89a0-440a-aa3e-e394c2a4852f")
+			(uuid "fc0a0d9b-203d-44e0-8b2b-e52f45596116")
 		)
 		(pin "66"
-			(uuid "1d020672-a0a3-4dd5-bf8f-fb848a124a16")
+			(uuid "a12a1e6c-06b2-4a61-af9c-000dd9f24e95")
 		)
 		(pin "70"
-			(uuid "494eaf13-adf0-4b84-84c9-0f0d63956268")
+			(uuid "3f7f9b81-02fc-4412-a98c-a1e11372692c")
 		)
 		(pin "75"
-			(uuid "daf4acdb-64fc-4df9-9e8b-d3fa5431bdce")
+			(uuid "0f2f069f-9dc6-47b9-b382-2e8bb32e61b8")
 		)
 		(pin "83"
-			(uuid "135185a2-341c-4f29-a821-185aba2261e9")
+			(uuid "9070197d-e423-4ba0-a747-814b2bf8201e")
 		)
 		(pin "85"
-			(uuid "5e0e8432-dce0-410b-a995-4b79e56d18cc")
+			(uuid "e6c20973-7d2c-4eed-8012-20c1d800c86d")
 		)
 		(pin "86"
-			(uuid "a001835a-a032-4c20-997a-99f109f1fbc5")
+			(uuid "1dd77d24-2875-4491-ac2e-3de3d734cf85")
 		)
 		(pin "87"
-			(uuid "aa75cc18-efc1-4570-bb81-221555181bf6")
+			(uuid "f1505a12-2eab-4b13-b50f-71e925b6187a")
 		)
 		(pin "96"
-			(uuid "8ed250f5-497b-430d-8466-5eb9d87cf2ca")
+			(uuid "9209756d-23fa-4a1b-9141-1569ca19abae")
 		)
 		(pin "100"
-			(uuid "57695237-ce73-4707-baa7-2bd207e1928e")
+			(uuid "e82351e5-ea59-4f69-b6a5-2cf2be127851")
 		)
 		(pin "101"
-			(uuid "b213000f-09a5-47dc-a200-972a8b7abf41")
+			(uuid "e50d2438-3d2b-4546-8010-be7e72576429")
 		)
 		(pin "109"
-			(uuid "e6a08c1d-1cce-4a68-9915-41653ba15799")
+			(uuid "b6899101-f675-4bde-b410-0109919c3095")
 		)
 		(pin "122"
-			(uuid "c5d6a2b4-4488-40e8-8205-d638f6f87096")
+			(uuid "f95a80f8-48f6-4c2d-942f-49be73c77708")
 		)
 		(pin "123"
-			(uuid "b76b5dea-5989-4278-bb88-57d50a2158a6")
+			(uuid "d82dbf2e-0dbd-4c1d-afe1-1b86c05963fc")
 		)
 		(pin "129"
-			(uuid "b1818b1a-c7e0-4801-be85-f83041f8207c")
+			(uuid "e0324e1a-b097-47e3-a76e-8dccd1b6d2e0")
 		)
 		(pin "130"
-			(uuid "958ada43-e637-4662-920c-e34a5ea28cac")
+			(uuid "9a5d34cc-4137-4b25-b4b6-b56e59e80963")
 		)
 		(pin "131"
-			(uuid "18b575e5-cefb-4f48-8112-cf7fc7550b64")
+			(uuid "79c6cfcf-170a-418b-a55e-c3ce1501eea3")
 		)
 		(pin "132"
-			(uuid "61787f9b-db21-49c2-bd47-11edc8e1d69e")
+			(uuid "09b001b6-7d19-44e7-ac49-f7c281d8c5e6")
 		)
 		(pin "137"
-			(uuid "5bd7c1e4-5496-459f-a829-c00a3480fac9")
+			(uuid "ea3df396-d48e-4535-bfe3-9e8f1f33132b")
 		)
 		(pin "138"
-			(uuid "48560ca5-802e-4788-8fa9-6f122bc605c5")
+			(uuid "5afbb50a-a5c1-4c6b-afaa-e69f7fa3f529")
 		)
 		(pin "144"
-			(uuid "80813990-6c48-465f-81ce-df646c3b9b24")
+			(uuid "b30466b3-9ed7-4c3d-bf4e-1b391cca8b82")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -17421,337 +17544,337 @@
 			(uuid "0686aa99-cca1-5ded-8523-55e29a01fc71")
 		)
 		(pin "1"
-			(uuid "06695577-4c20-4925-9984-5d21cac5dad8")
+			(uuid "34fbc6ac-d7ab-4611-ac38-687148bc829e")
 		)
 		(pin "2"
-			(uuid "fbb3227a-07bb-40f5-b874-a5d0259910aa")
+			(uuid "31073812-b44e-481f-9154-28c65cf76219")
 		)
 		(pin "3"
-			(uuid "a99fa489-e0f9-4b86-a9bb-949e4ce0fddd")
+			(uuid "efe01ae8-2d97-480f-bce4-aabe810b8a48")
 		)
 		(pin "4"
-			(uuid "207acf2c-d94c-42c7-877f-700ef7a92713")
+			(uuid "f93e8b54-d406-41d2-9592-6eb2af09a553")
 		)
 		(pin "5"
-			(uuid "c69c5000-acd1-4565-b0b3-0d1741be6d3b")
+			(uuid "8e657f0b-f410-4cf6-9958-0ec62cf07f08")
 		)
 		(pin "6"
-			(uuid "91f72a80-a4e7-4fee-aa89-678db11f7eb5")
+			(uuid "3f05da4e-19dc-4447-ad18-6e8249810049")
 		)
 		(pin "7"
-			(uuid "d32e6416-78d9-4fcb-86d3-25a52303f138")
+			(uuid "6bc16528-a931-4088-98d8-f40b6e9cbfd7")
 		)
 		(pin "10"
-			(uuid "e19d90ec-bfb3-4477-b918-a82dca2bf6ba")
+			(uuid "8433f6ae-87f3-4c48-8e01-da7687af2dc3")
 		)
 		(pin "11"
-			(uuid "4c0ca20a-ad32-4262-be9b-71f1b9a4745b")
+			(uuid "0fcb395c-8119-4a53-aade-5d1d72e666e3")
 		)
 		(pin "12"
-			(uuid "9f32ae6a-91d1-424c-8cd2-90424af096ef")
+			(uuid "749a5419-fef9-46dc-86c8-738fefd9da89")
 		)
 		(pin "13"
-			(uuid "aee2985b-570c-4b6d-877a-92f608e3c720")
+			(uuid "5f031f53-a315-4f15-bd95-1a43cbfcfd26")
 		)
 		(pin "14"
-			(uuid "480fdd53-989e-4c8f-8cb3-619dc50a088a")
+			(uuid "7e7932cd-88be-43c2-9084-063b021552fe")
 		)
 		(pin "18"
-			(uuid "27a6851f-e41e-4d9b-90fe-52419213d62e")
+			(uuid "33a45bca-d822-4544-8c81-1587bd3ecc40")
 		)
 		(pin "19"
-			(uuid "3ef97d80-08a4-48cb-9b7a-a6921757c86f")
+			(uuid "7ccf3e2c-0be9-41cb-a88f-8e111d2578f3")
 		)
 		(pin "22"
-			(uuid "6a057d73-687b-471e-b4c1-19fec0218ac4")
+			(uuid "6328188f-c1dd-451e-a628-09edb44d67ab")
 		)
 		(pin "23"
-			(uuid "806a5026-7cc0-41a6-b0f4-144ed9afca07")
+			(uuid "7196e4e5-31c8-4367-b208-d6f3e8a4c0c0")
 		)
 		(pin "24"
-			(uuid "5a1ff5e5-4e9d-47ab-8de4-3c14b94b0e78")
+			(uuid "5a248821-bf11-4a9c-b6ce-1f4f51a5403e")
 		)
 		(pin "25"
-			(uuid "976135d3-d097-428e-9b01-8002444da2e6")
+			(uuid "bc88ae8b-a0ec-46d9-aaad-45f1a014f558")
 		)
 		(pin "26"
-			(uuid "470a1d1a-6b98-4c81-9507-f64d47424d03")
+			(uuid "acd92f19-051c-4986-953f-ea76e73ef3bd")
 		)
 		(pin "27"
-			(uuid "74db706d-e5e5-4638-9962-eb0862132d13")
+			(uuid "71ce7d26-84af-46a7-ba37-23889f685431")
 		)
 		(pin "28"
-			(uuid "8aa90863-f522-4717-9151-7d6f0f02965c")
+			(uuid "77dd98bb-fed1-406d-9fa8-4a8196df3a67")
 		)
 		(pin "30"
-			(uuid "2ef87958-5139-48f1-8ac1-335392113415")
+			(uuid "b3ddaba4-0244-4d5f-86f7-6ae924ed5e18")
 		)
 		(pin "31"
-			(uuid "374b774d-cc62-4ea7-ac00-706f411628c1")
+			(uuid "25ca48bc-cd99-4519-9a21-f2892828be97")
 		)
 		(pin "33"
-			(uuid "35f87af1-8d8e-4b10-bf8a-ceb83125fa16")
+			(uuid "78e453da-adac-4bdd-945f-45e8aec617f1")
 		)
 		(pin "34"
-			(uuid "b84267c9-3a93-4066-83bc-d9480df94225")
+			(uuid "2cdd04a8-15ce-43da-b5f7-0d2227f3c7e1")
 		)
 		(pin "35"
-			(uuid "06a718ac-538d-4300-bea5-5dd62fb4c91d")
+			(uuid "729e1eb7-a810-4574-a926-ada7afa9276b")
 		)
 		(pin "37"
-			(uuid "b8c68590-6f6c-4b23-b938-803238b251df")
+			(uuid "631fa571-86b4-418e-9074-5c1b10571af3")
 		)
 		(pin "39"
-			(uuid "5b957d26-7de9-4ccc-89e2-e55cb88467e3")
+			(uuid "d514ff53-26bf-4136-8fbd-baad39ae13e1")
 		)
 		(pin "40"
-			(uuid "140d0383-6199-47c8-950a-dbc1577114ca")
+			(uuid "b5dadcdd-bd87-451a-b84c-913b004d971b")
 		)
 		(pin "41"
-			(uuid "4f34df7d-03b9-48c3-8ddc-5d16fba3a96a")
+			(uuid "30ffc660-b49f-429d-b34b-698bc65cf809")
 		)
 		(pin "44"
-			(uuid "59c730f8-f377-4ce4-af57-0fac2f9774d6")
+			(uuid "c80d8d77-5935-4bcc-8aae-2602ca3860a6")
 		)
 		(pin "45"
-			(uuid "a7a067ce-683d-43ed-9f6f-66b7a12ce3f9")
+			(uuid "88ab0a88-b0bc-4845-b93c-cc64943e39b1")
 		)
 		(pin "46"
-			(uuid "3f64c25f-a5c1-4107-8b29-daf8eed83181")
+			(uuid "89dac595-b31f-4894-ae03-15123aa004d2")
 		)
 		(pin "47"
-			(uuid "d67353b4-5409-4c3d-88bb-47542a23ce63")
+			(uuid "1898792f-8b4c-4110-8738-7d8a73e3bb02")
 		)
 		(pin "48"
-			(uuid "bb2edd89-7fb3-4c2a-baff-aab53ad3a828")
+			(uuid "c739e0fc-a485-4330-9d23-5401ccdf5035")
 		)
 		(pin "49"
-			(uuid "e770cd87-3024-4fa1-a6f6-36b2f11c1960")
+			(uuid "b4311988-de8c-459b-8228-a409c7e0952a")
 		)
 		(pin "50"
-			(uuid "bf38b2a5-c161-4c23-b195-ca16cc78c40f")
+			(uuid "7ccf77d4-863a-4d75-8578-77426c56d674")
 		)
 		(pin "51"
-			(uuid "c5b4876d-3908-4903-b1f2-ba52061b17e7")
+			(uuid "43795b25-0cca-4199-b5c9-e4cd146a600d")
 		)
 		(pin "52"
-			(uuid "e743fe5b-6f01-4d20-b59b-be6bbf8cf155")
+			(uuid "25f76bbb-8a7d-40bd-b9f0-ac17179dbbb3")
 		)
 		(pin "54"
-			(uuid "376d7abf-3364-45ab-b245-afcce0ef039f")
+			(uuid "cc436d89-061a-4a29-9a88-e83cfb643ba2")
 		)
 		(pin "55"
-			(uuid "df0b346f-622b-4a86-a536-a2afd3a4d13d")
+			(uuid "838990c9-d634-4a33-96b2-568cd62a2dac")
 		)
 		(pin "56"
-			(uuid "4378cb4a-b021-40f8-8a88-d566cd8ffde3")
+			(uuid "ae26c20f-0455-4729-a834-b3129b28f490")
 		)
 		(pin "57"
-			(uuid "1d27be0e-9fb6-4295-be5d-ed4d0e6ad4e4")
+			(uuid "b17fda94-2a72-45cf-9e8d-f9a4c3f8c744")
 		)
 		(pin "58"
-			(uuid "ded91ad6-9464-4cca-828e-325da4f5aea7")
+			(uuid "c05dafa3-f90f-4b3e-9d32-e1eb497b3617")
 		)
 		(pin "59"
-			(uuid "94f83744-a002-48f6-a70a-fc469aa25be7")
+			(uuid "119169c0-87b7-488e-a702-a04ce8d861f4")
 		)
 		(pin "60"
-			(uuid "cfdb2872-487e-4072-828b-02e239e93adb")
+			(uuid "8a6de9c6-2b5f-42a6-b5c3-336d1553217d")
 		)
 		(pin "61"
-			(uuid "345825e1-7f59-44c1-8dfb-db1bc2dc6613")
+			(uuid "caef5e9b-6b2a-4fb4-a9f9-d4ef8be1210f")
 		)
 		(pin "62"
-			(uuid "48ab2685-eab7-40bb-9df7-6ee10fb0331d")
+			(uuid "d2588d4a-59cc-486e-84c7-e93f15ba1b55")
 		)
 		(pin "63"
-			(uuid "566c86f4-da9c-4187-8ba6-5b42ac8a08a6")
+			(uuid "b8079fc2-237a-40ae-8712-27071ffc2cd5")
 		)
 		(pin "64"
-			(uuid "c52d9b1c-3185-4ff4-b768-5853ebd6b742")
+			(uuid "f9870b54-beec-4043-a056-3bb6352d1e84")
 		)
 		(pin "110"
-			(uuid "51666c23-0ae6-4636-9ab3-21ca08e198cd")
+			(uuid "89b2b0b8-bb10-4542-a41d-521095bde2aa")
 		)
 		(pin "111"
-			(uuid "b6eceae6-197b-4bcc-ae2e-67c7f8911624")
+			(uuid "fc035212-4cd9-42d7-bce0-d800ae27cddf")
 		)
 		(pin "112"
-			(uuid "f737bc27-653f-4b81-ae28-bb8deeb389e9")
+			(uuid "a424cb9f-f8f7-47c3-9283-ccad1a7bb65f")
 		)
 		(pin "113"
-			(uuid "69a7d592-200e-4d6f-a2b8-8bcfc8a8a780")
+			(uuid "8a9caa36-81e1-464c-86b4-bf3da2847eb0")
 		)
 		(pin "114"
-			(uuid "629e1549-373e-439c-a597-2ce36b51f714")
+			(uuid "7b852022-7a0e-4339-bfc0-226b36aa30f3")
 		)
 		(pin "115"
-			(uuid "1d9780d2-a404-4f98-8f2a-a386f65ce519")
+			(uuid "3b1f4fc1-a9c5-45a7-9434-e88c0feb275e")
 		)
 		(pin "116"
-			(uuid "b8de4fce-e727-415c-b405-97b8bc9d1549")
+			(uuid "fbcabd21-49a1-4f84-b5b1-75f8ba431e8f")
 		)
 		(pin "117"
-			(uuid "17ae3635-e6b6-48e4-859e-b5b9efb2f909")
+			(uuid "0d0e7d9b-74f4-4ecd-b5f8-022131a18323")
 		)
 		(pin "118"
-			(uuid "fb9d08af-ab0a-413c-b4bc-0a871b9192af")
+			(uuid "762fc5a8-6d41-43ba-abd7-2c61f0bf3211")
 		)
 		(pin "119"
-			(uuid "877d2279-a987-4b8d-ab80-e177996a5092")
+			(uuid "4953932a-25ee-487c-a9b9-a19414ba85c6")
 		)
 		(pin "120"
-			(uuid "e7fe80aa-528c-402b-84c5-a0b3221357f4")
+			(uuid "a1a10b60-4b09-4036-9a56-8a556232f6eb")
 		)
 		(pin "121"
-			(uuid "d6ec79d6-9e23-427c-b857-c7260d2f6afe")
+			(uuid "8cdd424f-2c85-4897-86e4-997e8dbf2e2f")
 		)
 		(pin "124"
-			(uuid "90171dff-659a-44c4-801a-a0ad8d445f2e")
+			(uuid "51a0c53a-e442-4f5f-9d3a-515a8be6be42")
 		)
 		(pin "125"
-			(uuid "01b587f0-f98d-4504-8bab-0e8cc65176da")
+			(uuid "6546a6e6-ec20-4c87-a521-f3ffd85c378b")
 		)
 		(pin "126"
-			(uuid "9b0607cc-b3c3-4d43-ae7c-2b07077150c6")
+			(uuid "81040de7-d47f-4649-9109-a284dba9fad2")
 		)
 		(pin "127"
-			(uuid "ed31dba5-ac69-4abb-a9e0-d708791e3f3d")
+			(uuid "8a582878-b7fa-44b7-b89b-3a7adad6b5d9")
 		)
 		(pin "128"
-			(uuid "ef4b92f4-af34-464a-b125-7fe3d5367b6b")
+			(uuid "0e400061-0b58-4f19-97f3-12783fabe1d2")
 		)
 		(pin "133"
-			(uuid "9148cd1a-eb59-4cec-9810-7a8ea049d615")
+			(uuid "1fcecc11-a93f-4308-b769-42bd9f659783")
 		)
 		(pin "134"
-			(uuid "1a4b2884-3f14-4448-92c3-83009a1613c2")
+			(uuid "81a96035-fb24-464c-af66-c12f6544886a")
 		)
 		(pin "135"
-			(uuid "abaa8c79-58aa-4157-a9c1-8d19720d0091")
+			(uuid "d7ffe771-f75e-4ea1-ba25-970b4a2f1c33")
 		)
 		(pin "136"
-			(uuid "55b15277-5749-4acd-903e-02b219dfbd6f")
+			(uuid "72526627-ea89-4a1f-bf26-1957bc4a1325")
 		)
 		(pin "139"
-			(uuid "be642e30-f624-4821-9d11-af11bcb4997b")
+			(uuid "e2886104-2699-4c2c-94ab-babed6a6b445")
 		)
 		(pin "140"
-			(uuid "87e9e637-a636-4c10-b327-1f5b89e956e9")
+			(uuid "ba24e24d-2e50-4879-ba9f-92c79d34dfdc")
 		)
 		(pin "141"
-			(uuid "1d8f4366-fe93-4a7a-9440-08ce60784d00")
+			(uuid "5aa08977-f9ff-4a5e-9d2c-545fe9745fad")
 		)
 		(pin "142"
-			(uuid "08ec53a0-431f-40eb-891f-eb45de5123e1")
+			(uuid "4a9d78ac-4e56-4785-b188-5a0f90e46520")
 		)
 		(pin "143"
-			(uuid "4427fe0f-bcb5-40da-9425-08dbf77cc100")
+			(uuid "a779704c-15c6-44b0-ba35-eefc88dcc7a7")
 		)
 		(pin "8"
-			(uuid "a15dc9b0-5d9f-45dd-a4a9-77fee8df6359")
+			(uuid "00860448-541f-4b23-9006-47671cbee397")
 		)
 		(pin "9"
-			(uuid "628820b1-b504-40a1-8b95-306bdfe126de")
+			(uuid "210cf547-89c0-4bf2-8699-2a1dc80e5daf")
 		)
 		(pin "15"
-			(uuid "f6efbdf6-6e4a-4729-be07-f1fbf1c3efba")
+			(uuid "9fdefc6b-c278-4403-821e-3adba6223254")
 		)
 		(pin "16"
-			(uuid "8dfa4c96-f157-444b-8ba0-c599818c1460")
+			(uuid "1c555158-b50e-4a78-97f6-871ba3d1f04f")
 		)
 		(pin "17"
-			(uuid "f28d32a5-32fb-4e43-b4ab-a49681da211a")
+			(uuid "4f32babe-88d6-438e-9d2f-81db72cee1ce")
 		)
 		(pin "20"
-			(uuid "cdc8d2c6-ffe3-40ea-b5ab-7977ffb6b122")
+			(uuid "45bafb12-efc6-4bcd-821d-0e985336c70d")
 		)
 		(pin "21"
-			(uuid "1b730acc-6cbc-4c86-b7ca-c9176d9bca9f")
+			(uuid "b6c5e611-ca6c-485e-9c1d-942d99062b19")
 		)
 		(pin "29"
-			(uuid "f1677492-2e53-4e7a-ab45-d9cdc20d57a6")
+			(uuid "be6d08f2-57f9-4a78-8617-efa9023a9357")
 		)
 		(pin "32"
-			(uuid "89eb0a30-4371-4ddf-a3d7-0bce3e9f4ead")
+			(uuid "eeaced65-7e9f-45e7-8a94-b8e7fbaff71a")
 		)
 		(pin "36"
-			(uuid "0cd057d3-6dc5-4d4f-93ef-f927c64ec4ee")
+			(uuid "a0074dde-7620-49cc-acd4-c4a542ddfa94")
 		)
 		(pin "38"
-			(uuid "a43019e1-e7b6-4296-adcf-55a57f51e9d5")
+			(uuid "d673d08a-32e3-4055-90af-0ecb53273510")
 		)
 		(pin "42"
-			(uuid "449c12bf-49cd-4348-9e27-0e1afae3345a")
+			(uuid "5b97c6e0-2ce6-4b34-9c48-9fc91794641d")
 		)
 		(pin "43"
-			(uuid "590985e0-a8ef-405f-a7cd-9841875443f9")
+			(uuid "724faed0-52a4-4f49-9c30-ea89a368000f")
 		)
 		(pin "53"
-			(uuid "a64b08ce-6226-4735-9765-e2f5901eb896")
+			(uuid "25016f5b-d9b6-42ea-8e65-3239e0247cf8")
 		)
 		(pin "65"
-			(uuid "066182ab-6638-47f9-9416-17b50fd162be")
+			(uuid "6be1739d-10b8-4313-a084-0fc77eedc757")
 		)
 		(pin "66"
-			(uuid "0bf6792e-4fd1-4c02-922f-ae25c725c46c")
+			(uuid "e36111b5-8fe4-4d27-8ee9-a10ae89e5c30")
 		)
 		(pin "70"
-			(uuid "614737c6-9e8d-4734-83e7-7de61e8301ac")
+			(uuid "257a5189-7ded-49c3-80e8-f95ebc33d259")
 		)
 		(pin "75"
-			(uuid "36fef51f-18ea-4a71-b476-6927125996bc")
+			(uuid "b6671718-f5d3-4bd3-8abe-60e9ce1354cb")
 		)
 		(pin "83"
-			(uuid "ee0dbb01-6730-419f-88b3-2b415b377629")
+			(uuid "9bc8f9ee-9f40-4f2b-8222-e9bdd3c8947d")
 		)
 		(pin "85"
-			(uuid "0aad17b0-57f1-4c3b-9403-1cc374ebba4b")
+			(uuid "77d52611-4536-49cf-b9a0-6c1868233cdc")
 		)
 		(pin "86"
-			(uuid "1adaca92-b392-4c2c-8ed3-1312a6358195")
+			(uuid "12963c72-3630-468f-9cb9-a377e5a10a7b")
 		)
 		(pin "87"
-			(uuid "74310b28-d5e5-4683-8837-e957615b5b4a")
+			(uuid "a52bf581-d64a-4657-b200-5c323fa12be0")
 		)
 		(pin "96"
-			(uuid "c0f20d4a-01c8-4ac7-b195-a6fdf6130e88")
+			(uuid "d022dd89-1a31-4a87-9990-b3a8774a2f76")
 		)
 		(pin "100"
-			(uuid "c63acf5d-631b-491d-9047-ad715bfedaf9")
+			(uuid "5e1b47ea-b676-4306-9a26-4316c1b4b6e0")
 		)
 		(pin "101"
-			(uuid "c808c592-91e6-4b90-9a6e-0e74bc8ec03a")
+			(uuid "bb15611a-0807-4e48-aaa2-f05e992fed26")
 		)
 		(pin "109"
-			(uuid "8c5348e3-2a42-4f42-96a7-37279d0bd299")
+			(uuid "01b1b658-8968-427c-a73a-d505c8918ba0")
 		)
 		(pin "122"
-			(uuid "9dc90f59-3b15-4698-9a2d-fe9b911da01e")
+			(uuid "c8961e76-9133-4123-929c-569a70c04fad")
 		)
 		(pin "123"
-			(uuid "6a07743c-5747-4e41-a375-a5bab97b393b")
+			(uuid "b40ffdd2-0a5d-4dbe-9aaa-25a8609459a3")
 		)
 		(pin "129"
-			(uuid "62e1a550-4927-4c27-982f-3ecdc63377f7")
+			(uuid "08ef18c9-fdba-4fde-a2aa-2316db794d3c")
 		)
 		(pin "130"
-			(uuid "5521c5c9-e47b-490b-a8dd-c8b9f6c1a297")
+			(uuid "34ffc3b5-9e0f-4ae4-89ef-ea7667496c7c")
 		)
 		(pin "131"
-			(uuid "9762dd56-622e-4aaf-aa63-45093839c880")
+			(uuid "f96ce491-5f81-4f00-b811-1e571ccb3592")
 		)
 		(pin "132"
-			(uuid "7af29cb6-85f6-4fe3-aeb6-8bf60db68cb0")
+			(uuid "cf52d2db-b5d7-4fc4-b915-1dd793bc1487")
 		)
 		(pin "137"
-			(uuid "9d2c15e4-83ee-4cc5-9aae-f3ba32c1f05a")
+			(uuid "9fae1d6d-e3c0-44d7-97d0-7a99f3530cea")
 		)
 		(pin "138"
-			(uuid "49fdcb3b-68a4-43ed-845d-57bf0e43483d")
+			(uuid "3fe0fe08-8e5b-4507-89b3-d4de47517465")
 		)
 		(pin "144"
-			(uuid "3bd5ebc8-722c-47b8-a3ba-cb59cabcf49f")
+			(uuid "d53332d3-fab2-4ccd-bc47-849363204c9b")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -18365,355 +18488,355 @@
 			(uuid "36ffcdfb-4c1a-5858-a66a-073e980a91c5")
 		)
 		(pin "39"
-			(uuid "9cc3974f-b1f2-41c4-9ff3-6dd3cb7abc62")
+			(uuid "a9749bfc-3ef6-441e-8947-737a88ff70ab")
 		)
 		(pin "40"
-			(uuid "7fbff57b-9a58-436f-b31e-3a095f7768e4")
+			(uuid "3ff12127-feb8-4745-aa5f-38064f330e64")
 		)
 		(pin "41"
-			(uuid "60fb1377-87c7-4915-b609-bc6fafb777b2")
+			(uuid "50854fc8-566f-49bb-9b80-3d5314993d34")
 		)
 		(pin "44"
-			(uuid "bae6dd34-4bf5-4372-8549-2c8aab12e4fe")
+			(uuid "85bb951e-ed3e-4de0-98f7-22c4570cef2b")
 		)
 		(pin "45"
-			(uuid "a4754d1b-7493-4d6d-8c77-07df16a36db6")
+			(uuid "03026ebe-49fc-404d-b1e6-ec824157fc09")
 		)
 		(pin "46"
-			(uuid "c97e409a-0b0c-41f7-880d-2cf18090a946")
+			(uuid "c7561b3f-b53b-40ab-8071-7e49266e09be")
 		)
 		(pin "47"
-			(uuid "8e75e176-ee15-43b4-b383-57516cec5e68")
+			(uuid "22e7c043-a1c3-4d64-ba46-0f9b897e8cd8")
 		)
 		(pin "48"
-			(uuid "99b060d4-07b9-4734-ac9d-36762136b7ff")
+			(uuid "07fe1615-4870-4556-8699-0cb325fe2daf")
 		)
 		(pin "49"
-			(uuid "664086f7-b317-41da-bb51-991b70535da3")
+			(uuid "49f4d958-05a0-446b-bf81-44dccdf56a3f")
 		)
 		(pin "50"
-			(uuid "7909a30b-a792-4df0-abd2-706ddeb1a3bb")
+			(uuid "d6fb2300-b6af-47d7-ae7d-2140dc7e3e87")
 		)
 		(pin "51"
-			(uuid "cde13c29-5abb-42a1-b0d0-99740a958249")
+			(uuid "d3da0385-2f46-4dad-a783-60ef71f479ea")
 		)
 		(pin "52"
-			(uuid "8fed0e5f-08f9-4ed6-a8cd-fbdfdc030ad5")
+			(uuid "559c236c-f8c5-45a0-a2f0-44b8a95cbfe3")
 		)
 		(pin "54"
-			(uuid "d7f27157-8251-426c-8778-e2804eec7502")
+			(uuid "2c71927e-01a0-4a8a-91fc-9c48d7605740")
 		)
 		(pin "55"
-			(uuid "baef878c-ee62-4c85-9929-1f9ee7d84190")
+			(uuid "a44046d1-ce0c-4d08-88ad-767a06c58d97")
 		)
 		(pin "56"
-			(uuid "1faf4cc0-977a-4d12-b4f9-391f69a0a770")
+			(uuid "dac88d6e-5533-403a-a954-5190aa64567c")
 		)
 		(pin "57"
-			(uuid "2f3db601-fa55-400b-9b2d-821e16401cd4")
+			(uuid "47440c21-83ac-42b5-ae07-02cabf32ab03")
 		)
 		(pin "58"
-			(uuid "8ba1d1a8-4315-48a9-8cc6-6c41acdf2b4d")
+			(uuid "2886eb42-ca47-439b-9e68-62cdaf3e6f1a")
 		)
 		(pin "59"
-			(uuid "ca52b913-058d-49c9-99df-d6334200ff8d")
+			(uuid "092882a0-9da4-4bcd-b339-701e826daae9")
 		)
 		(pin "60"
-			(uuid "8fa6d01e-3155-46fd-a0de-bb9c9fe31df0")
+			(uuid "43739335-77f0-4744-aecd-843f1e2d3a32")
 		)
 		(pin "61"
-			(uuid "bcd869af-cb78-47cc-92d3-677813c3dac1")
+			(uuid "e0d39b6a-c9c5-4eeb-a5a0-d1e350dfbf63")
 		)
 		(pin "62"
-			(uuid "748aa09e-660b-47b2-8b25-20c939449fa7")
+			(uuid "2373a036-524a-433f-8583-6a3c2103d52c")
 		)
 		(pin "63"
-			(uuid "f302a64e-a2db-4c32-a44e-5670a5b22d2f")
+			(uuid "9f15ecf4-3463-4529-ac1d-687f0fabf9e2")
 		)
 		(pin "64"
-			(uuid "4a7841a5-9a9b-479e-bd9a-30bb2f8502f1")
+			(uuid "4640bd01-cae6-4089-974d-d302168698dd")
 		)
 		(pin "67"
-			(uuid "3074f615-3398-408d-a8b0-55b86cd75a5c")
+			(uuid "a4899dba-93cd-4c09-a8ea-17fa2e0e5627")
 		)
 		(pin "68"
-			(uuid "deb8e87c-9504-4c82-b090-428ae2a33120")
+			(uuid "c16009c7-39cd-4cd6-9cba-50f57750f282")
 		)
 		(pin "69"
-			(uuid "922db45f-b0fd-4cb1-8bf7-75f6d9bb9eb6")
+			(uuid "1c187d50-9db4-457a-aaf4-8f72d8f2f20d")
 		)
 		(pin "71"
-			(uuid "59eaed7e-d195-4492-ad9f-ec217df37e6b")
+			(uuid "e69d04b2-103a-4882-9378-2948400f8a2a")
 		)
 		(pin "72"
-			(uuid "57636b92-ad9e-4931-bd1a-c8324a19c75f")
+			(uuid "9271ac13-d500-449d-b901-3a2d106b7fee")
 		)
 		(pin "73"
-			(uuid "dfe871af-378b-4612-9aba-9b8520b615ac")
+			(uuid "3a28c002-50a8-4234-abeb-c556c023cdf6")
 		)
 		(pin "74"
-			(uuid "61772355-5ef6-420d-bd6c-80f46d95fb92")
+			(uuid "02f4f507-eeab-476c-ae95-884ee5a29736")
 		)
 		(pin "76"
-			(uuid "b3c2d1d3-5d5f-4e10-9fe6-bbe109045359")
+			(uuid "47653592-6cd5-47ed-8dad-eb640041da87")
 		)
 		(pin "77"
-			(uuid "eb4ccaef-78e7-4d3e-ae8d-3f3a90919f75")
+			(uuid "f513c413-f403-4b81-9dc8-42e38d367081")
 		)
 		(pin "78"
-			(uuid "01a34dad-da75-4ce0-afa3-6c07c2372ca4")
+			(uuid "d7d3e20a-b61b-4e02-b53c-d9a965d73190")
 		)
 		(pin "79"
-			(uuid "ec91e084-8ea0-4841-a2ef-2e1fd4971a5c")
+			(uuid "03fb9e0e-8078-4b42-bb16-48271db3c779")
 		)
 		(pin "80"
-			(uuid "367988e0-f2a5-4222-a543-f2870ccbc2b8")
+			(uuid "438155c6-d0d3-40ce-b89f-6501434de54f")
 		)
 		(pin "81"
-			(uuid "fa7c0f10-d522-434a-bf75-eadffdfbbe98")
+			(uuid "76b044d6-72f1-4e42-bd13-0d13b2da7a31")
 		)
 		(pin "82"
-			(uuid "b31dc0f4-38e7-42c5-8ba1-04a04768362e")
+			(uuid "6848fb7a-10db-4ec4-810c-d9785fc45602")
 		)
 		(pin "84"
-			(uuid "3063c898-1890-45dc-b551-060f05bd9bcc")
+			(uuid "80a0f500-7e40-489b-b627-df3c9e8bef63")
 		)
 		(pin "88"
-			(uuid "715c7bd7-74cf-4514-bfac-d11d77fdf447")
+			(uuid "1386c18d-40bb-4691-a072-d5d2d8db8152")
 		)
 		(pin "89"
-			(uuid "a2ec3785-0dd7-4370-b531-e57f4e9b5b91")
+			(uuid "6e3c55e5-0d65-4e59-8e2b-b8dc47e4dc3a")
 		)
 		(pin "90"
-			(uuid "d19e36f5-5e09-4bcd-bd5b-a2653d8151f6")
+			(uuid "356a0be4-75a7-4300-bc71-cc818455fc3c")
 		)
 		(pin "91"
-			(uuid "d5d9af6a-18d7-4357-a465-db304b9260c0")
+			(uuid "e014abb4-f8d9-47a8-849a-d57a372a702a")
 		)
 		(pin "92"
-			(uuid "0298bf6f-6daa-48f9-9c1a-a26ac8b99104")
+			(uuid "198d0f24-7c06-4849-8671-0ba9327b7a11")
 		)
 		(pin "93"
-			(uuid "cc9bc2ef-66be-411e-9f94-249121b3bbeb")
+			(uuid "c2a48fe5-7ddc-4dc7-bab1-051bd5417861")
 		)
 		(pin "94"
-			(uuid "ab360078-2268-4abe-acd7-6926038010bb")
+			(uuid "8f48cf79-6559-441c-9a24-9c0a684891a7")
 		)
 		(pin "95"
-			(uuid "5fd4f815-ebd0-48bf-a1c2-06b003062809")
+			(uuid "1e880613-79aa-4823-bcc9-543f0f185c67")
 		)
 		(pin "97"
-			(uuid "d5664334-de11-451a-a5a2-36ea9c4ba8f3")
+			(uuid "54eed544-2b56-45a0-97d6-ac4c980e3bc8")
 		)
 		(pin "98"
-			(uuid "28faf67b-9ce6-4ba0-8ea2-c8b719526741")
+			(uuid "c29513aa-23f1-43c6-a317-74fcab766cb0")
 		)
 		(pin "99"
-			(uuid "e5bfaf22-fc59-4fd2-8b28-46d757f005cf")
+			(uuid "8543aff8-ff8c-4f43-8165-103fc01b661c")
 		)
 		(pin "102"
-			(uuid "3d3d0334-3fe8-4a21-b3ee-94eddc914d1c")
+			(uuid "ce54622a-bc0b-4a52-8b9e-b88f83108543")
 		)
 		(pin "103"
-			(uuid "1989b2e2-ec0f-4dbb-87c7-202717474b80")
+			(uuid "5d579425-713a-4cac-881c-1a48e8a580c1")
 		)
 		(pin "104"
-			(uuid "7df2ec4b-e028-4c65-a5b8-7e1dfd239325")
+			(uuid "41da5d15-1b21-4dc0-a5e8-c6cc45197727")
 		)
 		(pin "105"
-			(uuid "3c746775-f974-41a1-98a7-6cf984ae5efe")
+			(uuid "2aeaf4d0-6ee8-4011-b387-909c4a301283")
 		)
 		(pin "106"
-			(uuid "2e61c9de-a2c0-418d-aecf-6858d7a0be5b")
+			(uuid "5fad54e2-3899-4463-b31f-a08efd72b75d")
 		)
 		(pin "107"
-			(uuid "95628672-b561-41ae-a89b-cb8114a1eaed")
+			(uuid "bb61574d-68db-40da-b6c9-950588406d12")
 		)
 		(pin "108"
-			(uuid "8f7ef6a3-7e38-423a-a4c2-b1da2deb24fb")
+			(uuid "23b35bdf-1170-4577-9d91-4b5344cff45b")
 		)
 		(pin "110"
-			(uuid "0e86998f-705c-4dae-857c-5e20414d570e")
+			(uuid "24280b0c-b0d4-442a-b281-fa77fa41db89")
 		)
 		(pin "111"
-			(uuid "4a29742a-57f0-4506-a179-e9a9effd98d2")
+			(uuid "32c4d4af-d153-4afd-b48d-dae241bfc64c")
 		)
 		(pin "112"
-			(uuid "10993d2d-48ac-42d3-b9b9-81cda5841c47")
+			(uuid "6398ab51-ce27-4938-ad7e-3b032f5cc00e")
 		)
 		(pin "113"
-			(uuid "85760d63-5313-49e3-bbe3-242cfb2cc5d9")
+			(uuid "0ab24476-35df-4a94-9da0-cddc615b3e82")
 		)
 		(pin "114"
-			(uuid "4168fbb7-935b-4b35-9eef-f7ada6d087c0")
+			(uuid "cf9eb8e1-a487-4253-8854-3dd8d04fa3c4")
 		)
 		(pin "115"
-			(uuid "85e4eada-564a-44e9-8303-9f87c12d9d5f")
+			(uuid "1dc3a656-e2c0-47a4-91e6-a8a30a7f9fef")
 		)
 		(pin "116"
-			(uuid "fc31bd88-86bf-4114-92d5-bf034331feec")
+			(uuid "565f08de-817b-4334-802b-a7c96aa65bb2")
 		)
 		(pin "117"
-			(uuid "5c8228b8-df1c-4fef-beaf-ff4e403cc1be")
+			(uuid "c4c42374-2cda-4d0f-aaa7-5af698f0f632")
 		)
 		(pin "118"
-			(uuid "989c10db-b7c0-4356-9778-b495d71bb5a4")
+			(uuid "54f2ae7c-f75f-4d60-acd4-b2e5f4578317")
 		)
 		(pin "119"
-			(uuid "bc224f14-220e-4ffd-b708-04eab376df08")
+			(uuid "237128b1-2602-4266-8e59-53faf26f7896")
 		)
 		(pin "120"
-			(uuid "a81fdd7d-5802-450f-8d46-59ef395c05b4")
+			(uuid "94b5d5b2-c33a-49d5-b43a-fa1815f2594a")
 		)
 		(pin "121"
-			(uuid "d9e15a2a-087e-4908-b94d-e7ded3d4cdb4")
+			(uuid "93e82dd8-370e-4fa3-961d-1fd7068cd613")
 		)
 		(pin "124"
-			(uuid "b13b0d2c-87bd-4b97-9493-fd2748e0e397")
+			(uuid "cbcfca74-2be2-48e5-9ada-803dbd9c5414")
 		)
 		(pin "125"
-			(uuid "232ee9ff-fad7-4122-8228-a45531f2341f")
+			(uuid "51a39c4b-5fe8-4a73-aef2-fac8b07e1f70")
 		)
 		(pin "126"
-			(uuid "60aceba7-acec-4a6b-b66f-4a5bf0f5d885")
+			(uuid "f648317c-c2e7-411c-bb04-07b3508c286c")
 		)
 		(pin "127"
-			(uuid "35ec1d04-4622-45cb-a0d4-41595bcb527b")
+			(uuid "aff6ea6b-98c0-4184-9a34-3f1276346dbf")
 		)
 		(pin "128"
-			(uuid "08368e55-a89d-488f-ba52-a59bd920bee9")
+			(uuid "e0e9013c-f329-43e0-8a76-da9fe065653c")
 		)
 		(pin "133"
-			(uuid "8978f5a0-2d0c-443d-bd6d-a800917d4cda")
+			(uuid "b073f4c4-7c07-4f22-8ff0-1c5430d63d08")
 		)
 		(pin "134"
-			(uuid "d4fb9bb2-51b7-4228-a7cd-2f9676558d44")
+			(uuid "261d55df-d46c-459a-89ae-2befbcb69ab9")
 		)
 		(pin "135"
-			(uuid "25fba267-a56d-4aff-a887-0d5565800135")
+			(uuid "8b6c2e17-9f55-43e1-82a6-ad3e2cdf58ad")
 		)
 		(pin "136"
-			(uuid "bddd6d99-7b8f-47be-b336-cff1032f9690")
+			(uuid "006a29a0-7a3c-4f5b-aaf7-2debb7fe2725")
 		)
 		(pin "139"
-			(uuid "ae1b6547-1844-4218-b628-91c406c920e2")
+			(uuid "bf364a89-78d5-463b-ab40-27c8064c5f34")
 		)
 		(pin "140"
-			(uuid "a31a9333-4965-4d31-a899-9115805a6a62")
+			(uuid "491861bd-c3fc-4521-837d-dacee869f2ec")
 		)
 		(pin "141"
-			(uuid "0e28ab42-894f-4e30-b35e-0bee713f9c72")
+			(uuid "228c5efb-d9a1-4299-a4a4-b9b61ec5f832")
 		)
 		(pin "142"
-			(uuid "9a1010f4-3ea7-4b87-b16e-8f85f870c606")
+			(uuid "b0eb0259-150f-44f6-9de5-b931c37b25ad")
 		)
 		(pin "143"
-			(uuid "663df8cf-b431-4a25-a1ff-6581b92208b4")
+			(uuid "fe53c41b-baa1-4373-84fc-7c60faf5d6e0")
 		)
 		(pin "8"
-			(uuid "e4c5058d-acb1-4c3f-b1bc-c3370ac24139")
+			(uuid "afc84a30-97b7-4b21-b8d1-b7613fa9b7d2")
 		)
 		(pin "9"
-			(uuid "9b53ec77-3fb1-41b9-9682-d18730edb36e")
+			(uuid "0a9fcf4e-aa26-4593-bf66-f1ed3a337bc3")
 		)
 		(pin "15"
-			(uuid "a39c437a-1652-4a14-9762-df56ad9bff19")
+			(uuid "860478ea-59dc-4246-b67f-6ff1320ad58b")
 		)
 		(pin "16"
-			(uuid "cb12035c-c120-4d22-bf17-c0fea1b1c24a")
+			(uuid "4329065e-a88a-4d03-9470-b513651f24b8")
 		)
 		(pin "17"
-			(uuid "83f85d05-c75f-47dd-83d8-6d86b52700a3")
+			(uuid "d6ad97ec-4474-43b2-9df0-af6b8e4a4480")
 		)
 		(pin "20"
-			(uuid "0c96670c-1385-4fb5-b89e-5aadfec2f2c2")
+			(uuid "8723a177-2cc8-4ff8-bb93-31d67528faa5")
 		)
 		(pin "21"
-			(uuid "728cc6de-4d98-4593-abcf-2914627b2007")
+			(uuid "b699cc52-c013-4f94-ac63-f777da48a3af")
 		)
 		(pin "29"
-			(uuid "6fc8fce0-9f8b-4c3a-8110-2af9480c8322")
+			(uuid "c8ed085a-da7d-4aac-8787-233c057a1629")
 		)
 		(pin "32"
-			(uuid "9486c22f-0c03-40d7-85fe-6a6e6ec64784")
+			(uuid "6424b86f-d51d-4044-95d5-ad0b5347b0f4")
 		)
 		(pin "36"
-			(uuid "2845dcac-171a-4ea6-8fc5-ecb5919d3b31")
+			(uuid "68e4d059-fe80-434a-b7c7-2460db4025c1")
 		)
 		(pin "38"
-			(uuid "260ccab2-34f3-4d63-83ec-d432dfc7405f")
+			(uuid "4b1ad654-a0a7-46d5-89ec-2d8ac33a6dbd")
 		)
 		(pin "42"
-			(uuid "b10c75b4-32b9-4bbc-aac9-d5fc2d7ccea9")
+			(uuid "aea134ed-5e55-414a-96b0-39e0555c13d2")
 		)
 		(pin "43"
-			(uuid "d7221db9-c985-47b0-a4a6-9057f3a61db8")
+			(uuid "7838d663-45b3-4354-9ff8-21b45447cff5")
 		)
 		(pin "53"
-			(uuid "2fe8edca-a17e-4d02-b44d-b6c29f879479")
+			(uuid "176e39d2-40b7-4932-b40e-c7c1b5bffbc2")
 		)
 		(pin "65"
-			(uuid "18161f04-25fd-47df-893c-666325e7276e")
+			(uuid "0a4ed4d7-0230-4821-ab83-e1adfd390aaf")
 		)
 		(pin "66"
-			(uuid "8c91cd52-6c2e-4970-a869-418af88fa484")
+			(uuid "1c9bdaff-a145-45c1-a7e8-6af148f564f3")
 		)
 		(pin "70"
-			(uuid "6e0fc7e9-c1d4-4708-8cc4-48662aaa7e95")
+			(uuid "d9c0a98b-508f-4a6c-98c3-f3dc3f4aaae0")
 		)
 		(pin "75"
-			(uuid "b923f4f1-2619-4689-a1a2-ab47a90c1e19")
+			(uuid "7226f11c-849d-4c0a-950e-23ef52169a79")
 		)
 		(pin "83"
-			(uuid "ab0b16c8-afde-4c18-91c1-8e233bbac2e9")
+			(uuid "85d03474-661d-4580-a805-e3d9cd6f58b1")
 		)
 		(pin "85"
-			(uuid "9c139257-ff39-4b70-8c21-9c2d82aa7302")
+			(uuid "15c32589-5f7f-4380-a6b3-0e5345239803")
 		)
 		(pin "86"
-			(uuid "ab5e81f0-2b87-4b0d-9871-59017e7cc4d4")
+			(uuid "81cd0356-38f0-4b68-ab09-5235ff15020a")
 		)
 		(pin "87"
-			(uuid "a2ed7648-10c5-48d8-a444-384e6e6ae14d")
+			(uuid "2ab24889-fce4-4a64-8c18-2ec9550b0928")
 		)
 		(pin "96"
-			(uuid "cb3f781a-41db-4553-ba2d-9651c2d42e60")
+			(uuid "9be157da-22bd-4051-807b-218b17065f42")
 		)
 		(pin "100"
-			(uuid "ba86c741-a81a-46c1-b08d-168fec4ec7d4")
+			(uuid "197b0033-eb90-47f9-b73c-7d2d1f40e86f")
 		)
 		(pin "101"
-			(uuid "6496b8fc-f70b-4b4b-9735-2e54ee8fb80b")
+			(uuid "1b53812c-4e2a-4905-adf2-5a63d023ff89")
 		)
 		(pin "109"
-			(uuid "60a587e4-0e0c-43c9-8c80-e0152337c769")
+			(uuid "0e536097-c206-4983-b554-823dc1d9abf3")
 		)
 		(pin "122"
-			(uuid "331a0c44-cc47-4937-84cb-a22368f788c8")
+			(uuid "92a3888a-6932-4a4a-b808-c0a83649db54")
 		)
 		(pin "123"
-			(uuid "a9809ca7-3496-4e31-8261-36644bcfb76d")
+			(uuid "d11c3639-ffd5-485c-9228-0b6028ea3e49")
 		)
 		(pin "129"
-			(uuid "7a6a7344-7023-44ea-b6f9-ca404e71b3a1")
+			(uuid "ef9732d4-87f9-4487-917c-f2f5ed51282f")
 		)
 		(pin "130"
-			(uuid "54333a93-0648-4b9b-b638-5db17ba13152")
+			(uuid "0aeff218-3e28-4e37-8859-7bb33377de33")
 		)
 		(pin "131"
-			(uuid "68ca4b8d-a8a1-4be1-9134-628dbfe44e97")
+			(uuid "02537a3f-3315-42f3-8297-626c2fb77e2f")
 		)
 		(pin "132"
-			(uuid "6d407e3b-3dd3-483d-a52c-6c9f7a62c8cc")
+			(uuid "2f5bc412-6cf1-4ad3-8c02-bf1141b86d28")
 		)
 		(pin "137"
-			(uuid "c7f63eb9-5119-474e-a601-6821a11174c4")
+			(uuid "95f78406-40a5-4f57-a543-84348a996868")
 		)
 		(pin "138"
-			(uuid "7918f7e4-290d-4943-be4d-7cb5ed8d8bf8")
+			(uuid "39122024-3884-461a-8705-6cd49e970d68")
 		)
 		(pin "144"
-			(uuid "edce525e-3a78-41e5-9c78-525b593b7618")
+			(uuid "577917ed-4138-4f3c-b15f-c0d484c3b90b")
 		)
 		(instances
 			(project "tenoxvga2"
@@ -19387,6 +19510,83 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
 					(reference "#PWR0125")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 566.42 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a3644859-f981-5d76-a4c2-3add84ac400d")
+		(property "Reference" "#PWR0200"
+			(at 566.42 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 566.42 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 566.42 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 566.42 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 566.42 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "174f57d1-99b5-597b-a67e-79c315c69bbb")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
+					(reference "#PWR0200")
 					(unit 1)
 				)
 			)
@@ -20478,7 +20678,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "c0e6ebea-6975-5704-9b6f-d47b921bbdba")
 		(property "Reference" "C326"
 			(at 541.655 33.02 0)
@@ -20491,7 +20691,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 541.655 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20535,7 +20735,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C52923"
 			(at 541.02 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -20546,7 +20746,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 541.02 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -21790,107 +21990,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 553.72 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "d6d7e2b9-36ac-5400-b691-87c13310fa58")
-		(property "Reference" "R315"
-			(at 555.752 35.56 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 553.72 35.56 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 551.942 35.56 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 553.72 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 553.72 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25744"
-			(at 553.72 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0402WGF1002TCE"
-			(at 553.72 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fa621c2d-4aab-57f5-86f0-84a738f98153")
-		)
-		(pin "2"
-			(uuid "9cb2139d-1bd1-5576-afa7-3d7a1145d6a5")
-		)
-		(instances
-			(project "tenoxvga2"
-				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
-					(reference "R315")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 317.5 29.21 0)
 		(unit 1)
@@ -21962,6 +22061,184 @@
 			(project "tenoxvga2"
 				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
 					(reference "#PWR0184")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 553.72 41.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d970efc5-ea2f-51b9-b152-c887300534a9")
+		(property "Reference" "#PWR0199"
+			(at 553.72 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 553.72 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 553.72 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 553.72 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 553.72 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71d65874-82b6-518b-80e9-ccc6e39000d1")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
+					(reference "#PWR0199")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 566.42 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ddbfe2e0-b253-5945-ba55-b6907ff147da")
+		(property "Reference" "R315"
+			(at 568.452 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 566.42 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 564.642 35.56 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 566.42 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 566.42 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 566.42 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 566.42 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bc9522bc-d4f1-5b6e-a0f3-d7d71591b18c")
+		)
+		(pin "2"
+			(uuid "c103d9b1-33d4-5e78-a9db-2d51e69e439c")
+		)
+		(instances
+			(project "tenoxvga2"
+				(path "/4754a95f-a16a-5606-9a04-aa4197523b80/44ec291d-68a8-5684-b965-a02392d1fe46"
+					(reference "R315")
 					(unit 1)
 				)
 			)
@@ -22930,331 +23207,331 @@
 			(uuid "b756644a-9429-59ef-9d69-dd961e5b2d57")
 		)
 		(pin "1"
-			(uuid "42068512-31d9-414c-8c1d-1b30bef668ea")
+			(uuid "2046698b-3960-4561-bd4b-240b1621eb65")
 		)
 		(pin "2"
-			(uuid "152e3409-c9b6-41ae-b4c2-407dad00c1f9")
+			(uuid "e693b68a-5db0-43ed-9113-3dfc083b48b6")
 		)
 		(pin "3"
-			(uuid "8b68f6c1-6537-4aec-8480-160a2a899a78")
+			(uuid "1d90701d-536f-4164-8a37-cb8f63ec0c36")
 		)
 		(pin "4"
-			(uuid "445a8824-8742-4217-b8e8-466a66708bac")
+			(uuid "5700b3e1-2716-40b5-bbbe-8a76b7348c38")
 		)
 		(pin "5"
-			(uuid "2fe9bcbe-e580-41a3-9f2f-48ea28d8c957")
+			(uuid "7ad2be0d-a44f-4daa-b500-fbe6ebba73c1")
 		)
 		(pin "6"
-			(uuid "141655cb-d910-4888-9bcb-f13c2c8cc61d")
+			(uuid "4ea6553a-5528-47b3-8e1c-84b52734da14")
 		)
 		(pin "7"
-			(uuid "84451792-57f5-4446-ba15-31c3913915c9")
+			(uuid "14d945a4-43ef-40ed-88f2-305f7b401fbd")
 		)
 		(pin "10"
-			(uuid "c8f77b04-ee4b-47ad-91a9-88647c81dae8")
+			(uuid "c370e104-08d4-4b65-a577-75f5c9b233a5")
 		)
 		(pin "11"
-			(uuid "ea223667-b327-4959-b41a-775a0f01613c")
+			(uuid "56bd915b-3dee-4e74-9548-5c2fb1868638")
 		)
 		(pin "12"
-			(uuid "cf7dc0c7-3d66-4bbb-9ce0-6549b5236efb")
+			(uuid "5d9dee26-249d-4ce9-8829-d8440e5589b9")
 		)
 		(pin "13"
-			(uuid "7bc49c95-3dbb-427f-a6e7-f60049c2ebfe")
+			(uuid "c348b62a-29c5-4c25-8ca8-af117e6359b6")
 		)
 		(pin "14"
-			(uuid "06922644-5b11-421f-b94a-a074e245c892")
+			(uuid "94ca7543-ae83-45e0-b4b6-410437944ccb")
 		)
 		(pin "18"
-			(uuid "96545dea-56d3-4fd5-ba86-48aa3886d6b2")
+			(uuid "3aa005d5-9765-48e5-b193-8ec8f5e43cae")
 		)
 		(pin "19"
-			(uuid "2b2ded98-3197-4c49-a065-f98d4db21513")
+			(uuid "58d6bad4-ed43-4c25-bdc0-5495bbd53af8")
 		)
 		(pin "22"
-			(uuid "6891806a-3bb6-455a-9b24-4fa982df4178")
+			(uuid "0da006c1-3904-46a1-9e33-b1a9a57ee530")
 		)
 		(pin "23"
-			(uuid "61213676-20c5-4d5c-900f-42b90ab8cb7a")
+			(uuid "e1fcf4da-94e8-457b-a126-0da70a068f93")
 		)
 		(pin "24"
-			(uuid "262c7f05-1aef-4541-8f70-5f98c46810a5")
+			(uuid "5269e044-a8eb-445a-b7f3-e19d6e833b80")
 		)
 		(pin "25"
-			(uuid "3c5204d0-7f6d-4adc-861a-9db37b97c4dd")
+			(uuid "7d1cf048-7d27-4cd0-9b38-4971953d8380")
 		)
 		(pin "26"
-			(uuid "4a8bd242-e6b4-4447-b9d9-1ad03715a3c0")
+			(uuid "371122e4-b5bf-4fb4-9dbe-a4ec34230cf8")
 		)
 		(pin "27"
-			(uuid "8f0ff569-fc25-407d-a7ac-844cde03e4bf")
+			(uuid "9e8fe54d-9452-4515-b61f-b09eed2205b5")
 		)
 		(pin "28"
-			(uuid "ee9741b7-3e68-4aaa-9f65-8575976b5a41")
+			(uuid "b8ccc76e-ba55-41cb-b150-fcc354092f0f")
 		)
 		(pin "30"
-			(uuid "adedf990-f5e4-49a1-9969-073e3bfa2b97")
+			(uuid "2c3dff6e-c2ec-4e8e-98cf-107381b0d32c")
 		)
 		(pin "31"
-			(uuid "1abf14e0-5244-495e-953f-ffda6b0778f7")
+			(uuid "4e30a539-0320-472c-b9b8-5b6e725877e5")
 		)
 		(pin "33"
-			(uuid "d544fdaf-12c9-479b-824b-4b1159975fb5")
+			(uuid "ea046464-404d-4237-a32a-71365fab0613")
 		)
 		(pin "34"
-			(uuid "499b1eea-63a9-4004-a262-32ed7a4de0f7")
+			(uuid "bf58a427-98a5-4018-b3a8-451bddcc304f")
 		)
 		(pin "35"
-			(uuid "1a1e630e-b719-4c99-9a8d-d67da561a8c3")
+			(uuid "482e4753-34ee-4b8d-ade3-df924e0991ab")
 		)
 		(pin "37"
-			(uuid "56aa56fa-4efd-4a7e-a76c-65459afc48ae")
+			(uuid "6a1ebe0c-fec8-4f34-b290-bbb12e31f81d")
 		)
 		(pin "39"
-			(uuid "93d370df-9621-4460-bcc5-1ef6a54ab0f7")
+			(uuid "dcdbda68-bcef-4663-9fb3-1c0cd51f7e19")
 		)
 		(pin "40"
-			(uuid "a8b6997c-983b-4a94-9d45-a9ff399d62f0")
+			(uuid "454ee0e1-b3f4-42c8-a0da-c9f4e4f2f11d")
 		)
 		(pin "41"
-			(uuid "eb33bab0-cae9-40bd-9fc5-a97cbf5d9237")
+			(uuid "675e540d-e32e-438c-8d79-d0e97c20e09e")
 		)
 		(pin "44"
-			(uuid "e99758a7-5a01-4dfe-a089-7815306551ff")
+			(uuid "3caee257-9591-4e00-917a-41d042b13591")
 		)
 		(pin "45"
-			(uuid "cc5c92a0-7af1-47ba-881d-31760768d05c")
+			(uuid "03c90e7b-4697-48fb-b753-1ebe1f6b17d4")
 		)
 		(pin "46"
-			(uuid "22e83859-df5b-4bc2-b893-09ee898234f9")
+			(uuid "654adc9d-6e78-468d-8115-8a428cfd584e")
 		)
 		(pin "47"
-			(uuid "62ee3e83-c8ff-431a-8ab0-e458d76bad88")
+			(uuid "40be7bb8-c56f-495b-8aaf-a1f9613ce54b")
 		)
 		(pin "48"
-			(uuid "942c198b-7dad-4ac8-9cbe-4ee40992474b")
+			(uuid "29dae2fb-3fa3-461e-894d-9720eae158a7")
 		)
 		(pin "49"
-			(uuid "ec2abdc3-78e6-4e93-a389-db735146a653")
+			(uuid "d46651ea-248d-4cde-83ef-aea931d53150")
 		)
 		(pin "50"
-			(uuid "3b618a5b-92f8-496b-acc7-d5baea08ebe6")
+			(uuid "e5627127-bf80-4841-936e-68b48ae224eb")
 		)
 		(pin "51"
-			(uuid "97ce33f5-dbb1-4f45-920c-c40441d30a24")
+			(uuid "27d1b6ab-b028-4252-a8c6-e230876c06c6")
 		)
 		(pin "52"
-			(uuid "c9c2f47a-b869-48d2-a4a0-cfbd04b8d28a")
+			(uuid "67da5047-5603-46c1-96a1-7e42d8e886b8")
 		)
 		(pin "54"
-			(uuid "6148b3fd-1220-4332-8180-731f55bf7ca1")
+			(uuid "1917f161-b2ea-4198-ae6f-d9782e54cb30")
 		)
 		(pin "55"
-			(uuid "1cf08a8e-2628-49f4-bc59-ccf537fccce1")
+			(uuid "99a08318-f0ae-4b84-9bc5-fb8a35f86463")
 		)
 		(pin "56"
-			(uuid "8ca2a23b-984e-4796-902e-6bf9315f0ac1")
+			(uuid "75e936d4-ee7a-413f-b651-dd1e78ffc18e")
 		)
 		(pin "57"
-			(uuid "e45d5905-b7a5-4e67-96dc-2283f77294ff")
+			(uuid "b15529b2-b118-4821-be5c-be8fe62a8df6")
 		)
 		(pin "58"
-			(uuid "8ec017fa-19ab-438d-901c-f300b9642b6d")
+			(uuid "e36bc0ff-84bb-4c4a-84c6-79c5d1a36725")
 		)
 		(pin "59"
-			(uuid "542dd5f7-2576-45ab-97ac-1d023475868d")
+			(uuid "37b84068-bf96-40a7-82de-2b946c4785bf")
 		)
 		(pin "60"
-			(uuid "7b32e89c-e64d-4fd0-9fed-32a48805220e")
+			(uuid "6a592674-5117-426c-838c-6dd738471060")
 		)
 		(pin "61"
-			(uuid "0d8996f5-0b0c-4ff9-acb5-c093de508055")
+			(uuid "e9b83b02-7dc6-4814-b5e5-72be7e10be5c")
 		)
 		(pin "62"
-			(uuid "e5a9740f-8422-4119-a2be-4852be2aa4a4")
+			(uuid "e0ef0c4a-8815-47bb-9e1a-b3c9a39b2212")
 		)
 		(pin "63"
-			(uuid "db8b72ed-8401-40c0-bd75-4b8430b59d4b")
+			(uuid "f894058a-a0d3-42de-99c4-419452e0c672")
 		)
 		(pin "64"
-			(uuid "068d13ac-487b-484a-8ca3-dba89dc76c77")
+			(uuid "6711f422-2df8-4ca2-8f72-826e51364ad5")
 		)
 		(pin "67"
-			(uuid "ce23f26b-9ed4-4347-a004-31abee5abd33")
+			(uuid "f2a213d5-e79e-4bc3-9daa-62811c5887cd")
 		)
 		(pin "68"
-			(uuid "eec09413-f131-4138-9cc2-124327289474")
+			(uuid "efa1793e-a38e-4b63-9c32-a69772a69e6f")
 		)
 		(pin "69"
-			(uuid "a75bc342-ed24-4d61-aa4f-6ea4b0da7eec")
+			(uuid "f0582f74-7e3a-45b0-bb9d-17e440b3ec64")
 		)
 		(pin "71"
-			(uuid "b7dcf49e-8738-4b20-b513-80729fe052e5")
+			(uuid "01b0c187-2988-4464-9ce3-7d6707051a0f")
 		)
 		(pin "72"
-			(uuid "2c8b08e3-b034-4ca2-8f33-7f7450883f47")
+			(uuid "07691fcf-897b-45f0-a154-7710d1d3522d")
 		)
 		(pin "73"
-			(uuid "8a8c6480-5bcf-498c-8d1f-127e04176ac0")
+			(uuid "30df1ec4-c455-42ea-8121-a06d73dcea9e")
 		)
 		(pin "74"
-			(uuid "4ec55df4-a299-41bd-be98-ab9969538196")
+			(uuid "556deabb-59ff-4622-b3c6-059537775a12")
 		)
 		(pin "76"
-			(uuid "7a87a7a7-ea53-4991-af19-4797ae59bf91")
+			(uuid "3362611e-b973-417e-b8e6-69f48f24d279")
 		)
 		(pin "77"
-			(uuid "dac3c985-802e-4254-a804-1e1775bf6798")
+			(uuid "8d06ccf6-b91e-481f-9c52-9e62c83a48d1")
 		)
 		(pin "78"
-			(uuid "7e92eef4-ad91-43d6-986d-b07e6fca2ae3")
+			(uuid "d16d47cb-591d-49f1-992b-3e012734636e")
 		)
 		(pin "79"
-			(uuid "b8d76564-452b-4e4a-9ac3-0bc994581f93")
+			(uuid "3746a642-568e-4018-8461-f0953815e32d")
 		)
 		(pin "80"
-			(uuid "b219f38e-87cf-493d-a373-b5b54aec9bda")
+			(uuid "3f867e91-05a5-4a39-81c8-591feff77dff")
 		)
 		(pin "81"
-			(uuid "f7ad1f25-eda9-4dc4-8a69-a1d12bf62b85")
+			(uuid "4da7582a-c6a9-42b3-9271-12445aad96f8")
 		)
 		(pin "82"
-			(uuid "4659c7f3-1cf1-4d0f-bba9-969950786ccf")
+			(uuid "b7fd38af-342f-4b5f-9f48-9df869d096ef")
 		)
 		(pin "84"
-			(uuid "7c70be54-4fcd-4242-875c-6493651e9ab7")
+			(uuid "a5995cae-0b74-4f75-9c82-f16d2abd41ac")
 		)
 		(pin "88"
-			(uuid "0713a494-cab2-426a-ba40-e23215afca60")
+			(uuid "93935981-b8d2-4587-95da-a7962365273f")
 		)
 		(pin "89"
-			(uuid "83061eb4-2782-42b8-a538-91e9164bfd7a")
+			(uuid "c4a6b985-843e-4294-8b8e-dfe58a5bff1a")
 		)
 		(pin "90"
-			(uuid "c404b4f0-b148-4f6e-9130-b8afa4d57b31")
+			(uuid "669edeb6-5fc9-4f37-bcc3-fa3dca27d5b7")
 		)
 		(pin "91"
-			(uuid "2edbe814-620f-46ee-ae8f-c3a80822c1e5")
+			(uuid "66f8ac0a-1e61-4255-bab4-8a880a42b943")
 		)
 		(pin "92"
-			(uuid "7358f31f-fa47-43c5-95df-dae18cb454b3")
+			(uuid "7b947bd2-98e0-409b-9953-20b040eab076")
 		)
 		(pin "93"
-			(uuid "2507f2e4-d1b9-4f3c-9521-cceef175d62c")
+			(uuid "b0ae68ba-17f2-4f56-9460-482c2c6794d9")
 		)
 		(pin "94"
-			(uuid "8fc8832d-0e2b-4bed-9a54-f8b824028c53")
+			(uuid "4d4cdced-86e5-4947-9608-87e8d7915c19")
 		)
 		(pin "95"
-			(uuid "c09a30f1-b7af-4c20-969c-5d2541d24973")
+			(uuid "123979ea-46ab-4749-9725-2492f6a2d326")
 		)
 		(pin "97"
-			(uuid "016a7157-9f12-4fd1-98e5-e191f8bb6511")
+			(uuid "3d5cf2b6-ac47-449f-acac-dc99cd183315")
 		)
 		(pin "98"
-			(uuid "52bcfbbf-9f89-4d5f-891a-ae4befb0ed8b")
+			(uuid "2daaf125-8ee9-4f84-91e1-c6aa6b6423e7")
 		)
 		(pin "99"
-			(uuid "d4a0c57e-a6a7-49a3-b741-c5660b54bc42")
+			(uuid "80f05922-8625-4a8b-aebe-e7a96c973abf")
 		)
 		(pin "102"
-			(uuid "854882a1-d050-4168-8b59-26f42123c691")
+			(uuid "d95c4785-1694-41ac-9665-7a08d39abc6d")
 		)
 		(pin "103"
-			(uuid "0864f58e-ff21-4dfc-b0ad-8008d099ad6b")
+			(uuid "868b8da6-1c87-4ef0-9a41-6134b68b1a55")
 		)
 		(pin "104"
-			(uuid "4be4072c-5c6d-45b5-85a7-62c565e05615")
+			(uuid "b5b1a33c-3a71-48ed-9d3d-1b88dac92ff0")
 		)
 		(pin "105"
-			(uuid "6a45a9f9-65be-49bc-97cc-8d2e8f5b9931")
+			(uuid "5a4c076b-191f-4ea0-9517-dbee431683ee")
 		)
 		(pin "106"
-			(uuid "d287852e-0bc2-4df7-ba02-3e9fedec2b44")
+			(uuid "f0b57f36-36ca-4697-8e9c-a12e874ca237")
 		)
 		(pin "107"
-			(uuid "14e7a8fd-66d2-4058-b3ed-9a61de823b86")
+			(uuid "beb6bd3f-54cf-4fd3-a653-4a200aa5670b")
 		)
 		(pin "108"
-			(uuid "9c4471fa-f7f2-4e59-9ce8-cbe1ee1ca2cf")
+			(uuid "3f372541-1ba5-4e7b-8245-3a0d0f96d4e9")
 		)
 		(pin "110"
-			(uuid "57d559f9-66a0-41f2-9570-f2efc800ea23")
+			(uuid "e2c4bb73-71a0-41c9-84bf-a13549fb866b")
 		)
 		(pin "111"
-			(uuid "7966e251-28be-4a30-955a-145194964fce")
+			(uuid "9df0fa7b-167a-4f10-8b86-ec13fa84f48e")
 		)
 		(pin "112"
-			(uuid "0511edcb-a924-4386-823d-c101678769c6")
+			(uuid "152b67a7-f500-4deb-841d-caf7afeeef87")
 		)
 		(pin "113"
-			(uuid "5f90fff0-e572-4e75-ae33-9785f66464c5")
+			(uuid "81dbe322-7bc0-406a-83f7-762a58847c4c")
 		)
 		(pin "114"
-			(uuid "49e2aa67-d123-4525-a625-7febe0fab6e5")
+			(uuid "dc7a6549-98b7-450e-bce6-0fb97dca866a")
 		)
 		(pin "115"
-			(uuid "e0f3b99f-9fea-4488-af24-ec1223802a6e")
+			(uuid "e3dc0e53-f10c-4a22-9175-27d5f3ec90c6")
 		)
 		(pin "116"
-			(uuid "31e35228-c831-4e94-ae3d-3276a1369cfe")
+			(uuid "4ff83571-2a7b-4b9f-b951-6cc4c00519de")
 		)
 		(pin "117"
-			(uuid "483bf458-d171-4aed-92a3-7036236319d5")
+			(uuid "6c7398c7-b955-4e51-aaa6-726f0b0b75ed")
 		)
 		(pin "118"
-			(uuid "56fb2b44-cd20-4d55-bf23-8df9246f9c41")
+			(uuid "85a6e307-9edf-47af-9bfe-3f8a7ed01955")
 		)
 		(pin "119"
-			(uuid "56e5b9bb-f19b-4fa1-860d-5885cfde93a4")
+			(uuid "9fbd14c0-1cce-4a5e-8675-4a5fa0657c96")
 		)
 		(pin "120"
-			(uuid "488b60b9-84ea-4a62-a41e-8edc238f0390")
+			(uuid "df3feb59-408e-4a15-a40d-12c76a29771c")
 		)
 		(pin "121"
-			(uuid "14a6210d-27fb-4594-8a2e-a818573dbf8e")
+			(uuid "de94f258-80f2-4b27-829c-5078cf759cb0")
 		)
 		(pin "124"
-			(uuid "27b3a619-50db-4c94-9ce6-6f33b88ce815")
+			(uuid "f77d9a48-27cf-49f9-bcd3-4edceb8bcf29")
 		)
 		(pin "125"
-			(uuid "42679369-4d42-4f1e-a407-6752c807cd68")
+			(uuid "197fc9d2-2028-4527-bcf4-384596a33411")
 		)
 		(pin "126"
-			(uuid "8f3d8d7a-e74d-44a6-8679-1363bd0edd58")
+			(uuid "cbff63aa-d29c-4fdc-a932-dfb298f6c3a9")
 		)
 		(pin "127"
-			(uuid "1087b1d8-6751-4347-994e-4ca189baa027")
+			(uuid "e2fa652f-bbd8-48ef-88a2-799d73bfe024")
 		)
 		(pin "128"
-			(uuid "1b46004c-72c1-4f0f-9916-a5c603c95aae")
+			(uuid "92408616-3a25-4069-86bf-de2a1ca1edea")
 		)
 		(pin "133"
-			(uuid "731edc1e-81da-49e8-9cee-a2f65c6a87c7")
+			(uuid "df5dd05b-b2ae-4cac-a475-bf00e5b30403")
 		)
 		(pin "134"
-			(uuid "0ed8b415-8aae-4f1a-8533-95ae4b099f64")
+			(uuid "4ebf8d03-52be-4cbd-bc95-18941d217943")
 		)
 		(pin "135"
-			(uuid "7c833b74-d72b-40bc-9231-4dfa1113b115")
+			(uuid "910dd52a-dc23-4e2b-af25-c8bcc640082f")
 		)
 		(pin "136"
-			(uuid "2b061cbc-8198-4ae9-8edb-192e9adf1456")
+			(uuid "89cca5d0-0202-4988-a12d-b86ac6cf6949")
 		)
 		(pin "139"
-			(uuid "e2fc8c4a-8622-4e08-9ce5-10d71e08ccd8")
+			(uuid "ecd7ed82-c4d7-4944-84ec-f0bbf6d95dbb")
 		)
 		(pin "140"
-			(uuid "148de338-dfb8-4f51-bacc-fe136310152b")
+			(uuid "9fe1e358-919e-4049-98dd-d2800c68e20f")
 		)
 		(pin "141"
-			(uuid "d58ac506-3ee1-458a-8e1f-2b74d38c2b50")
+			(uuid "815d8fc2-0ed3-44be-af79-3cc7b2a0f434")
 		)
 		(pin "142"
-			(uuid "481bb53f-c097-4632-9f85-4cc12a81e273")
+			(uuid "c9a84a63-5b24-48e0-b735-61b335fa896a")
 		)
 		(pin "143"
-			(uuid "0acc3422-fd83-47d6-b54d-6bffb948aba2")
+			(uuid "00c6b1d0-8587-416c-bf3a-8276cc697cdd")
 		)
 		(instances
 			(project "tenoxvga2"

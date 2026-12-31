@@ -39,7 +39,7 @@ bool edid_parse(const uint8_t b[128], edid_t *e)
 bool edid_fits(const edid_t *e, int mode)
 {
     if (!e->valid || !e->has_range) return true;         // nothing says no
-    double v = TT_F_NOM / TT_FRAME_CLKS;                 // 71.6 Hz
+    double v = mode_vfreq(mode);                         // 71.6 or 60 Hz
     double h = mode_hfreq(mode) / 1e3;                   // kHz
     double pclk = mode_pclk(mode) / 1e6;
     return e->vmin <= floor(v) && e->vmax >= ceil(v) &&
@@ -59,6 +59,10 @@ int edid_choose(const edid_t *e, const char **why)
     if (edid_fits(e, pref)) { *why = w; return pref; }
     for (int m = 2; m >= 0; m--)
         if (edid_fits(e, m)) { *why = "native mode out of monitor range"; return m; }
-    *why = "no mode in monitor range (71.6 Hz?)";
+    // no 71.6 Hz mode: 60 Hz with the PSRAM frame buffer (lag 0.6..16 ms)
+    int m60 = (e->valid && e->native_w >= 1920) ? 4 : 3;
+    if (edid_fits(e, m60)) { *why = "monitor rejects 71.6 Hz: 60 Hz frame buffer"; return m60; }
+    if (edid_fits(e, 7 - m60)) { *why = "monitor rejects 71.6 Hz: 60 Hz frame buffer"; return 7 - m60; }
+    *why = "no mode in monitor range";
     return pref;
 }

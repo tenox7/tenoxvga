@@ -20,12 +20,14 @@
 #define R_VRESET     0x13
 #define R_PHASE      0x14   // W: one capture-phase step, [0] 1 = advance, 0 = delay
 #define R_MODE       0x15   // output mode of the loaded bitstream
+#define R_FB         0x16   // 60 Hz frame buffer: [0] 60 Hz mode [1] PSRAM ready [2] buffer, [15:8] late rows
 
 #define ST_CAP_LOCK  (1u << 0)
 #define ST_OUT_LOCK  (1u << 1)
 #define ST_TT        (1u << 2)
 #define ST_ALIGNED   (1u << 3)
 #define ST_FRAME_OK  (1u << 4)
+#define ST_PSRAM     (1u << 5)   // 60 Hz modes: PSRAM ready
 
 #define CTRL_PATTERN (1u << 0)   // force test pattern
 #define CTRL_INVERT  (1u << 1)   // invert video

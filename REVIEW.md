@@ -17,14 +17,14 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 | Item | Check | Result |
 |---|---|---|
 | Schematic | KiCad ERC (`gen/check.py`) | 0 errors, 0 warnings |
-| Netlist | KiCad netlist = `gen/design.py` | 788 pins, 0 differences |
-| Footprints | every symbol pin is a pad (`gen/check.py`) | 202 parts, 0 problems |
+| Netlist | KiCad netlist = `gen/design.py` | 790 pins, 0 differences |
+| Footprints | every symbol pin is a pad (`gen/check.py`) | 203 parts, 0 problems |
 | Datasheets | 3 audits: power + input, FPGA + clock + MCU, HDMI | fixed, or open below |
 | FPGA pins | nextpnr with `tenoxvga2.lpf` | all pins legal, clocks on PLL pins |
-| FPGA timing | nextpnr, speed grade 6 | met in all 3 modes, margin ≥ 20 % |
-| Function | simulation, real TT frame, all modes | 0 wrong pixels, no tearing |
+| FPGA timing | nextpnr, speed grade 6 | met in all 5 modes, margin ≥ 6 % |
+| Function | simulation, real TT frame, all 5 modes; PSRAM model | 0 wrong pixels, no tearing, 0 PSRAM timing errors |
 | BOM | LCSC numbers | all fitted parts, except the FPGA |
-| Firmware | Pico SDK build | 0 warnings, 565 KB |
+| Firmware | Pico SDK build | 0 warnings, 992 KB |
 | Genlock | host model (`fw/make test`): jitter, drift, blank screen, both pairings | locks in < 4 s, q0 ≥ 0.31 pixel from the edges |
 
 ## Changes after the datasheet audits
@@ -59,6 +59,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 | 7 | HDMI pin 14 (utility) open | Keep open. DVI sources leave it open |
 | 8 | Low stock: SN65LVDS34DR (47), TFP410PAP (519) | Enough for 5 prototypes. Order soon |
 | 9 | TPD1E01B04DPYT, 1206L050/33NR: maker | Check the maker in the JLC BOM tool at order time |
+| 10 | Monitors that reject 71.6 Hz | Support them. PSRAM fitted (APS6404L, C5333729). 60 Hz modes 3, 4 with a frame buffer, lag up to 16 ms. Modes 0–2 keep about 0 lag and stay the default |
 
 ## Risks
 
@@ -66,10 +67,10 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 |---|---|---|
 | 1 | TT ECL driver unknown | Solder jumpers on the termination; eye map |
 | 2 | Si5351 trim during run may glitch | Prototype. Plan B: VCXO |
-| 3 | Monitor rejects 71.6 Hz | Mode select from EDID; PSRAM 60 Hz option |
+| 3 | Monitor rejects 71.6 Hz but its EDID says yes | Button: long press to mode 3 or 4 (60 Hz) |
 | 4 | IDDRX1F Q0/Q1 order not documented | Firmware finds the pairing and saves it |
 | 5 | FPGA stock at Mouser runs out (40-week lead time) | Order it with the first boards. Fallback: BGA-256 |
-| 6 | Monitors with a 60 Hz or 80 kHz limit | Mode 1 is inside the 1280×1024 @ 75 Hz limits (132.9 MHz, 75.6 kHz). Others: EDID check |
+| 6 | Monitors with a 60 Hz or 80 kHz limit | Mode 1 is inside the 1280×1024 @ 75 Hz limits (132.9 MHz, 75.6 kHz). Others: 60 Hz modes 3, 4 |
 
 ## Firmware rules (RP2040)
 
@@ -80,6 +81,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 - Pull-downs on FPGA_IRQ and REG_MISO: bank 8 pins float during config.
 - Si5351: register 183 = 0x92 (8 pF crystal load). Drive 8 mA.
 - Si5351: CLK0 and CLK2 from PLL A, MultiSynth 6, same frequency. CLK1 = crystal pass-through (25 MHz REFCLK).
+- Si5351, 60 Hz modes (3, 4): CLK2 from PLL B, 864 / 891 MHz, MultiSynth 8 / 6 = 108 / 148.5 MHz. Set it before the FPGA load. Reset only PLL B: PLL A is the TT clock.
 - Genlock trims the Si5351, not the PLL phase. Phase scan (`eye`, diagnostic): PHASEDIR = 0 (delay). 40 steps = 1 pixel; wrap around.
 - TFP410: keep PD low until the FPGA is configured and the output PLL is locked.
 - Turn off the RP2040 pull-downs on GPIO15, GPIO18, GPIO19.
@@ -94,6 +96,8 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
   ```
 
   This gives the defaults: 962 (mode 0), 994 (mode 1), 1022 (mode 2) for v_start 40, h_start 572.
+  Modes 3, 4 do not use vreset (free-running output).
+- Register 0x16 (60 Hz modes): bit 1 = PSRAM ready, bits 15:8 = late rows. Late rows > 0: PSRAM too slow, report it.
 
 ## Reviewer checklist
 
@@ -109,7 +113,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 
 ```
 cd kicad && python3 gen/build.py . gen/ecp5u25.csv && python3 gen/check.py && python3 gen/export.py
-cd fpga && docker build -t tenoxvga-fpga docker && make && make sim && make sim-full
+cd fpga && docker build -t tenoxvga-fpga docker && make && make sim && make sim-60 && make sim-full
 cd fw && docker build -t tenoxvga-fw docker && make test && make
 ```
 

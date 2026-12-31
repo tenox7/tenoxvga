@@ -51,6 +51,32 @@ double si5351_step(void) { return XTAL / DEN / MSDIV; }
 
 static double freq(uint32_t a, uint32_t b) { return XTAL * (a + (double)b / DEN) / MSDIV; }
 
+// CLK2 source. f = 0: PLL A / MSDIV, as CLK0. Else PLL B = f * d (d even, VCO <= 900 MHz),
+// MultiSynth 2 = d (integer mode). PLL B fraction denominator 10^6: 108 and 148.5 MHz are exact.
+void si5351_clk2(double f)
+{
+    uint8_t r[8];
+    wr1(3, 0xFC);                             // CLK2 off while it changes (CLK0, CLK1 run on)
+    if (f <= 0) {
+        params(MSDIV, 0, 1, r, 0);
+        wr(58, r, 8);
+        wr1(18, 0x4F);                        // CLK2: integer MS, PLL A, MS2, 8 mA
+    } else {
+        uint32_t d = 4;
+        while (f * (d + 2) <= 900e6) d += 2;
+        double x = f * d / XTAL;
+        uint32_t a = (uint32_t)floor(x), b = (uint32_t)llround((x - a) * 1e6);
+        if (b >= 1000000u) { a++; b = 0; }
+        params(a, b, 1000000u, r, 0);
+        wr(34, r, 8);                         // PLL B
+        params(d, 0, 1, r, 0);
+        wr(58, r, 8);                         // MultiSynth 2
+        wr1(18, 0x6F);                        // CLK2: integer MS, PLL B, MS2, 8 mA
+        wr1(177, 0x80);                       // reset PLL B (PLL A, the TT clock, untouched)
+    }
+    wr1(3, 0xF8);                             // CLK0..2 on
+}
+
 bool si5351_init(double f_pix)
 {
     i2c_init(i2c0, 400000);
