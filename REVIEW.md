@@ -75,7 +75,7 @@ Open (not board blockers):
 | 1 | PSRAM read capture: estimated 9–11 ns of a 10 ns budget (fabric FFs, not I/O registers) | FPGA change (I/O registers), over USB. Modes 3, 4 only |
 | 2 | J501 Molex 208658-1001 pad 1 not checked (molex.com did not load) | Check the drawing before layout |
 | 3 | Si5351 MSOP-10 KiCad pads 0.35 mm, datasheet max 0.30 mm | Check in the JLC DFM report |
-| 4 | J201 4-40 hex posts vs the TT socket posts | Check on the real TT or v1 board; posts can be removed |
+| 4 | J201 4-40 hex posts hit the TT socket posts | Decided: remove the 2 posts. Board plugs straight into the TT (v1 needed a short VGA cable) |
 | 5 | Layout: bank 2 SSO (1 VCCIO pin), Si5351 clock edges (short 50 Ω traces), TFP410 thermal pad, TMDS 100 Ω | Layout rules |
 | 6 | Si5351 crystal not on the Skyworks qualified list (meets Table 8) | Accept, or NX3225GA-25.000M-STD-CRG-2 |
 

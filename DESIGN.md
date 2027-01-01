@@ -283,7 +283,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | HDMI ESD | TI TPD12S016 | |
 | NEG | TI TPS60400 | −5 V, 60 mA (LM2776 is not at LCSC) |
 | PWR | 2 × TLV62569 buck, ME6211 2.5 V LDO, TLV75518 1.8 V LDO | |
-| J1 | DE-15 male, right angle: Connfly DS1038-15MBNSIA74-0CC | Footprint rows 2.54 mm apart (drawing). Has 4-40 hex screw posts: check they clear the TT socket posts |
+| J1 | DE-15 male, right angle: Connfly DS1038-15MBNSIA74-0CC | Footprint rows 2.54 mm apart (drawing). Remove its 2 hex posts: they hit the TT posts. Plugs straight into the TT, no cable |
 | J2 | HDMI type A | |
 | J3 | USB-C receptacle (USB 2.0) | |
 | PSRAM | AP Memory APS6404L-3SQR-SN, 8 MB QSPI | 60 Hz frame buffer (C5333729) |
