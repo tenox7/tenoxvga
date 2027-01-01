@@ -4,6 +4,7 @@
 #   make sim        # simulation: TT signal in, checks the HDMI output pixel by pixel (MODE 0, short frame)
 #   make sim-60     # same for the 60 Hz frame buffer (MODE 3, short frames, PSRAM model)
 #   make sim-full   # same with the real 1792x1004 TT frame, all 5 modes in parallel (about 40 minutes)
+#   make sim-gate   # "make sim" and "make sim-60" on the synthesized netlist (Yosys cell models)
 #   make lpf        # regenerate tenoxvga2.lpf from the schematic netlist
 #   make plls       # regenerate the PLL modules with ecppll (pll_out_1024.v is hand-written)
 DOCKER ?= docker run --rm -v $(CURDIR)/..:/w -w /w/fpga tenoxvga-fpga
@@ -52,6 +53,11 @@ sim-full:
 	  for m in $(MODES); do vvp -n build/sim_full\$$m > build/sim_full\$$m.log & done; wait; \
 	  grep -H RESULT build/sim_full*.log"
 
+sim-gate:
+	@mkdir -p build
+	$(DOCKER) sh -c "tb/gate_sim.sh 0 $(RTL) > build/gate_sim0.log 2>&1 & \
+	  tb/gate_sim.sh 3 $(RTL) > build/gate_sim3.log 2>&1 & wait; grep -H RESULT build/gate_sim0.log build/gate_sim3.log"
+
 lpf:
 	cd .. && python3 kicad/gen/lpf.py fpga/tenoxvga2.lpf
 
@@ -67,4 +73,4 @@ clean:
 	rm -rf build
 
 .PRECIOUS: build/top_mode%.json build/top_mode%.config
-.PHONY: all sim sim-60 sim-full lpf plls clean
+.PHONY: all sim sim-60 sim-full sim-gate lpf plls clean

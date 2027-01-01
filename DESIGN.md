@@ -352,8 +352,8 @@ Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. UL
   (60 Hz modes: 1950 LUT, 32 BRAM).
 - `make sim`: short-frame simulation, mode 0. `make sim-60`: same for mode 3, with a PSRAM model
   (`tb/psram_model.v`: QPI commands, tACLK 5 ns, checks tCEM, tCPH, tPU, SCK ≤ 84 MHz).
-  `make sim-full`: real 1792×1004 TT frames, all 5 modes. All: 0 wrong pixels, no tearing,
-  registers read back over SPI.
+  `make sim-full`: real 1792×1004 TT frames, all 5 modes. `make sim-gate`: `sim` and `sim-60` on the
+  synthesized netlist (Yosys ECP5 cell models). All: 0 wrong pixels, no tearing, registers read back over SPI.
 - `h_start` = clocks from the HSYNC edge to pixel 0 (572 from TT documents; calibrate on the real TT).
 
 ## 21. Firmware (`fw/`)

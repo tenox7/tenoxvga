@@ -78,11 +78,16 @@ module tb #(parameter integer MODE = 0, FULL = 0);
     wire [11:0] d;
     wire [3:0] ps_d;
     wire ps_clk, ps_cs;
+    // GATE: the synthesized netlist (tb/gate_sim.sh); its parameters are set at synthesis
+`ifdef GATE
+    top dut (
+`else
     top #(
         .MODE(MODE), .TT_V_ACTIVE(V_ACT), .H_START_DEF(H_START), .V_START_DEF(V_START),
         .SIM_V_TOTAL(FULL ? 0 : SIM_VT), .SIM_V_ACTIVE(FULL ? 0 : V_ACT),
         .TT_PRESENT_WIN(12), .TT_PRESENT_MIN(4), .PS_POR(FULL ? 15 : 10)
     ) dut (
+`endif
         .vid(vid), .hs_in(hs_n), .vs_in(vs_n), .pixclk_a(ttclk), .pixclk_b(FB60 ? oclk : ttclk), .refclk(refclk),
         .reg_sck(sck), .reg_mosi(mosi), .reg_csn(csn), .reg_miso(miso), .fpga_irq(irq),
         .tfp_d(d), .tfp_idck(idck), .tfp_de(de), .tfp_hs(hs), .tfp_vs(vs), .fpga_led(led),

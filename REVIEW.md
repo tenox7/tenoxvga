@@ -113,7 +113,7 @@ Schematic, FPGA and firmware are ready for review. There is no PCB layout yet.
 
 ```
 cd kicad && python3 gen/build.py . gen/ecp5u25.csv && python3 gen/check.py && python3 gen/export.py
-cd fpga && docker build -t tenoxvga-fpga docker && make && make sim && make sim-60 && make sim-full
+cd fpga && docker build -t tenoxvga-fpga docker && make && make sim && make sim-60 && make sim-gate && make sim-full
 cd fw && docker build -t tenoxvga-fw docker && make test && make
 ```
 
