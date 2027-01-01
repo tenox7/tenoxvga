@@ -267,7 +267,12 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 - 4 layers: SIG / GND / PWR / SIG. Solid GND under all fast signals.
 - ECL±: coupled pair, short, termination at receiver.
 - TMDS: 100 Ω diff pairs, length matched, short to connector.
-- Size target ≈ 85 × 41 mm (v1). DE-15 male (right angle) one end; HDMI + USB-C other end. Update 3D-printed case.
+- Plugs straight into the TT, no cable. v1 needed a short VGA cable: no room at the TT port, and the cables pulled it out.
+- Outline: no larger than a VGA cable plug in cross-section: width ≤ 33 mm (J201 flange 30.8 mm), all parts on the top side,
+  ≤ 12 mm tall. Length about 100 mm. J201 (right angle) one end; HDMI + USB-C other end, cables go away from the TT.
+- Fixing: J201 hex posts removed. 2 × 4-40 thumb screws (as on a VGA cable, about 15 mm) go through the J201 flange holes
+  (25.0 mm apart) into the TT posts. Keep-out behind each flange hole: no parts, room for fingers. Not in the JLC BOM.
+- 3D-printed case: slim shell, open at the thumb screws, strain relief for the HDMI and USB cables.
 - ECP5 TQFP-144, 0.5 mm pitch. Factory assembly (JLCPCB / PCBWay). 4 layers still recommended (GND plane, TMDS, 1.1 V).
 
 ## 15. BOM (first pick; full list with LCSC numbers: `kicad/bom.csv`)
