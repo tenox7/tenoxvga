@@ -19,6 +19,7 @@ void fpga_init(void)
 {
     spi_init(spi0, CFG_HZ);
     gpio_set_function(PIN_CFG_SCK, GPIO_FUNC_SPI);
+    gpio_set_drive_strength(PIN_CFG_SCK, GPIO_DRIVE_STRENGTH_8MA);  // 1k pull-up: 3.3 mA while SCK is low
     gpio_set_function(PIN_CFG_MOSI, GPIO_FUNC_SPI);
     gpio_set_function(PIN_CFG_MISO, GPIO_FUNC_SPI);
     gpio_init(PIN_CFG_SN);

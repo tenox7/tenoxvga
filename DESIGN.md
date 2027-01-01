@@ -87,6 +87,7 @@ Termination (both lines identical, copy of TTM195 load, proven on v1 ECL+):
 | R_diff | 120 Ω, DNP | across pair (option) |
 | CM choke | footprint, 0 Ω links fitted | option |
 
+- TT driver: DP8516, 100K ECL open-emitter outputs on −5 V, no pull-downs in the TT (TT030 schematic sheet 12). So the termination is required: with JP201/JP202 cut there is no video. Keep them bridged.
 - Solder jumpers let you change termination without a new board.
 - Put termination at the receiver pins. Route ECL± as a coupled pair.
 - ESD on ECL lines must be **bidirectional** (signals are negative). Unidirectional diodes to GND will clamp the signal.
@@ -115,7 +116,7 @@ Goal: one clock that is exactly the TT pixel clock, in phase with the TT pixels.
 3. Phase: 2 samples per pixel (DDR). q0 is the data sample. The other sample is half a pixel away, on the edge. At each video edge the FPGA says if it saw the old pixel ('early') or the new one ('late'). Counts per frame: registers 0x0A, 0x0B.
 4. RP2040 PI loop on p = (late − early) / (late + early). Si5351 higher = samples earlier. kp 3 Hz, ki 0.15 Hz per frame. When the loop holds the edge sample on the edge, q0 is in the centre of the eye.
 5. Clock slip (frame count ≠ 1799168) adds a frequency term. So the loop can not stay one pixel off.
-6. Pairing: the Q0/Q1 order of IDDRX1F is not documented. So the edge sample is q1 of this pixel or of the one before (ctrl[7]). With the wrong one, p does not swing to both signs during a small frequency offset. The firmware tries both, keeps the right one and saves it in flash.
+6. Pairing: Lattice documents Q0 = positive-edge data, Q1 = negative-edge data, but not which negative edge (before or after) pairs with Q0. So the edge sample is q1 of this pixel or of the one before (ctrl[7]). With the wrong one, p does not swing to both signs during a small frequency offset. The firmware tries both, keeps the right one and saves it in flash.
 7. No picture detail (few edges): hold, follow drift with the frame count. Lock again only after 16 frames with detail.
 8. Model in `fw/test/test_host.c`: jitter, TT drift, crystal error, blank screen, both pairings. Locks in 183–239 frames (2.6–3.3 s). q0 stays ≥ 0.31 pixel from the edges (0.5 = centre).
 
@@ -192,7 +193,7 @@ Pin plan (VCCIO = 3.3 V, except bank 2 = 1.8 V). Generated into `fpga/tenoxvga2.
 | 2 (1.8 V) | 88–95, 97, 99, 102–108 | TFP410, SSTL18: VS, HS, DE, D0–D11, IDCK pair 99/97 (98 unused) |
 | 3 | 72 | FPGA LED |
 | 1 | 110–114 | VGA option R, G, B, HS, VS |
-| 1 | 115–120 | PSRAM CLK, CS, D0–D3 (8 mA, fast slew). CS 10k pull-up: high while the FPGA is not configured |
+| 1 | 115–120 | PSRAM CLK, CS, D0–D3 (8 mA, fast slew). CS 1k pull-up: high while the FPGA is not configured (ECP5 pulls down up to 150 µA). CLK 22 Ω series. D0–D3 pull-down (modes 0–2) |
 
 Power filter (Lattice FPGA-TN-02038): VCC 2 × 10 µF + 100 nF per pin; VCCAUX 120 Ω bead + 10 µF + 100 nF per pin; VCCIO 10 µF + 100 nF per pin (VCCIO2: 1 µF + 100 nF). Bulk is limited by the TLV62569 (10–47 µF per rail).
 
@@ -221,7 +222,7 @@ GPIO map:
 
 ## 11. Power
 
-Input: USB-C, 5 V. 5.1 kΩ CC pull-downs. Data lines to RP2040.
+Input: USB-C, 5 V. 5.1 kΩ CC pull-downs. Data lines to RP2040. SMF5V0A TVS on VBUS. 0.75 A polyfuse (0.5 A holds only 0.39 A at 50 °C).
 
 | Rail | Source | Loads | Est. current |
 |---|---|---|---|
@@ -232,7 +233,7 @@ Input: USB-C, 5 V. 5.1 kΩ CC pull-downs. Data lines to RP2040.
 | −5 V | TPS60400 inverter from 5 V (no enable: always on) | ECL termination only | 25 mA |
 | 5 V HDMI | TPD12S016 load switch | HDMI pin 18 | 55 mA |
 
-Estimate: ≈ 1.5 W. Any USB port or charger works.
+Estimate: 0.34 A typical, 0.54 A worst case from VBUS (1.7–2.6 W). Use a USB-C charger or a USB 3 port: USB 2.0 ports give 0.5 A.
 
 - Sequence: the 1.1 V buck EN comes from 3.3 V, so VCCIO is up before VCC (Lattice rule).
 - RP2040 ADC reads VBUS (100k/100k), −5 V (10k to 3.3 V / 20k to −5 V → 0.53 V at −5 V) and 1.1 V.
@@ -282,7 +283,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 | HDMI ESD | TI TPD12S016 | |
 | NEG | TI TPS60400 | −5 V, 60 mA (LM2776 is not at LCSC) |
 | PWR | 2 × TLV62569 buck, ME6211 2.5 V LDO, TLV75518 1.8 V LDO | |
-| J1 | DE-15 male, right angle (as v1) | |
+| J1 | DE-15 male, right angle: Connfly DS1038-15MBNSIA74-0CC | Footprint rows 2.54 mm apart (drawing). Has 4-40 hex screw posts: check they clear the TT socket posts |
 | J2 | HDMI type A | |
 | J3 | USB-C receptacle (USB 2.0) | |
 | PSRAM | AP Memory APS6404L-3SQR-SN, 8 MB QSPI | 60 Hz frame buffer (C5333729) |
@@ -292,7 +293,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 
 | # | Risk | Plan |
 |---|---|---|
-| 1 | TT ECL driver unknown (internal pull-downs?) | Jumper termination; eye map shows result |
+| 1 | TT ECL driver: DP8516, 100K ECL, open emitters, no pull-downs in the TT | Termination required, jumpers stay bridged; eye map shows result |
 | 2 | Exact TT pixel clock unknown (±0.1 %) | Measured at run time |
 | 3 | Si5351 trim during run may glitch | Prototype. Plan B: VCXO + PWM DAC. Plan C: 4× oversampling, all digital |
 | 4 | Monitor rejects 72 Hz | EDID check; 60 Hz modes 3, 4 (PSRAM frame buffer, lag up to 16 ms) |
@@ -309,7 +310,7 @@ Test pattern mode: FPGA makes its own 1280×960 pattern (checkerboard, 1-px line
 4. Lock loop: check 1792 clocks per line, stable.
 5. Genlock: pairing found and saved (`s`). `eye` shows the eye.
 6. Picture. Check disagree counter = 0 for minutes.
-7. Try termination options. Keep the widest eye.
+7. Do not cut JP201/JP202 (no video without termination). Optional: fit R_diff 120 Ω, keep it if the eye is wider.
 8. Test each output mode on 2–3 monitors.
 
 ## 18. Next steps
@@ -335,7 +336,7 @@ Option before layout: test the clock lock (risk 3) on an ECP5 dev board (e.g. UL
 - Custom symbols in `tenoxvga2.kicad_sym`: LFE5U-25F-6TG144C (5 units, from the Lattice pinout CSV), SN65LVDS34D, TPD12S016PW.
 - Made by `gen/build.py` from the netlist in `gen/design.py`. Regenerate: `python3 gen/build.py . gen/ecp5u25.csv`. This overwrites the .kicad_sch files, so hand edits are lost. Use the generator until the netlist is stable, then edit in KiCad only.
 - Parts are auto-placed in function blocks (`block()` in design.py), one dashed box per circuit.
-- `gen/check.py`: ERC (0 errors, 0 warnings), KiCad netlist = `gen/design.py` (790 pins, 0 differences), every pin on a footprint pad.
+- `gen/check.py`: ERC (0 errors, 0 warnings), KiCad netlist = `gen/design.py` (800 pins, 0 differences), every pin on a footprint pad.
 - `gen/export.py`: `tenoxvga2.pdf` and `bom.csv` (JLCPCB format, LCSC numbers from `gen/parts.py`).
 - `gen/lpf.py`: FPGA pin file from the same netlist, so the pins can not disagree.
 - Ref numbers: sheet number × 100 (R1xx power, R2xx input, R3xx FPGA, R4xx clock/MCU, R5xx HDMI).

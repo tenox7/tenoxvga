@@ -5,8 +5,8 @@
 //
 // Clocks:
 //   pixclk_a  Si5351 CLK0, TT pixel clock 128.86 MHz (genlocked by the RP2040) -> capture PLL
-//   pixclk_b  Si5351 CLK2, same frequency                                     -> output PLL
-//   refclk    Si5351 CLK1, 25 MHz free-running (Si5351 PLLB)                  -> SPI, measurements
+//   pixclk_b  Si5351 CLK2, same frequency (modes 3, 4: 108 / 148.5 MHz, PLL B) -> output PLL
+//   refclk    Si5351 CLK1, 25 MHz crystal pass-through                        -> SPI, measurements
 //
 // MODE (one bitstream per mode, the RP2040 loads the one it needs):
 //   0  1280x960  @ 71.6 Hz, 128.860 MHz, 1792x1004 total  (TT native timing, about 2 lines lag)

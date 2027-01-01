@@ -54,23 +54,27 @@ SHEETS = {}
 
 # ------------------------------------------------------------------ power
 P = []
-block('USB-C power in: ESD, 500 mA fuse')
+block('USB-C power in: ESD, TVS, 750 mA fuse')
 P.append(Part('J', 'Connector:USB_C_Receptacle_USB2.0_16P', 'USB-C', 'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
               {'A1': 'GND', 'A4': 'VBUS', 'A5': 'CC1', 'B5': 'CC2', 'A6': 'USB_DP_C', 'B6': 'USB_DP_C',
                'A7': 'USB_DM_C', 'B7': 'USB_DM_C', 'A8': 'NC', 'B8': 'NC', 'SH': 'GND'}))
 P += [R('5.1k', 'CC1', 'GND'), R('5.1k', 'CC2', 'GND')]
 P.append(Part('U', 'Power_Protection:USBLC6-2SC6', 'USBLC6-2SC6', 'Package_TO_SOT_SMD:SOT-23-6',
               {'1': 'USB_DP_C', '6': 'USB_DP_C', '3': 'USB_DM_C', '4': 'USB_DM_C', '5': 'VBUS', '2': 'GND'}))
-P.append(Part('F', 'Device:Polyfuse', '500mA', 'Fuse:Fuse_1206_3216Metric', {'1': 'VBUS', '2': '+5V'}))
-P += [C('10u', '+5V'), C('100n', '+5V')]
+# VBUS TVS: hot-plug ringing vs TPD12S016 VCC5V (6 V abs max) and TPS60400 (5.5 V abs max)
+P.append(Part('D', 'Diode:SMF5V0A', 'SMF5V0A', 'Diode_SMD:D_SMF', {'1': 'VBUS', '2': 'GND'}))
+# fuse: 0.75 A hold (0.5 A holds only 0.39 A at 50 C; load up to 0.48 A)
+P.append(Part('F', 'Device:Polyfuse', '750mA', 'Fuse:Fuse_1206_3216Metric', {'1': 'VBUS', '2': '+5V'}))
+# +5V bulk: 4.7 uF per buck input (TLV62569 minimum), to keep the USB inrush low
+P += [C('4.7u', '+5V'), C('100n', '+5V')]
 block('3.3 V buck (TLV62569)')
-# 3.3 V buck: Vout = 0.6 * (1 + 453k/100k) = 3.32 V
+# 3.3 V buck: Vout = 0.6 * (1 + 453k/102k) = 3.26 V (worst case 3.15..3.39 V, LVCMOS33 max 3.465 V)
 P.append(Part('U', 'Regulator_Switching:TLV62569DBV', 'TLV62569DBV', 'Package_TO_SOT_SMD:SOT-23-5',
               {'1': '+5V', '2': 'GND', '3': 'SW_3V3', '4': '+5V', '5': 'FB_3V3'}))
 P.append(Part('L', 'Device:L', '2.2u', 'Inductor_SMD:L_1008_2520Metric', {'1': 'SW_3V3', '2': '+3V3'}))
 # C_FF 6.8 pF for R2 = 100k (TLV62569 datasheet 8.2.2.3). Output: 10..47 uF in total on the rail
-P += [R('453k', '+3V3', 'FB_3V3'), R('100k', 'FB_3V3', 'GND'), C('6.8p', '+3V3', 'FB_3V3'),
-      C('10u', '+5V'), C('10u', '+3V3')]
+P += [R('453k', '+3V3', 'FB_3V3'), R('102k', 'FB_3V3', 'GND'), C('6.8p', '+3V3', 'FB_3V3'),
+      C('4.7u', '+5V'), C('10u', '+3V3')]
 block('1.1 V buck (ECP5 core)')
 # 1.1 V buck: Vout = 0.6 * (1 + 100k/120k) = 1.10 V
 # EN from +3V3: VCCIO (3.3 V) comes up before VCC (1.1 V), per Lattice FPGA-TN-02038 section 4
@@ -78,7 +82,7 @@ P.append(Part('U', 'Regulator_Switching:TLV62569DBV', 'TLV62569DBV', 'Package_TO
               {'1': '+3V3', '2': 'GND', '3': 'SW_1V1', '4': '+5V', '5': 'FB_1V1'}))
 P.append(Part('L', 'Device:L', '2.2u', 'Inductor_SMD:L_1008_2520Metric', {'1': 'SW_1V1', '2': '+1V1'}))
 P += [R('100k', '+1V1', 'FB_1V1'), R('120k', 'FB_1V1', 'GND'), C('6.8p', '+1V1', 'FB_1V1'),
-      C('10u', '+5V'), C('22u', '+1V1')]
+      C('4.7u', '+5V'), C('22u', '+1V1')]
 block('2.5 V LDO (ECP5 VCCAUX)')
 # 2.5 V LDO (ECP5 VCCAUX)
 P.append(Part('U', 'Regulator_Linear:ME6211C25M5', 'ME6211C25M5G-N', 'Package_TO_SOT_SMD:SOT-23-5',
@@ -99,6 +103,8 @@ block('Rail sense (RP2040 ADC), power LED')
 # rail sense for RP2040 ADC (board measures itself)
 P += [R('100k', 'VBUS', 'SENSE_VBUS'), R('100k', 'SENSE_VBUS', 'GND'), C('100n', 'SENSE_VBUS'),
       R('10k', '+3V3', 'SENSE_NEG5'), R('20k', 'SENSE_NEG5', '-5V'), C('100n', 'SENSE_NEG5'),
+      # clamp: -5 V comes up before +3V3, the divider alone would give -1.67 V (RP2040 min -0.5 V)
+      Part('D', 'Device:D_Schottky', 'BAT54WS', 'Diode_SMD:D_SOD-323', {'1': 'SENSE_NEG5', '2': 'GND'}),
       R('1k', '+1V1', 'SENSE_1V1'), C('100n', 'SENSE_1V1')]
 P += [R('1k', '+3V3', 'LED_PWR_A'), LED('LED_PWR_A', v='PWR')]
 SHEETS['power'] = P
@@ -106,11 +112,14 @@ SHEETS['power'] = P
 # ------------------------------------------------------------------ input (TT side)
 I = []
 block('TT video in (DE-15, TT side)')
-dsub = {str(n): 'NC' for n in (1, 2, 3, 6, 7, 8, 11, 12)}
-dsub.update({'4': 'ECL_P_J', '15': 'ECL_N_J', '5': 'GND', '10': 'GND', '9': 'MONO_DET',
+dsub = {str(n): 'NC' for n in (1, 2, 3, 11, 12)}
+# 6, 7, 8 = TT red/green/blue return = GND on the TT: more ground contacts for the ECL return current
+dsub.update({'4': 'ECL_P_J', '15': 'ECL_N_J', '5': 'GND', '10': 'GND', '6': 'GND', '7': 'GND', '8': 'GND',
+              '9': 'MONO_DET',
              '13': 'HSYNC_TT', '14': 'VSYNC_TT', 'SH': 'SHIELD'})
 I.append(Part('J', 'Connector:DE15_Pins_HighDensity_MountingHoles', 'TT video (DE-15 male)',
-              'Connector_Dsub:DSUB-15-HD_Pins_Horizontal_P2.29x1.90mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',
+              # Connfly DS1038 (C77842) drawing: rows 2.54 mm apart, holes 25.0 mm on the middle row
+              'Connector_Dsub:DSUB-15-HD_Pins_Horizontal_P2.29x2.54mm_EdgePinOffset8.35mm_Housed_MountingHolesOffset10.89mm',
               dsub))
 I += [R('0', 'SHIELD', 'GND'), R('100', 'MONO_DET', 'GND')]
 block('ESD protection')
@@ -187,7 +196,7 @@ F.append(FB('+2V5', 'VCCAUX'))
 F += [C('10u', 'VCCAUX')] + decap('VCCAUX', 4)
 F += [C('10u', '+1V1') for _ in range(2)] + decap('+1V1', 6)
 F += [C('10u', '+3V3')] + decap('+3V3', 9)
-F += [C('1u', '+1V8'), C('100n', '+1V8')]  # VCCIO2 (pin 100)
+F += [C('10u', '+1V8'), C('1u', '+1V8'), C('100n', '+1V8')]  # VCCIO2 (pin 100): 17 fast outputs, 1 VCCIO pin
 block('ECP5 config straps (slave SPI from the RP2040)')
 # config straps: SSPI = CFG[2:0] = 001 (Lattice FPGA-TN-02039 Table 4.6)
 F += [R('4.7k', '+3V3', 'CFG0'), R('330', 'CFG1', 'GND'), R('330', 'CFG2', 'GND'),
@@ -203,11 +212,13 @@ block('FPGA LED')
 F += [R('1k', 'FPGA_LED', 'LED_F_A'), LED('LED_F_A', v='FPGA')]
 block('PSRAM: 60 Hz fallback frame buffer')
 # PSRAM: frame buffer for the 60 Hz modes (monitors that reject 71.6 Hz). CS pull-up: CE# must
-# stay high while the FPGA is not configured (APS6404L power-up: 150 us, CE# high)
+# stay high while the FPGA is not configured (APS6404L power-up: 150 us, CE# within 0.2 V of VDD).
+# 1k: the ECP5 pulls its I/O down with up to 150 uA during configuration (1k x 150 uA = 0.15 V)
 F.append(Part('U', 'Memory_RAM:APS6404L-3SQRx-SN', 'APS6404L-3SQR-SN', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
-              {'1': 'PS_CS', '6': 'PS_CLK', '5': 'PS_D0', '2': 'PS_D1', '3': 'PS_D2', '7': 'PS_D3',
+              {'1': 'PS_CS', '6': 'PS_CLK_R', '5': 'PS_D0', '2': 'PS_D1', '3': 'PS_D2', '7': 'PS_D3',
                '8': '+3V3', '4': 'GND'}))
-F += [C('1u', '+3V3'), C('100n', '+3V3'), R('10k', '+3V3', 'PS_CS')]
+F += [C('1u', '+3V3'), C('100n', '+3V3'), R('1k', '+3V3', 'PS_CS'),
+      R('22', 'PS_CLK', 'PS_CLK_R')]  # at the FPGA pin: damps ringing on SCK (0R if not needed)
 SHEETS['fpga'] = F
 
 # ------------------------------------------------------------------ clock + MCU
@@ -278,6 +289,7 @@ H.append(Part('U', 'Video:TFP410PAP', 'TFP410PAP',
 H += [FB('+3V3', 'PVDD_TFP'), C('4.7u', 'PVDD_TFP'), C('100n', 'PVDD_TFP'), C('10n', 'PVDD_TFP'),
       C('10n', 'PVDD_TFP'),
       FB('+3V3', 'TVDD_TFP'), C('4.7u', 'TVDD_TFP'), C('100n', 'TVDD_TFP'), C('100n', 'TVDD_TFP')] + decap('+3V3', 3)
+H += [C('10u', '+3V3')]  # TFP410 DVDD bulk (TI 7.3.1), next to pins 1, 12, 33
 # TFP410 VREF: low-swing mode, 1.8 V * 1k / 2.1k = 0.86 V (allowed 0.55..0.9 V)
 H += [R('1.1k 1%', '+1V8', 'TFP_VREF'), R('1k 1%', 'TFP_VREF', 'GND'), C('100n', 'TFP_VREF')]
 # IDCK pair series resistors (tune ringing at layout bring-up; 0R if not needed)

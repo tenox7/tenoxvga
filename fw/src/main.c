@@ -59,8 +59,8 @@ static void out_pin(uint pin, bool v)
 static void board_init(void)
 {
     out_pin(PIN_TFP_PDN, 0);                  // TFP410 off
+    out_pin(PIN_LS_OE, 0);                    // LS_OE before CT_HPD: LS_OE = 1 with CT_HPD = 0 is not allowed
     out_pin(PIN_CT_HPD, 0);
-    out_pin(PIN_LS_OE, 0);
     out_pin(PIN_LED_LOCK, 0);
     out_pin(PIN_LED_STAT, 0);
     gpio_init(PIN_BTN);
@@ -95,6 +95,9 @@ static void hdmi_init(void)
     gpio_set_function(PIN_DDC_SCL, GPIO_FUNC_I2C);
     gpio_disable_pulls(PIN_DDC_SDA);          // TPD12S016 has the pull-ups
     gpio_disable_pulls(PIN_DDC_SCL);
+    // TPD12S016 A side sees low only below 0.21 V: the driver must be <= 133 ohm (4 mA drive = 125 ohm)
+    gpio_set_drive_strength(PIN_DDC_SDA, GPIO_DRIVE_STRENGTH_12MA);
+    gpio_set_drive_strength(PIN_DDC_SCL, GPIO_DRIVE_STRENGTH_12MA);
 }
 
 static bool edid_read(void)
@@ -379,7 +382,10 @@ int main(void)
     gl.ki = cfg.ki;
     gl.pd_b = cfg.pd_b;
     gl.pair_checked = cfg.pair_checked;
-    si_ok = si5351_init(TT_F_NOM);                     // PIXCLK, REFCLK: before the FPGA
+    for (int i = 0; i < 3 && !si_ok; i++) {            // PIXCLK, REFCLK: before the FPGA
+        si_ok = si5351_init(TT_F_NOM);
+        if (!si_ok) sleep_ms(20);
+    }
     fpga_init();
     hdmi_init();
     sleep_ms(300);

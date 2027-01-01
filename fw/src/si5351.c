@@ -2,6 +2,7 @@
 #include "board.h"
 #include "hardware/gpio.h"
 #include "hardware/i2c.h"
+#include "pico/time.h"
 #include <math.h>
 #include <stdint.h>
 
@@ -21,6 +22,12 @@ static bool wr(uint8_t reg, const uint8_t *d, int n)
 }
 
 static bool wr1(uint8_t reg, uint8_t v) { return wr(reg, &v, 1); }
+
+static bool rd1(uint8_t reg, uint8_t *v)
+{
+    return i2c_write_timeout_us(i2c0, ADDR, &reg, 1, true, 2000) == 1 &&
+           i2c_read_timeout_us(i2c0, ADDR, v, 1, false, 2000) == 1;
+}
 
 // MultiSynth / PLL parameter block (AN619): P1, P2, P3 in 8 registers
 static void params(uint32_t a, uint32_t b, uint32_t c, uint8_t r[8], uint8_t extra)
@@ -85,6 +92,13 @@ bool si5351_init(double f_pix)
     gpio_disable_pulls(PIN_CLK_SDA);          // 4.7k on the board
     gpio_disable_pulls(PIN_CLK_SCL);
 
+    // wait until the Si5351 has finished its start-up: register 0 bit 7 (SYS_INIT) = 0, max 10 ms
+    uint8_t st = 0x80;
+    for (int i = 0; i < 50; i++) {
+        if (rd1(0, &st) && !(st & 0x80)) break;
+        sleep_ms(1);
+    }
+    if (st & 0x80) return false;
     if (!wr1(3, 0xFF)) return false;          // all outputs off
     for (int i = 16; i <= 23; i++) wr1(i, 0x80);  // all CLKx powered down
     wr1(183, 0x92);                           // crystal load 8 pF (bits 5:0 must be 010010)

@@ -27,6 +27,7 @@ PASSIVE = {
     ('R', '100k', '0402'): ('C25741', '0402WGF1003TCE'),
     ('R', '120k', '0402'): ('C2909314', 'FRC0402F1203TS'),
     ('R', '453k', '0402'): ('C27009', '0402WGF4533TCE'),
+    ('R', '102k', '0402'): ('C26991', '0402WGF1023TCE'),
     ('R', '300', '0603'): ('C23025', '0603WAF3000T5E'),
     ('C', '100n', '0402'): ('C1525', 'CL05B104KO5NNNC'),      # 16 V X7R
     ('C', '10n', '0402'): ('C15195', 'CL05B103KB5NNNC'),      # 50 V X7R
@@ -61,11 +62,13 @@ PART = {
     'APS6404L-3SQR-SN': ('C5333729', 'APS6404L-3SQR-SN'),  # 60 Hz frame buffer
     '12MHz ABM8-272-T3': ('C20625731', 'ABM8-272-T3'),
     '25MHz 8pF': ('C1985843', 'NX3225SA-25.000MHz-STD-CRS-2'),
-    '500mA': ('C19193043', '1206L050/33NR'),
+    '750mA': ('C7542951', '1206L075/16NR'),
+    'SMF5V0A': ('C1972946', 'SMF5V0A-E3-08'),           # Vishay, KiCad symbol + D_SMF footprint
+    'BAT54WS': ('C124205', 'BAT54WS-7-F'),
     '120R@100MHz': ('C14709', 'BLM18PG121SN1D'),
     'USB-C': ('C165948', 'TYPE-C-31-M-12'),
     'HDMI': ('C916313', '2086581001'),
-    'TT video (DE-15 male)': ('C77842', 'DS1038-15MBNSIA74-0CC'),  # check footprint vs drawing
+    'TT video (DE-15 male)': ('C77842', 'DS1038-15MBNSIA74-0CC'),  # footprint checked vs drawing 2027-01-01
     'BOOTSEL': ('C2886894', 'TL3342F260QG'),
     'MODE': ('C2886894', 'TL3342F260QG'),
 }
